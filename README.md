@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# KU:BITE — Your smart KU cafeteria guide
 
-## Getting Started
+English-only, mobile-friendly Next.js web app recommending Korea University cafeteria menus for international students using a hybrid architecture (deterministic safety & scoring engine + optional server-side Gemini AI).
 
-First, run the development server:
+## Features
+
+- **5-Step Responsive Survey**:
+  1. Allergies & Saved Profile (auto-saved to `localStorage` across visits)
+  2. Available Cafeteria Buildings Today (multi-select, no distance dependency) + optional Day/Meal filter
+  3. Budget Tier (`B1`–`B5` or Any)
+  4. Calorie Target (`C1`–`C5` or Any)
+  5. Today's Craving Tags & Optional Natural Language Request
+- **Strict Allergy Exclusion Gate**: Allergies are hard exclusions before ranking—never treated as soft penalties. Supports Strict Mode (confirmed + recipe-estimated) and Confirmed-Only Mode (shows warnings for estimated/unverified items).
+- **Hybrid AI + Safe Fallback**:
+  - When `GEMINI_API_KEY` is configured on the server, `/api/recommend` sends only pre-filtered safe candidates to Gemini for natural-language ranking, personalized explanations, and international-student-friendly English descriptions.
+  - When `GEMINI_API_KEY` is missing or unreachable, the app runs seamlessly using the local deterministic scoring engine.
+- **KU Cafeteria Menu Data**: Powered by Korea University cafeteria data (`src/data/kuActualMenus.json`, 161 menus across 6 campus halls).
+
+## Local Development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+To enable Gemini AI enhancements locally, copy `.env.example` to `.env.local` and set your server-side key:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+cp .env.example .env.local
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Updating & Auto-Syncing KU Cafeteria Data
 
-## Learn More
+To manually sync the latest weekly menus from Korea University's 4 weekly cafeteria pages (`504`, `505`, `506`, `508`) while preserving fixed menus (`CAF01`, `CAF06`):
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run sync-menus
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Automated Weekly Sync (GitHub Actions + Vercel)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+A GitHub Actions workflow (`.github/workflows/weekly-menu-sync.yml`) runs every **Monday at 08:30 AM KST** (plus manual trigger via `workflow_dispatch`):
 
-## Deploy on Vercel
+1. Push this repository to GitHub and import it into Vercel.
+2. *(Optional)* Add `GEMINI_API_KEY` in GitHub **Settings → Secrets and variables → Actions** so newly appearing dishes receive Gemini-generated English descriptions and allergen/calorie estimates (without it, the script falls back to its built-in Korean-to-English rules).
+3. Whenever menus change, GitHub Actions commits `src/data/kuActualMenus.json` and Vercel automatically redeploys.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+To convert a raw markdown YAML dataset into `src/data/kuActualMenus.json`:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run convert-data -- /path/to/cafeteria_raw_data.md
+```
