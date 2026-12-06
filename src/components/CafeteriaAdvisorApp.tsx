@@ -163,7 +163,7 @@ function AdvisorContent() {
       : undefined;
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-screen flex-col overflow-x-hidden">
       <Header
         onGoHome={handleGoHome}
         cafeteriaCount={dataset.cafeterias.length}
@@ -171,7 +171,7 @@ function AdvisorContent() {
         weekLabel={weekLabel}
       />
 
-      <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-6 sm:px-6 sm:py-8">
+      <main className="mx-auto w-full min-w-0 max-w-4xl flex-1 px-3.5 py-5 sm:px-6 sm:py-8">
         {hasStarted && (
           <WizardStepper
             currentStep={currentStep}

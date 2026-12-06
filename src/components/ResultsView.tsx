@@ -153,11 +153,11 @@ function RecommendationCard({
 
       {/* 4-Pill Key Info Grid: Price, Calories, Location, Allergens */}
       <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3">
-        <div className="flex items-center gap-2 rounded-2xl border border-amber-200/80 bg-amber-50/70 px-3 py-2.5">
+        <div className="flex min-w-0 items-center gap-2 rounded-2xl border border-amber-200/80 bg-amber-50/70 px-2.5 py-2.5 sm:px-3">
           <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-amber-500 text-white">
             <Wallet className="h-4 w-4" />
           </div>
-          <div className="min-w-0">
+          <div className="min-w-0 flex-1">
             <div className="text-[10px] font-bold uppercase tracking-wider text-amber-700">
               Price
             </div>
@@ -167,11 +167,11 @@ function RecommendationCard({
           </div>
         </div>
 
-        <div className="flex items-center gap-2 rounded-2xl border border-orange-200/80 bg-orange-50/70 px-3 py-2.5">
+        <div className="flex min-w-0 items-center gap-2 rounded-2xl border border-orange-200/80 bg-orange-50/70 px-2.5 py-2.5 sm:px-3">
           <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-orange-500 text-white">
             <Flame className="h-4 w-4" />
           </div>
-          <div className="min-w-0">
+          <div className="min-w-0 flex-1">
             <div className="text-[10px] font-bold uppercase tracking-wider text-orange-700">
               Calories
             </div>
@@ -181,11 +181,11 @@ function RecommendationCard({
           </div>
         </div>
 
-        <div className="col-span-2 flex items-center gap-2 rounded-2xl border border-sky-200/80 bg-sky-50/70 px-3 py-2.5 sm:col-span-1">
+        <div className="col-span-2 flex min-w-0 items-center gap-2 rounded-2xl border border-sky-200/80 bg-sky-50/70 px-2.5 py-2.5 sm:col-span-1 sm:px-3">
           <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-sky-500 text-white">
             <MapPin className="h-4 w-4" />
           </div>
-          <div className="min-w-0">
+          <div className="min-w-0 flex-1">
             <div className="text-[10px] font-bold uppercase tracking-wider text-sky-700">
               Location
             </div>
@@ -366,32 +366,36 @@ export function ResultsView({ data, onEditSurvey, onRerun }: ResultsViewProps) {
 
         <p className="mt-3 text-sm font-bold text-stone-800">{data.summaryBanner}</p>
 
-        <div className="mt-4 grid grid-cols-3 gap-2.5">
-          <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3">
-            <div className="text-xl font-black text-emerald-700">
+        <div className="mt-4 grid grid-cols-3 gap-2 sm:gap-2.5">
+          <div className="min-w-0 rounded-2xl border border-emerald-200 bg-emerald-50/70 p-2.5 sm:p-3">
+            <div className="text-lg font-black text-emerald-700 sm:text-xl">
               {data.datasetMeta.safeCandidateCount}
             </div>
-            <div className="text-[11px] font-bold text-emerald-900">✅ Safe Matches</div>
+            <div className="text-[10px] font-bold text-emerald-900 sm:text-[11px]">
+              ✅ Safe
+            </div>
           </div>
 
           <button
             type="button"
             onClick={() => setShowExcludedModal(true)}
-            className="rounded-2xl border border-rose-200 bg-rose-50/70 p-3 text-left transition hover:bg-rose-100/70"
+            className="min-w-0 rounded-2xl border border-rose-200 bg-rose-50/70 p-2.5 text-left transition hover:bg-rose-100/70 sm:p-3"
           >
-            <div className="text-xl font-black text-rose-700">
+            <div className="text-lg font-black text-rose-700 sm:text-xl">
               {data.datasetMeta.excludedByAllergyCount}
             </div>
-            <div className="text-[11px] font-bold text-rose-900 underline decoration-rose-300">
+            <div className="text-[10px] font-bold text-rose-900 underline decoration-rose-300 sm:text-[11px]">
               🛡️ Blocked →
             </div>
           </button>
 
-          <div className="rounded-2xl border border-sky-200 bg-sky-50/70 p-3">
-            <div className="text-xl font-black text-sky-700">
+          <div className="min-w-0 rounded-2xl border border-sky-200 bg-sky-50/70 p-2.5 sm:p-3">
+            <div className="text-lg font-black text-sky-700 sm:text-xl">
               {data.datasetMeta.cafeteriaFilteredCount}
             </div>
-            <div className="text-[11px] font-bold text-sky-900">🏫 Hall Menus</div>
+            <div className="text-[10px] font-bold text-sky-900 sm:text-[11px]">
+              🏫 Menus
+            </div>
           </div>
         </div>
       </div>
@@ -492,8 +496,8 @@ export function ResultsView({ data, onEditSurvey, onRerun }: ResultsViewProps) {
                       key={ex.menu_id}
                       className="rounded-2xl border border-stone-200 bg-stone-50 p-3 text-xs"
                     >
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="font-bold text-stone-900">
+                      <div className="flex flex-col items-start justify-between gap-1.5 sm:flex-row sm:items-center sm:gap-2">
+                        <span className="break-words font-bold text-stone-900">
                           {ex.menu_name_en}{" "}
                           <span className="font-normal text-stone-500">({ex.menu_name_ko})</span>
                         </span>

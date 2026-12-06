@@ -196,7 +196,7 @@ export function StepAllergiesProfile({
           </span>
         </div>
 
-        <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-2">
+        <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
           {BASE_PREFERENCE_OPTIONS.map((pref) => {
             const selected = profile.basePreferences.includes(pref.id);
             return (
@@ -205,7 +205,7 @@ export function StepAllergiesProfile({
                 type="button"
                 onClick={() => togglePreference(pref.id)}
                 aria-pressed={selected}
-                className={`flex items-center gap-2.5 rounded-2xl border p-3 text-left transition ${
+                className={`flex w-full min-w-0 items-center gap-2.5 rounded-2xl border p-3 text-left transition ${
                   selected
                     ? "border-[#9E1B32] bg-rose-50/70 ring-2 ring-[#9E1B32]/15"
                     : "border-stone-200 bg-white hover:border-rose-200 hover:bg-stone-50"
@@ -215,10 +215,10 @@ export function StepAllergiesProfile({
                   {pref.emoji}
                 </span>
                 <div className="min-w-0 flex-1">
-                  <div className="truncate text-xs font-bold text-stone-900 sm:text-sm">
+                  <div className="text-sm font-bold text-stone-900">
                     {pref.label}
                   </div>
-                  <div className="truncate text-[11px] text-stone-500">{pref.description}</div>
+                  <div className="text-xs text-stone-500">{pref.description}</div>
                 </div>
               </button>
             );

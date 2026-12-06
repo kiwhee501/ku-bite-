@@ -44,7 +44,7 @@ export function StepCraving({
           Tap mood badges or tell the AI in your own words.
         </p>
 
-        <div className="mt-5 grid grid-cols-2 gap-2.5">
+        <div className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
           {CRAVING_OPTIONS.map((tag) => {
             const selected = cravingTags.includes(tag.id);
             return (
@@ -53,7 +53,7 @@ export function StepCraving({
                 type="button"
                 onClick={() => toggleTag(tag.id)}
                 aria-pressed={selected}
-                className={`flex items-center gap-2.5 rounded-2xl border p-3 text-left transition ${
+                className={`flex w-full min-w-0 items-center gap-2.5 rounded-2xl border p-3 text-left transition ${
                   selected
                     ? "border-violet-500 bg-violet-50/70 ring-2 ring-violet-500/20"
                     : "border-stone-200 bg-white hover:border-violet-200 hover:bg-stone-50"
@@ -63,10 +63,10 @@ export function StepCraving({
                   {tag.emoji}
                 </span>
                 <div className="min-w-0 flex-1">
-                  <div className="truncate text-xs font-bold text-stone-900 sm:text-sm">
+                  <div className="text-sm font-bold text-stone-900">
                     {tag.label}
                   </div>
-                  <div className="truncate text-[11px] text-stone-500">{tag.hint}</div>
+                  <div className="text-xs text-stone-500">{tag.hint}</div>
                 </div>
               </button>
             );
@@ -99,7 +99,7 @@ export function StepCraving({
                 key={sample}
                 type="button"
                 onClick={() => onChangeNaturalLanguageRequest(sample)}
-                className="rounded-full border border-violet-200 bg-violet-50/50 px-3 py-1 text-xs font-medium text-violet-800 transition hover:bg-violet-100"
+                className="rounded-2xl border border-violet-200 bg-violet-50/50 px-3 py-1.5 text-left text-xs font-medium text-violet-800 transition hover:bg-violet-100"
               >
                 ✨ {sample}
               </button>

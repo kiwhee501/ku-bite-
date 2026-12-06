@@ -26,7 +26,7 @@ export function StepBudget({ value, onChange, onBack, onNext }: StepBudgetProps)
           Meals within or below your budget earn top scores.
         </p>
 
-        <div className="mt-5 grid gap-3 sm:grid-cols-2">
+        <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
           {BUDGET_OPTIONS.map((opt) => {
             const selected = value === opt.value;
             return (
@@ -35,7 +35,7 @@ export function StepBudget({ value, onChange, onBack, onNext }: StepBudgetProps)
                 type="button"
                 onClick={() => onChange(opt.value)}
                 aria-pressed={selected}
-                className={`flex items-center gap-3.5 rounded-2xl border p-4 text-left transition ${
+                className={`flex w-full min-w-0 items-center gap-3.5 rounded-2xl border p-4 text-left transition ${
                   selected
                     ? "border-amber-500 bg-amber-50/70 ring-2 ring-amber-500/20"
                     : "border-stone-200 bg-white hover:border-amber-200 hover:bg-amber-50/20"
@@ -45,7 +45,7 @@ export function StepBudget({ value, onChange, onBack, onNext }: StepBudgetProps)
                   {opt.emoji}
                 </span>
                 <div className="min-w-0 flex-1">
-                  <div className="flex items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center justify-between gap-1.5">
                     <span className="text-sm font-extrabold text-stone-900 sm:text-base">
                       {opt.label}
                     </span>

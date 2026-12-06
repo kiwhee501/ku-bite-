@@ -36,12 +36,12 @@ export function WizardStepper({
           const canClick = isShowingResults || step.id <= currentStep;
 
           return (
-            <li key={step.id}>
+            <li key={step.id} className="min-w-0">
               <button
                 type="button"
                 disabled={!canClick}
                 onClick={() => canClick && onSelectStep(step.id)}
-                className={`flex w-full flex-col items-center gap-1 rounded-2xl border px-1.5 py-2 text-center transition sm:flex-row sm:justify-center sm:gap-2 sm:px-3 sm:py-2.5 ${
+                className={`flex w-full min-w-0 flex-col items-center gap-1 rounded-2xl border px-1 py-2 text-center transition sm:flex-row sm:justify-center sm:gap-2 sm:px-3 sm:py-2.5 ${
                   isCurrent
                     ? "border-[#9E1B32] bg-gradient-to-r from-[#9E1B32] to-[#D9385A] text-white shadow-sm shadow-rose-900/15"
                     : isCompleted

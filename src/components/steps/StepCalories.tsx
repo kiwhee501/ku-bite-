@@ -26,7 +26,7 @@ export function StepCalories({ value, onChange, onBack, onNext }: StepCaloriesPr
           All menu calories are estimated per serving.
         </p>
 
-        <div className="mt-5 grid gap-3 sm:grid-cols-2">
+        <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
           {CALORIE_OPTIONS.map((opt) => {
             const selected = value === opt.value;
             return (
@@ -35,7 +35,7 @@ export function StepCalories({ value, onChange, onBack, onNext }: StepCaloriesPr
                 type="button"
                 onClick={() => onChange(opt.value)}
                 aria-pressed={selected}
-                className={`flex items-center gap-3.5 rounded-2xl border p-4 text-left transition ${
+                className={`flex w-full min-w-0 items-center gap-3.5 rounded-2xl border p-4 text-left transition ${
                   selected
                     ? "border-orange-500 bg-orange-50/70 ring-2 ring-orange-500/20"
                     : "border-stone-200 bg-white hover:border-orange-200 hover:bg-orange-50/20"
@@ -45,7 +45,7 @@ export function StepCalories({ value, onChange, onBack, onNext }: StepCaloriesPr
                   {opt.emoji}
                 </span>
                 <div className="min-w-0 flex-1">
-                  <div className="flex items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center justify-between gap-1.5">
                     <span className="text-sm font-extrabold text-stone-900 sm:text-base">
                       {opt.label}
                     </span>

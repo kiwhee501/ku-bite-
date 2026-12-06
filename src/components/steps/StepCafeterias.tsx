@@ -78,7 +78,7 @@ export function StepCafeterias({
           </div>
         </div>
 
-        <div className="mt-5 grid gap-3 sm:grid-cols-2">
+        <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
           {cafeterias.map((caf) => {
             const selected = selectedIds.includes(caf.cafeteria_id);
             return (
@@ -87,16 +87,16 @@ export function StepCafeterias({
                 type="button"
                 onClick={() => toggleCafeteria(caf.cafeteria_id)}
                 aria-pressed={selected}
-                className={`flex flex-col justify-between rounded-2xl border p-4 text-left transition ${
+                className={`flex w-full min-w-0 flex-col justify-between rounded-2xl border p-4 text-left transition ${
                   selected
                     ? "border-[#9E1B32] bg-rose-50/40 ring-2 ring-[#9E1B32]/15"
                     : "border-stone-200 bg-white hover:border-sky-200 hover:bg-stone-50"
                 }`}
               >
-                <div>
-                  <div className="flex items-center justify-between gap-2">
+                <div className="min-w-0">
+                  <div className="flex items-start justify-between gap-2">
                     <span
-                      className={`inline-flex rounded-full px-2.5 py-0.5 text-[11px] font-bold ${getZoneBadgeStyle(
+                      className={`inline-flex max-w-full flex-wrap rounded-full px-2.5 py-0.5 text-[11px] font-bold ${getZoneBadgeStyle(
                         caf.campus_zone
                       )}`}
                     >
@@ -113,20 +113,24 @@ export function StepCafeterias({
                     </span>
                   </div>
 
-                  <h3 className="mt-2.5 text-base font-extrabold text-stone-900">
+                  <h3 className="mt-2.5 break-words text-base font-extrabold text-stone-900">
                     {caf.short_name_en}
                   </h3>
-                  <p className="text-xs font-medium text-stone-500">{caf.cafeteria_name}</p>
+                  <p className="break-words text-xs font-medium text-stone-500">
+                    {caf.cafeteria_name}
+                  </p>
                 </div>
 
-                <div className="mt-3 space-y-1.5 border-t border-stone-100 pt-2.5 text-xs text-stone-600">
-                  <div className="flex items-center gap-1.5">
-                    <MapPin className="h-3.5 w-3.5 shrink-0 text-sky-600" />
-                    <span className="truncate">{caf.location_en}</span>
+                <div className="mt-3 min-w-0 space-y-1.5 border-t border-stone-100 pt-2.5 text-xs text-stone-600">
+                  <div className="flex min-w-0 items-start gap-1.5">
+                    <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-sky-600" />
+                    <span className="min-w-0 flex-1 break-words">{caf.location_en}</span>
                   </div>
-                  <div className="flex items-start gap-1.5">
+                  <div className="flex min-w-0 items-start gap-1.5">
                     <Clock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-500" />
-                    <span className="line-clamp-2 text-[11px] text-stone-500">{caf.hours_en}</span>
+                    <span className="min-w-0 flex-1 break-words text-[11px] leading-relaxed text-stone-500">
+                      {caf.hours_en}
+                    </span>
                   </div>
                 </div>
               </button>
