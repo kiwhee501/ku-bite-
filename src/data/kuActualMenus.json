@@ -81,13 +81,13 @@
       "menu_type": "FIXED",
       "count": 47,
       "location": "교우회관 (층 미확인)",
-      "hours": "운영 요일·시간 미확인",
+      "hours": "평일 10:00~19:30 (방학 18:00) / 토요일 10:00~15:00",
       "source": "첨부 메모 · 교우회관 학식 이름, 가격 리스트.txt",
       "cafeteria_name_en": "Alumni Hall Student Cafeteria",
       "short_name_en": "Alumni Hall (교우회관)",
       "location_en": "KU Alumni Hall (교우회관, floor unconfirmed)",
       "campus_zone": "Main / East Campus",
-      "hours_en": "Operating days & hours unconfirmed (please check on-site)"
+      "hours_en": "Weekdays 10:00 AM–7:30 PM (until 6:00 PM during breaks) · Sat 10:00 AM–3:00 PM"
     }
   ],
   "menus": [
@@ -4646,6 +4646,11 @@
       "price_options_krw": {},
       "optional_sides": [],
       "origin_notes": [],
+      "estimated_fields": [
+        "calories_kcal",
+        "ingredients",
+        "allergens"
+      ],
       "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
     },
     {
@@ -4698,6 +4703,11 @@
       "price_options_krw": {},
       "optional_sides": [],
       "origin_notes": [],
+      "estimated_fields": [
+        "calories_kcal",
+        "ingredients",
+        "allergens"
+      ],
       "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
     },
     {
@@ -4757,6 +4767,11 @@
         "허니버터닭강정"
       ],
       "origin_notes": [],
+      "estimated_fields": [
+        "calories_kcal",
+        "ingredients",
+        "allergens"
+      ],
       "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
     },
     {
@@ -4819,6 +4834,11 @@
         "허니버터닭강정"
       ],
       "origin_notes": [],
+      "estimated_fields": [
+        "calories_kcal",
+        "ingredients",
+        "allergens"
+      ],
       "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
     },
     {
@@ -4878,6 +4898,11 @@
       "price_options_krw": {},
       "optional_sides": [],
       "origin_notes": [],
+      "estimated_fields": [
+        "calories_kcal",
+        "ingredients",
+        "allergens"
+      ],
       "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
     },
     {
@@ -4924,6 +4949,11 @@
       "price_options_krw": {},
       "optional_sides": [],
       "origin_notes": [],
+      "estimated_fields": [
+        "calories_kcal",
+        "ingredients",
+        "allergens"
+      ],
       "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
     },
     {
@@ -4972,6 +5002,11 @@
       "price_options_krw": {},
       "optional_sides": [],
       "origin_notes": [],
+      "estimated_fields": [
+        "calories_kcal",
+        "ingredients",
+        "allergens"
+      ],
       "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
     },
     {
@@ -5029,6 +5064,11 @@
         "허니버터닭강정"
       ],
       "origin_notes": [],
+      "estimated_fields": [
+        "calories_kcal",
+        "ingredients",
+        "allergens"
+      ],
       "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
     },
     {
@@ -5089,6 +5129,11 @@
         "허니버터닭강정"
       ],
       "origin_notes": [],
+      "estimated_fields": [
+        "calories_kcal",
+        "ingredients",
+        "allergens"
+      ],
       "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
     },
     {
@@ -5148,6 +5193,11 @@
       "price_options_krw": {},
       "optional_sides": [],
       "origin_notes": [],
+      "estimated_fields": [
+        "calories_kcal",
+        "ingredients",
+        "allergens"
+      ],
       "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
     },
     {
@@ -5196,6 +5246,11 @@
       "price_options_krw": {},
       "optional_sides": [],
       "origin_notes": [],
+      "estimated_fields": [
+        "calories_kcal",
+        "ingredients",
+        "allergens"
+      ],
       "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
     },
     {
@@ -5246,6 +5301,11 @@
       "price_options_krw": {},
       "optional_sides": [],
       "origin_notes": [],
+      "estimated_fields": [
+        "calories_kcal",
+        "ingredients",
+        "allergens"
+      ],
       "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
     },
     {
@@ -5301,6 +5361,11 @@
         "허니버터닭강정"
       ],
       "origin_notes": [],
+      "estimated_fields": [
+        "calories_kcal",
+        "ingredients",
+        "allergens"
+      ],
       "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
     },
     {
@@ -5360,6 +5425,11 @@
         "허니버터닭강정"
       ],
       "origin_notes": [],
+      "estimated_fields": [
+        "calories_kcal",
+        "ingredients",
+        "allergens"
+      ],
       "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
     },
     {
@@ -5417,6 +5487,11 @@
       "price_options_krw": {},
       "optional_sides": [],
       "origin_notes": [],
+      "estimated_fields": [
+        "calories_kcal",
+        "ingredients",
+        "allergens"
+      ],
       "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
     },
     {
@@ -5463,6 +5538,11 @@
       "price_options_krw": {},
       "optional_sides": [],
       "origin_notes": [],
+      "estimated_fields": [
+        "calories_kcal",
+        "ingredients",
+        "allergens"
+      ],
       "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
     },
     {
@@ -5511,6 +5591,11 @@
       "price_options_krw": {},
       "optional_sides": [],
       "origin_notes": [],
+      "estimated_fields": [
+        "calories_kcal",
+        "ingredients",
+        "allergens"
+      ],
       "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
     },
     {
@@ -5566,6 +5651,11 @@
         "허니버터닭강정"
       ],
       "origin_notes": [],
+      "estimated_fields": [
+        "calories_kcal",
+        "ingredients",
+        "allergens"
+      ],
       "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
     },
     {
@@ -5626,6 +5716,11 @@
         "허니버터닭강정"
       ],
       "origin_notes": [],
+      "estimated_fields": [
+        "calories_kcal",
+        "ingredients",
+        "allergens"
+      ],
       "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
     },
     {
@@ -5679,6 +5774,11 @@
       "price_options_krw": {},
       "optional_sides": [],
       "origin_notes": [],
+      "estimated_fields": [
+        "calories_kcal",
+        "ingredients",
+        "allergens"
+      ],
       "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
     },
     {
@@ -5725,6 +5825,11 @@
       "price_options_krw": {},
       "optional_sides": [],
       "origin_notes": [],
+      "estimated_fields": [
+        "calories_kcal",
+        "ingredients",
+        "allergens"
+      ],
       "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
     },
     {
@@ -5771,6 +5876,11 @@
       "price_options_krw": {},
       "optional_sides": [],
       "origin_notes": [],
+      "estimated_fields": [
+        "calories_kcal",
+        "ingredients",
+        "allergens"
+      ],
       "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
     },
     {
@@ -5834,6 +5944,11 @@
         "허니버터닭강정"
       ],
       "origin_notes": [],
+      "estimated_fields": [
+        "calories_kcal",
+        "ingredients",
+        "allergens"
+      ],
       "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
     },
     {
@@ -5900,6 +6015,11 @@
         "허니버터닭강정"
       ],
       "origin_notes": [],
+      "estimated_fields": [
+        "calories_kcal",
+        "ingredients",
+        "allergens"
+      ],
       "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
     },
     {
@@ -5959,6 +6079,11 @@
       "price_options_krw": {},
       "optional_sides": [],
       "origin_notes": [],
+      "estimated_fields": [
+        "calories_kcal",
+        "ingredients",
+        "allergens"
+      ],
       "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
     },
     {
@@ -5999,6 +6124,11 @@
       "price_options_krw": {},
       "optional_sides": [],
       "origin_notes": [],
+      "estimated_fields": [
+        "calories_kcal",
+        "ingredients",
+        "allergens"
+      ],
       "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
     },
     {
@@ -6039,6 +6169,11 @@
       "price_options_krw": {},
       "optional_sides": [],
       "origin_notes": [],
+      "estimated_fields": [
+        "calories_kcal",
+        "ingredients",
+        "allergens"
+      ],
       "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
     },
     {
@@ -6095,6 +6230,11 @@
       "price_options_krw": {},
       "optional_sides": [],
       "origin_notes": [],
+      "estimated_fields": [
+        "calories_kcal",
+        "ingredients",
+        "allergens"
+      ],
       "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
     },
     {
@@ -6144,6 +6284,11 @@
       "price_options_krw": {},
       "optional_sides": [],
       "origin_notes": [],
+      "estimated_fields": [
+        "calories_kcal",
+        "ingredients",
+        "allergens"
+      ],
       "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
     },
     {
@@ -6180,6 +6325,11 @@
       "price_options_krw": {},
       "optional_sides": [],
       "origin_notes": [],
+      "estimated_fields": [
+        "calories_kcal",
+        "ingredients",
+        "allergens"
+      ],
       "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
     },
     {
@@ -6222,6 +6372,11 @@
       "price_options_krw": {},
       "optional_sides": [],
       "origin_notes": [],
+      "estimated_fields": [
+        "calories_kcal",
+        "ingredients",
+        "allergens"
+      ],
       "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
     },
     {
@@ -6274,6 +6429,11 @@
       "price_options_krw": {},
       "optional_sides": [],
       "origin_notes": [],
+      "estimated_fields": [
+        "calories_kcal",
+        "ingredients",
+        "allergens"
+      ],
       "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
     },
     {
@@ -6328,6 +6488,11 @@
       "price_options_krw": {},
       "optional_sides": [],
       "origin_notes": [],
+      "estimated_fields": [
+        "calories_kcal",
+        "ingredients",
+        "allergens"
+      ],
       "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
     },
     {
@@ -6370,6 +6535,11 @@
       "price_options_krw": {},
       "optional_sides": [],
       "origin_notes": [],
+      "estimated_fields": [
+        "calories_kcal",
+        "ingredients",
+        "allergens"
+      ],
       "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
     },
     {
@@ -6412,6 +6582,11 @@
       "price_options_krw": {},
       "optional_sides": [],
       "origin_notes": [],
+      "estimated_fields": [
+        "calories_kcal",
+        "ingredients",
+        "allergens"
+      ],
       "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
     },
     {
@@ -6466,6 +6641,11 @@
       "price_options_krw": {},
       "optional_sides": [],
       "origin_notes": [],
+      "estimated_fields": [
+        "calories_kcal",
+        "ingredients",
+        "allergens"
+      ],
       "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
     },
     {
@@ -6521,6 +6701,11 @@
       "price_options_krw": {},
       "optional_sides": [],
       "origin_notes": [],
+      "estimated_fields": [
+        "calories_kcal",
+        "ingredients",
+        "allergens"
+      ],
       "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
     },
     {
@@ -6563,6 +6748,11 @@
       "price_options_krw": {},
       "optional_sides": [],
       "origin_notes": [],
+      "estimated_fields": [
+        "calories_kcal",
+        "ingredients",
+        "allergens"
+      ],
       "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
     },
     {
@@ -6603,6 +6793,11 @@
       "price_options_krw": {},
       "optional_sides": [],
       "origin_notes": [],
+      "estimated_fields": [
+        "calories_kcal",
+        "ingredients",
+        "allergens"
+      ],
       "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
     },
     {
@@ -6657,6 +6852,11 @@
       "price_options_krw": {},
       "optional_sides": [],
       "origin_notes": [],
+      "estimated_fields": [
+        "calories_kcal",
+        "ingredients",
+        "allergens"
+      ],
       "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
     },
     {
@@ -6712,6 +6912,11 @@
       "price_options_krw": {},
       "optional_sides": [],
       "origin_notes": [],
+      "estimated_fields": [
+        "calories_kcal",
+        "ingredients",
+        "allergens"
+      ],
       "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
     },
     {
@@ -6752,6 +6957,11 @@
       "price_options_krw": {},
       "optional_sides": [],
       "origin_notes": [],
+      "estimated_fields": [
+        "calories_kcal",
+        "ingredients",
+        "allergens"
+      ],
       "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
     },
     {
@@ -6792,6 +7002,11 @@
       "price_options_krw": {},
       "optional_sides": [],
       "origin_notes": [],
+      "estimated_fields": [
+        "calories_kcal",
+        "ingredients",
+        "allergens"
+      ],
       "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
     },
     {
@@ -6838,6 +7053,11 @@
       "price_options_krw": {},
       "optional_sides": [],
       "origin_notes": [],
+      "estimated_fields": [
+        "calories_kcal",
+        "ingredients",
+        "allergens"
+      ],
       "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
     },
     {
@@ -6891,6 +7111,11 @@
       "price_options_krw": {},
       "optional_sides": [],
       "origin_notes": [],
+      "estimated_fields": [
+        "calories_kcal",
+        "ingredients",
+        "allergens"
+      ],
       "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
     },
     {
@@ -6952,6 +7177,12 @@
       "price_options_krw": {},
       "optional_sides": [],
       "origin_notes": [],
+      "estimated_fields": [
+        "price_krw",
+        "calories_kcal",
+        "ingredients",
+        "allergens"
+      ],
       "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
     },
     {
@@ -7007,6 +7238,12 @@
       "price_options_krw": {},
       "optional_sides": [],
       "origin_notes": [],
+      "estimated_fields": [
+        "price_krw",
+        "calories_kcal",
+        "ingredients",
+        "allergens"
+      ],
       "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
     },
     {
@@ -7058,6 +7295,12 @@
       "price_options_krw": {},
       "optional_sides": [],
       "origin_notes": [],
+      "estimated_fields": [
+        "price_krw",
+        "calories_kcal",
+        "ingredients",
+        "allergens"
+      ],
       "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
     },
     {
@@ -7113,6 +7356,12 @@
       "price_options_krw": {},
       "optional_sides": [],
       "origin_notes": [],
+      "estimated_fields": [
+        "price_krw",
+        "calories_kcal",
+        "ingredients",
+        "allergens"
+      ],
       "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
     },
     {
@@ -7170,6 +7419,12 @@
       "price_options_krw": {},
       "optional_sides": [],
       "origin_notes": [],
+      "estimated_fields": [
+        "price_krw",
+        "calories_kcal",
+        "ingredients",
+        "allergens"
+      ],
       "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
     },
     {
@@ -7221,6 +7476,12 @@
       "price_options_krw": {},
       "optional_sides": [],
       "origin_notes": [],
+      "estimated_fields": [
+        "price_krw",
+        "calories_kcal",
+        "ingredients",
+        "allergens"
+      ],
       "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
     },
     {
@@ -7276,6 +7537,12 @@
       "price_options_krw": {},
       "optional_sides": [],
       "origin_notes": [],
+      "estimated_fields": [
+        "price_krw",
+        "calories_kcal",
+        "ingredients",
+        "allergens"
+      ],
       "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
     },
     {
@@ -7333,6 +7600,12 @@
       "price_options_krw": {},
       "optional_sides": [],
       "origin_notes": [],
+      "estimated_fields": [
+        "price_krw",
+        "calories_kcal",
+        "ingredients",
+        "allergens"
+      ],
       "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
     },
     {
@@ -7388,6 +7661,12 @@
       "price_options_krw": {},
       "optional_sides": [],
       "origin_notes": [],
+      "estimated_fields": [
+        "price_krw",
+        "calories_kcal",
+        "ingredients",
+        "allergens"
+      ],
       "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
     },
     {
@@ -7447,6 +7726,12 @@
       "price_options_krw": {},
       "optional_sides": [],
       "origin_notes": [],
+      "estimated_fields": [
+        "price_krw",
+        "calories_kcal",
+        "ingredients",
+        "allergens"
+      ],
       "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
     },
     {
@@ -7504,6 +7789,12 @@
       "price_options_krw": {},
       "optional_sides": [],
       "origin_notes": [],
+      "estimated_fields": [
+        "price_krw",
+        "calories_kcal",
+        "ingredients",
+        "allergens"
+      ],
       "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
     },
     {
@@ -7557,6 +7848,12 @@
       "price_options_krw": {},
       "optional_sides": [],
       "origin_notes": [],
+      "estimated_fields": [
+        "price_krw",
+        "calories_kcal",
+        "ingredients",
+        "allergens"
+      ],
       "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
     },
     {
@@ -7614,6 +7911,12 @@
       "price_options_krw": {},
       "optional_sides": [],
       "origin_notes": [],
+      "estimated_fields": [
+        "price_krw",
+        "calories_kcal",
+        "ingredients",
+        "allergens"
+      ],
       "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
     },
     {
@@ -7669,6 +7972,12 @@
       "price_options_krw": {},
       "optional_sides": [],
       "origin_notes": [],
+      "estimated_fields": [
+        "price_krw",
+        "calories_kcal",
+        "ingredients",
+        "allergens"
+      ],
       "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
     },
     {
@@ -7720,6 +8029,11 @@
         "우육:호주산",
         "치킨너겟/계육:국내산"
       ],
+      "estimated_fields": [
+        "calories_kcal",
+        "ingredients",
+        "allergens"
+      ],
       "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
     },
     {
@@ -7770,6 +8084,11 @@
       "price_options_krw": {},
       "optional_sides": [],
       "origin_notes": [],
+      "estimated_fields": [
+        "calories_kcal",
+        "ingredients",
+        "allergens"
+      ],
       "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
     },
     {
@@ -7824,6 +8143,12 @@
       "origin_notes": [
         "계육:브라질산"
       ],
+      "estimated_fields": [
+        "price_krw",
+        "calories_kcal",
+        "ingredients",
+        "allergens"
+      ],
       "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
     },
     {
@@ -7874,6 +8199,12 @@
       "origin_notes": [
         "돈육:미국산"
       ],
+      "estimated_fields": [
+        "price_krw",
+        "calories_kcal",
+        "ingredients",
+        "allergens"
+      ],
       "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
     },
     {
@@ -7922,6 +8253,11 @@
       "price_options_krw": {},
       "optional_sides": [],
       "origin_notes": [],
+      "estimated_fields": [
+        "calories_kcal",
+        "ingredients",
+        "allergens"
+      ],
       "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
     },
     {
@@ -7972,6 +8308,11 @@
       "price_options_krw": {},
       "optional_sides": [],
       "origin_notes": [],
+      "estimated_fields": [
+        "calories_kcal",
+        "ingredients",
+        "allergens"
+      ],
       "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
     },
     {
@@ -8022,6 +8363,12 @@
       "price_options_krw": {},
       "optional_sides": [],
       "origin_notes": [],
+      "estimated_fields": [
+        "price_krw",
+        "calories_kcal",
+        "ingredients",
+        "allergens"
+      ],
       "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
     },
     {
@@ -8077,6 +8424,12 @@
       "price_options_krw": {},
       "optional_sides": [],
       "origin_notes": [],
+      "estimated_fields": [
+        "price_krw",
+        "calories_kcal",
+        "ingredients",
+        "allergens"
+      ],
       "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
     },
     {
@@ -8130,6 +8483,11 @@
       "price_options_krw": {},
       "optional_sides": [],
       "origin_notes": [],
+      "estimated_fields": [
+        "calories_kcal",
+        "ingredients",
+        "allergens"
+      ],
       "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
     },
     {
@@ -8184,6 +8542,11 @@
       "price_options_krw": {},
       "optional_sides": [],
       "origin_notes": [],
+      "estimated_fields": [
+        "calories_kcal",
+        "ingredients",
+        "allergens"
+      ],
       "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
     },
     {
@@ -8238,6 +8601,12 @@
       "price_options_krw": {},
       "optional_sides": [],
       "origin_notes": [],
+      "estimated_fields": [
+        "price_krw",
+        "calories_kcal",
+        "ingredients",
+        "allergens"
+      ],
       "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
     },
     {
@@ -8292,6 +8661,12 @@
       "price_options_krw": {},
       "optional_sides": [],
       "origin_notes": [],
+      "estimated_fields": [
+        "price_krw",
+        "calories_kcal",
+        "ingredients",
+        "allergens"
+      ],
       "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
     },
     {
@@ -8342,6 +8717,11 @@
       "price_options_krw": {},
       "optional_sides": [],
       "origin_notes": [],
+      "estimated_fields": [
+        "calories_kcal",
+        "ingredients",
+        "allergens"
+      ],
       "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
     },
     {
@@ -8392,6 +8772,11 @@
       "price_options_krw": {},
       "optional_sides": [],
       "origin_notes": [],
+      "estimated_fields": [
+        "calories_kcal",
+        "ingredients",
+        "allergens"
+      ],
       "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
     },
     {
@@ -8442,6 +8827,12 @@
       "price_options_krw": {},
       "optional_sides": [],
       "origin_notes": [],
+      "estimated_fields": [
+        "price_krw",
+        "calories_kcal",
+        "ingredients",
+        "allergens"
+      ],
       "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
     },
     {
@@ -8498,6 +8889,12 @@
       "price_options_krw": {},
       "optional_sides": [],
       "origin_notes": [],
+      "estimated_fields": [
+        "price_krw",
+        "calories_kcal",
+        "ingredients",
+        "allergens"
+      ],
       "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
     },
     {
@@ -8546,6 +8943,11 @@
       "price_options_krw": {},
       "optional_sides": [],
       "origin_notes": [],
+      "estimated_fields": [
+        "calories_kcal",
+        "ingredients",
+        "allergens"
+      ],
       "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
     },
     {
@@ -8598,6 +9000,11 @@
       "price_options_krw": {},
       "optional_sides": [],
       "origin_notes": [],
+      "estimated_fields": [
+        "calories_kcal",
+        "ingredients",
+        "allergens"
+      ],
       "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
     },
     {
@@ -8652,6 +9059,12 @@
       "price_options_krw": {},
       "optional_sides": [],
       "origin_notes": [],
+      "estimated_fields": [
+        "price_krw",
+        "calories_kcal",
+        "ingredients",
+        "allergens"
+      ],
       "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
     }
   ]

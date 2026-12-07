@@ -1,4 +1,4 @@
-export type DatasetSourceId = "ku_actual" | "sample";
+export type DatasetSourceId = "ku_actual";
 
 export type BudgetCategory = "B1" | "B2" | "B3" | "B4" | "B5";
 export type CalorieCategory = "C1" | "C2" | "C3" | "C4" | "C5";
@@ -50,6 +50,7 @@ export interface MenuItem {
   price_options_krw?: Record<string, number>;
   optional_sides?: string[];
   origin_notes?: string[];
+  estimated_fields?: string[];
   estimation_comment?: string;
   source?: string;
 }
@@ -81,6 +82,19 @@ export interface SurveyInput {
   caloriePreference: CalorieCategory | "ANY";
   cravingTags: string[];
   naturalLanguageRequest: string;
+  refinementRequest?: string;
+}
+
+export interface RefinementInterpretation {
+  rawRequest: string;
+  appliedSummary: string[];
+  clarificationNeeded?: string;
+  allergyRedirectNotice?: string;
+  maxPriceKrw?: number;
+  preferCheaper?: boolean;
+  switchedFoodStyle?: "noodles" | "rice" | "soup" | null;
+  spiceOverride?: "less_spicy" | "more_spicy" | null;
+  isAmbiguous: boolean;
 }
 
 export interface ScoreBreakdown {
@@ -121,6 +135,7 @@ export interface RecommendationApiResponse {
   geminiModel?: string;
   fallbackReason?: string;
   summaryBanner: string;
+  refinement?: RefinementInterpretation;
   datasetMeta: {
     dataset_id: DatasetSourceId;
     dataset_label: string;

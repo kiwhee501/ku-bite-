@@ -11,6 +11,7 @@ import { StepCafeterias } from "@/components/steps/StepCafeterias";
 import { StepCalories } from "@/components/steps/StepCalories";
 import { StepCraving } from "@/components/steps/StepCraving";
 import { getKuDataset } from "@/data/datasets";
+import { reconcileComparisonSelection } from "@/lib/comparison";
 import { PROFILE_STORAGE_KEY } from "@/lib/constants";
 import {
   BudgetCategory,
@@ -87,6 +88,13 @@ function AdvisorContent() {
   const [results, setResults] = useState<RecommendationApiResponse | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [refinementText, setRefinementText] = useState("");
+  const [isRefining, setIsRefining] = useState(false);
+  const [refineError, setRefineError] = useState<string | null>(null);
+  const [refineSequence, setRefineSequence] = useState(0);
+  const [selectedComparisonIds, setSelectedComparisonIds] = useState<string[]>([]);
+  const [isComparing, setIsComparing] = useState(false);
+  const [comparisonChangeNotice, setComparisonChangeNotice] = useState<string | null>(null);
 
   const handleProfileChange = (next: SavedDietaryProfile) => {
     const stamped: SavedDietaryProfile = {
@@ -112,9 +120,11 @@ function AdvisorContent() {
     }
   };
 
-  const fetchRecommendations = async () => {
+  const fetchRecommendations = async (activeRefinement?: string) => {
+    if (isLoading || isRefining) return;
     setIsLoading(true);
     setErrorMessage(null);
+    setRefineError(null);
     try {
       const response = await fetch("/api/recommend", {
         method: "POST",
@@ -129,6 +139,7 @@ function AdvisorContent() {
           caloriePreference,
           cravingTags,
           naturalLanguageRequest,
+          ...(activeRefinement ? { refinementRequest: activeRefinement } : {}),
         }),
       });
 
@@ -137,6 +148,9 @@ function AdvisorContent() {
       }
 
       const payload = (await response.json()) as RecommendationApiResponse;
+      const reconciled = reconcileComparisonSelection(selectedComparisonIds, payload);
+      setSelectedComparisonIds(reconciled.keptIds);
+      setComparisonChangeNotice(reconciled.changeNotice);
       setResults(payload);
     } catch {
       setErrorMessage("Could not generate recommendations right now. Please try again.");
@@ -145,13 +159,68 @@ function AdvisorContent() {
     }
   };
 
+  const handleRefineRecommendations = async (requestText: string) => {
+    if (isRefining || isLoading) return;
+    setIsRefining(true);
+    setRefineError(null);
+    try {
+      const response = await fetch("/api/recommend", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          datasetId: "ku_actual",
+          profile,
+          selectedCafeteriaIds,
+          dayFilter,
+          mealPeriodFilter,
+          budgetPreference,
+          caloriePreference,
+          cravingTags,
+          naturalLanguageRequest,
+          refinementRequest: requestText,
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error(`Refinement failed (${response.status})`);
+      }
+
+      const payload = (await response.json()) as RecommendationApiResponse;
+      const reconciled = reconcileComparisonSelection(selectedComparisonIds, payload);
+      setSelectedComparisonIds(reconciled.keptIds);
+      setComparisonChangeNotice(reconciled.changeNotice);
+      setResults(payload);
+      setRefinementText("");
+      setRefineSequence((seq) => seq + 1);
+    } catch {
+      setRefineError(
+        "Could not update recommendations right now. Your request was kept—please try again."
+      );
+    } finally {
+      setIsRefining(false);
+    }
+  };
+
+  const handleToggleCompare = (menuId: string) => {
+    setComparisonChangeNotice(null);
+    setSelectedComparisonIds((prev) =>
+      prev.includes(menuId) ? prev.filter((id) => id !== menuId) : [...prev, menuId]
+    );
+  };
+
+  const handleRemoveCompare = (menuId: string) => {
+    setSelectedComparisonIds((prev) => prev.filter((id) => id !== menuId));
+  };
+
   const handleSelectStep = (step: number) => {
     setResults(null);
+    setIsComparing(false);
     setCurrentStep(step);
   };
 
   const handleGoHome = () => {
     setResults(null);
+    setIsComparing(false);
     setHasStarted(false);
   };
 
@@ -201,11 +270,31 @@ function AdvisorContent() {
         ) : results ? (
           <ResultsView
             data={results}
+            userAllergies={profile.allergies}
+            refinementText={refinementText}
+            isRefining={isRefining}
+            refineError={refineError}
+            refineSequence={refineSequence}
+            selectedComparisonIds={selectedComparisonIds}
+            isComparing={isComparing}
+            comparisonChangeNotice={comparisonChangeNotice}
+            onChangeRefinementText={setRefinementText}
+            onRefine={handleRefineRecommendations}
+            onToggleCompare={handleToggleCompare}
+            onRemoveCompare={handleRemoveCompare}
+            onClearCompare={() => {
+              setSelectedComparisonIds([]);
+              setComparisonChangeNotice(null);
+            }}
+            onOpenComparison={() => setIsComparing(true)}
+            onCloseComparison={() => setIsComparing(false)}
+            onDismissComparisonNotice={() => setComparisonChangeNotice(null)}
             onEditSurvey={(step = 1) => {
               setResults(null);
+              setIsComparing(false);
               setCurrentStep(step);
             }}
-            onRerun={fetchRecommendations}
+            onRerun={() => fetchRecommendations(results.refinement?.rawRequest)}
           />
         ) : (
           <>
@@ -255,7 +344,7 @@ function AdvisorContent() {
                 onChangeCravingTags={setCravingTags}
                 onChangeNaturalLanguageRequest={setNaturalLanguageRequest}
                 onBack={() => setCurrentStep(4)}
-                onSubmit={fetchRecommendations}
+                onSubmit={() => fetchRecommendations()}
               />
             )}
           </>

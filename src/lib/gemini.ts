@@ -21,12 +21,19 @@ export interface GeminiEnhanceResult {
   recommendations: RecommendedMenu[];
 }
 
+export interface GeminiEnhanceOptions {
+  fetchImpl?: typeof fetch;
+  apiKeyOverride?: string;
+}
+
 export async function enhanceRecommendationsWithGemini(
   candidates: RecommendedMenu[],
-  input: SurveyInput
+  input: SurveyInput,
+  options?: GeminiEnhanceOptions
 ): Promise<GeminiEnhanceResult> {
-  const apiKey = process.env.GEMINI_API_KEY?.trim();
+  const apiKey = (options?.apiKeyOverride ?? process.env.GEMINI_API_KEY)?.trim();
   const model = process.env.GEMINI_MODEL?.trim() || "gemini-2.5-flash";
+  const fetchFn = options?.fetchImpl ?? fetch;
 
   if (!apiKey) {
     return {
@@ -81,11 +88,12 @@ export async function enhanceRecommendationsWithGemini(
       calorie_tier: input.caloriePreference,
       todays_cravings: input.cravingTags,
       natural_language_request: input.naturalLanguageRequest || "(none provided)",
+      refinement_request: input.refinementRequest || "(none)",
       day_filter: input.dayFilter,
       meal_period_filter: input.mealPeriodFilter,
     },
     safe_candidates: compactCandidates,
-    task: "Pick the best 3 menus (or fewer if fewer than 3 candidates exist). Prioritize the student's natural language request, cravings, budget, and calorie target. Explain each dish simply in English (flavor, spice level, key components) and give a concise ordering tip.",
+    task: "Pick the best 3 menus (or fewer if fewer than 3 candidates exist). Prioritize the student's latest refinement request (if any), natural language request, cravings, budget, and calorie target. Explain each dish simply in English (flavor, spice level, key components) and give a concise ordering tip.",
   });
 
   const controller = new AbortController();
@@ -96,7 +104,7 @@ export async function enhanceRecommendationsWithGemini(
       model
     )}:generateContent?key=${encodeURIComponent(apiKey)}`;
 
-    const res = await fetch(endpoint, {
+    const res = await fetchFn(endpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       signal: controller.signal,
@@ -133,14 +141,19 @@ export async function enhanceRecommendationsWithGemini(
     }
 
     const parsed = JSON.parse(rawText) as GeminiPayload;
-    const validPicks = (parsed.picks || []).filter(
+    const rawPicks = Array.isArray(parsed.picks) ? parsed.picks : [];
+    const validPicks = rawPicks.filter(
       (pick) => pick && typeof pick.menu_id === "string" && candidateMap.has(pick.menu_id)
     );
+    const rejectedCount = rawPicks.length - validPicks.length;
 
     if (validPicks.length === 0) {
       return {
         usedGemini: false,
-        fallbackReason: "Gemini output did not match safe candidates. Switched to Smart Local Scoring.",
+        fallbackReason:
+          rejectedCount > 0
+            ? "Gemini suggested ineligible or unverified menu items; rejected by safety check. Switched to Smart Local Scoring."
+            : "Gemini output did not match safe candidates. Switched to Smart Local Scoring.",
         recommendations: candidates,
       };
     }

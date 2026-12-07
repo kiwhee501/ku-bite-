@@ -1,16 +1,22 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   AlertTriangle,
   Bot,
+  Check,
   ChevronDown,
   ChevronUp,
+  Clock,
   Cpu,
   Flame,
   Info,
+  Loader2,
   MapPin,
+  MessageSquarePlus,
+  Plus,
   RotateCcw,
+  Scale,
   ShieldAlert,
   ShieldCheck,
   Sparkles,
@@ -19,6 +25,7 @@ import {
   Wallet,
   X,
 } from "lucide-react";
+import { ComparisonView } from "@/components/ComparisonView";
 import { ALLERGEN_KO_TO_EMOJI, ALLERGEN_KO_TO_EN } from "@/lib/constants";
 import {
   MenuItem,
@@ -28,6 +35,22 @@ import {
 
 interface ResultsViewProps {
   data: RecommendationApiResponse;
+  userAllergies: string[];
+  refinementText: string;
+  isRefining: boolean;
+  refineError: string | null;
+  refineSequence: number;
+  selectedComparisonIds: string[];
+  isComparing: boolean;
+  comparisonChangeNotice: string | null;
+  onChangeRefinementText: (text: string) => void;
+  onRefine: (requestText: string) => void;
+  onToggleCompare: (menuId: string) => void;
+  onRemoveCompare: (menuId: string) => void;
+  onClearCompare: () => void;
+  onOpenComparison: () => void;
+  onCloseComparison: () => void;
+  onDismissComparisonNotice: () => void;
   onEditSurvey: (step?: number) => void;
   onRerun: () => void;
 }
@@ -64,14 +87,26 @@ function RecommendationCard({
   item,
   rank,
   highlight = false,
+  isSelectedForComparison,
+  selectedComparisonCount,
+  onToggleCompare,
+  onOpenComparison,
 }: {
   item: RecommendedMenu;
   rank: number;
   highlight?: boolean;
+  isSelectedForComparison: boolean;
+  selectedComparisonCount: number;
+  onToggleCompare: (menuId: string) => void;
+  onOpenComparison: () => void;
 }) {
   const [showDetails, setShowDetails] = useState(false);
   const { menu, cafeteria, score } = item;
   const foodType = getFoodCategoryBadge(menu);
+  const isPriceEstimated =
+    Array.isArray(menu.estimated_fields) && menu.estimated_fields.includes("price_krw");
+  const hasPrice = typeof menu.price_krw === "number" && menu.price_krw > 0;
+  const hasCalories = typeof menu.calories_kcal === "number" && menu.calories_kcal > 0;
   const allergenBadges = (menu.allergens || []).map((ko) => ({
     ko,
     en: ALLERGEN_KO_TO_EN[ko] || ko,
@@ -159,10 +194,10 @@ function RecommendationCard({
           </div>
           <div className="min-w-0 flex-1">
             <div className="text-[10px] font-bold uppercase tracking-wider text-amber-700">
-              Price
+              {isPriceEstimated ? "Estimated price" : "Price"}
             </div>
             <div className="truncate text-sm font-extrabold text-stone-900">
-              ₩{menu.price_krw.toLocaleString()}
+              {hasPrice ? `₩${menu.price_krw.toLocaleString()}` : "Information unavailable"}
             </div>
           </div>
         </div>
@@ -173,10 +208,10 @@ function RecommendationCard({
           </div>
           <div className="min-w-0 flex-1">
             <div className="text-[10px] font-bold uppercase tracking-wider text-orange-700">
-              Calories
+              Est. Calories
             </div>
             <div className="truncate text-sm font-extrabold text-stone-900">
-              ~{menu.calories_kcal} kcal
+              {hasCalories ? `~${menu.calories_kcal} kcal` : "Information unavailable"}
             </div>
           </div>
         </div>
@@ -252,34 +287,77 @@ function RecommendationCard({
               className={`inline-flex items-center gap-1.5 rounded-xl border px-2.5 py-1.5 text-[11px] font-medium ${
                 warn.type === "unknown_allergen_status"
                   ? "border-rose-200 bg-rose-50 text-rose-800"
+                  : warn.type === "unconfirmed_hours"
+                  ? "border-sky-200 bg-sky-50 text-sky-900"
                   : "border-amber-200 bg-amber-50 text-amber-900"
               }`}
             >
-              <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
+              {warn.type === "unconfirmed_hours" ? (
+                <Clock className="h-3.5 w-3.5 shrink-0" />
+              ) : (
+                <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
+              )}
               <span>{warn.message}</span>
             </div>
           ))}
         </div>
       )}
 
-      {/* Expandable Details */}
+      {/* Expandable Details + Comparison Control */}
       <div className="mt-3 border-t border-stone-100 pt-2.5">
-        <button
-          type="button"
-          onClick={() => setShowDetails((v) => !v)}
-          className="inline-flex items-center gap-1 text-xs font-bold text-stone-500 hover:text-[#9E1B32]"
-        >
-          <Tag className="h-3.5 w-3.5" />
-          {showDetails ? (
-            <>
-              Hide details <ChevronUp className="h-3.5 w-3.5" />
-            </>
-          ) : (
-            <>
-              Location details, allergens & score <ChevronDown className="h-3.5 w-3.5" />
-            </>
-          )}
-        </button>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <button
+            type="button"
+            onClick={() => setShowDetails((v) => !v)}
+            className="inline-flex items-center gap-1 text-xs font-bold text-stone-500 hover:text-[#9E1B32]"
+          >
+            <Tag className="h-3.5 w-3.5" />
+            {showDetails ? (
+              <>
+                Hide details <ChevronUp className="h-3.5 w-3.5" />
+              </>
+            ) : (
+              <>
+                Location details, allergens & score <ChevronDown className="h-3.5 w-3.5" />
+              </>
+            )}
+          </button>
+
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => onToggleCompare(menu.menu_id)}
+              aria-pressed={isSelectedForComparison}
+              className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold transition ${
+                isSelectedForComparison
+                  ? "border-[#9E1B32] bg-[#9E1B32] text-white shadow-2xs"
+                  : "border-rose-200 bg-rose-50/70 text-[#9E1B32] hover:bg-rose-100"
+              }`}
+            >
+              {isSelectedForComparison ? (
+                <>
+                  <Check className="h-3.5 w-3.5" />
+                  Added to comparison
+                </>
+              ) : (
+                <>
+                  <Plus className="h-3.5 w-3.5" />
+                  Add to comparison
+                </>
+              )}
+            </button>
+
+            {isSelectedForComparison && selectedComparisonCount >= 2 && (
+              <button
+                type="button"
+                onClick={onOpenComparison}
+                className="rounded-xl border border-stone-200 bg-stone-900 px-2.5 py-1.5 text-xs font-bold text-white hover:bg-stone-800"
+              >
+                Compare →
+              </button>
+            )}
+          </div>
+        </div>
 
         {showDetails && (
           <div className="mt-2.5 space-y-2 rounded-2xl bg-stone-50 p-3.5 text-xs text-stone-600">
@@ -316,11 +394,84 @@ function RecommendationCard({
   );
 }
 
-export function ResultsView({ data, onEditSurvey, onRerun }: ResultsViewProps) {
+export function ResultsView({
+  data,
+  userAllergies,
+  refinementText,
+  isRefining,
+  refineError,
+  refineSequence,
+  selectedComparisonIds,
+  isComparing,
+  comparisonChangeNotice,
+  onChangeRefinementText,
+  onRefine,
+  onToggleCompare,
+  onRemoveCompare,
+  onClearCompare,
+  onOpenComparison,
+  onCloseComparison,
+  onDismissComparisonNotice,
+  onEditSurvey,
+  onRerun,
+}: ResultsViewProps) {
   const [showExcludedModal, setShowExcludedModal] = useState(false);
+  const [localValidationError, setLocalValidationError] = useState<string | null>(null);
+  const [compareTooFewNotice, setCompareTooFewNotice] = useState(false);
+  const resultsTopRef = useRef<HTMLDivElement>(null);
+  const refineSectionRef = useRef<HTMLElement>(null);
+
+  const allVisibleMenus = [...data.topRecommendations, ...data.otherMatches];
+  const selectedComparisonMenus = selectedComparisonIds
+    .map((id) => allVisibleMenus.find((item) => item.menu.menu_id === id))
+    .filter((item): item is RecommendedMenu => Boolean(item));
+
+  useEffect(() => {
+    if (refineSequence > 0) {
+      resultsTopRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }, [refineSequence]);
+
+  const handleOpenComparisonClick = () => {
+    if (selectedComparisonMenus.length < 2) {
+      setCompareTooFewNotice(true);
+      return;
+    }
+    setCompareTooFewNotice(false);
+    onOpenComparison();
+    resultsTopRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  const handleRefineSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (isRefining) return;
+    if (!refinementText.trim()) {
+      setLocalValidationError(
+        'Please enter what you are looking for first (e.g., "I want something warmer, less spicy, and under ₩6,000.").'
+      );
+      return;
+    }
+    setLocalValidationError(null);
+    onRefine(refinementText.trim());
+  };
+
+  if (isComparing) {
+    return (
+      <div ref={resultsTopRef} className="scroll-mt-20">
+        <ComparisonView
+          selectedMenus={selectedComparisonMenus}
+          userAllergies={userAllergies}
+          comparisonChangeNotice={comparisonChangeNotice}
+          onDismissNotice={onDismissComparisonNotice}
+          onRemoveMenu={onRemoveCompare}
+          onBackToCards={onCloseComparison}
+        />
+      </div>
+    );
+  }
 
   return (
-    <div className="space-y-5">
+    <div ref={resultsTopRef} className="space-y-5 scroll-mt-20">
       {/* Compact Colorful Hero Summary */}
       <div className="rounded-3xl border border-rose-100 bg-white p-5 shadow-sm">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -333,7 +484,7 @@ export function ResultsView({ data, onEditSurvey, onRerun }: ResultsViewProps) {
             ) : (
               <span className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-violet-600 to-indigo-600 px-3.5 py-1 text-xs font-bold text-white shadow-2xs">
                 <Cpu className="h-3.5 w-3.5" />
-                Smart Match Engine
+                Smart Match Engine (Local Fallback)
               </span>
             )}
           </div>
@@ -365,6 +516,64 @@ export function ResultsView({ data, onEditSurvey, onRerun }: ResultsViewProps) {
         </div>
 
         <p className="mt-3 text-sm font-bold text-stone-800">{data.summaryBanner}</p>
+
+        {data.refinement && (
+          <div className="mt-3 space-y-2 rounded-2xl border border-rose-200/80 bg-rose-50/50 p-3.5 text-xs">
+            <div className="font-bold text-[#9E1B32]">
+              Refined Request: &ldquo;{data.refinement.rawRequest}&rdquo;
+            </div>
+
+            {data.refinement.appliedSummary.length > 0 && (
+              <div className="flex flex-wrap gap-1.5">
+                {data.refinement.appliedSummary.map((item) => (
+                  <span
+                    key={item}
+                    className="inline-flex items-center rounded-full bg-white px-2.5 py-1 text-[11px] font-bold text-stone-800 ring-1 ring-rose-200"
+                  >
+                    ✓ {item}
+                  </span>
+                ))}
+              </div>
+            )}
+
+            {data.refinement.allergyRedirectNotice && (
+              <div className="flex flex-col gap-2 rounded-xl border border-rose-300 bg-white p-3 text-rose-900 sm:flex-row sm:items-center sm:justify-between">
+                <span>🛡️ {data.refinement.allergyRedirectNotice}</span>
+                <button
+                  type="button"
+                  onClick={() => onEditSurvey(1)}
+                  className="shrink-0 rounded-lg bg-[#9E1B32] px-3 py-1.5 text-[11px] font-bold text-white hover:bg-[#7A1224]"
+                >
+                  Edit Allergies (Step 1)
+                </button>
+              </div>
+            )}
+
+            {data.refinement.clarificationNeeded && (
+              <div className="flex flex-col gap-2 rounded-xl border border-amber-300 bg-amber-50 p-3 text-amber-900 sm:flex-row sm:items-center sm:justify-between">
+                <span>❓ {data.refinement.clarificationNeeded}</span>
+                <div className="flex shrink-0 gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      refineSectionRef.current?.scrollIntoView({ behavior: "smooth" })
+                    }
+                    className="rounded-lg border border-amber-300 bg-white px-2.5 py-1 text-[11px] font-bold text-amber-900 hover:bg-amber-100"
+                  >
+                    Clarify Below
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onEditSurvey(1)}
+                    className="rounded-lg bg-amber-600 px-2.5 py-1 text-[11px] font-bold text-white hover:bg-amber-700"
+                  >
+                    Edit Survey
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+        )}
 
         <div className="mt-4 grid grid-cols-3 gap-2 sm:gap-2.5">
           <div className="min-w-0 rounded-2xl border border-emerald-200 bg-emerald-50/70 p-2.5 sm:p-3">
@@ -409,6 +618,100 @@ export function ResultsView({ data, onEditSurvey, onRerun }: ResultsViewProps) {
         </span>
       </div>
 
+      {/* Comparison Selection Bar */}
+      {allVisibleMenus.length > 0 && (
+        <section
+          aria-label="Menu comparison selection"
+          className="rounded-3xl border border-rose-200/80 bg-white p-4 shadow-xs"
+        >
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 text-sm font-extrabold text-stone-900">
+                  <Scale className="h-4 w-4 text-[#9E1B32]" />
+                  Compare Menus
+                </span>
+                <span className="rounded-full bg-rose-100 px-2.5 py-0.5 text-xs font-bold text-[#9E1B32]">
+                  {selectedComparisonMenus.length} selected
+                </span>
+              </div>
+              <p className="mt-0.5 text-xs text-stone-500">
+                {selectedComparisonMenus.length < 2
+                  ? "Select at least two menus using \"Add to comparison\" to view them side by side."
+                  : "Ready to compare price, calories, cafeteria, and recorded allergens."}
+              </p>
+            </div>
+
+            <div className="flex shrink-0 flex-wrap items-center gap-2">
+              {selectedComparisonMenus.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    onClearCompare();
+                    setCompareTooFewNotice(false);
+                  }}
+                  className="rounded-xl border border-stone-200 bg-white px-3 py-2 text-xs font-bold text-stone-600 hover:bg-stone-50"
+                >
+                  Clear
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={handleOpenComparisonClick}
+                className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition ${
+                  selectedComparisonMenus.length >= 2
+                    ? "bg-[#9E1B32] text-white shadow-xs hover:bg-[#7A1224]"
+                    : "border border-stone-200 bg-stone-100 text-stone-700 hover:bg-stone-200"
+                }`}
+              >
+                <Scale className="h-3.5 w-3.5" />
+                Compare Selected ({selectedComparisonMenus.length})
+              </button>
+            </div>
+          </div>
+
+          {selectedComparisonMenus.length > 0 && (
+            <div className="mt-3 flex flex-wrap gap-1.5 border-t border-stone-100 pt-3">
+              {selectedComparisonMenus.map((item) => (
+                <span
+                  key={`chip-${item.menu.menu_id}`}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-rose-200 bg-rose-50 px-2.5 py-1 text-xs font-bold text-[#9E1B32]"
+                >
+                  <span className="max-w-[180px] truncate">{item.menu.menu_name_en}</span>
+                  <button
+                    type="button"
+                    onClick={() => onRemoveCompare(item.menu.menu_id)}
+                    aria-label={`Remove ${item.menu.menu_name_en} from comparison`}
+                    className="rounded-full p-0.5 hover:bg-rose-200/70"
+                  >
+                    <X className="h-3 w-3" />
+                  </button>
+                </span>
+              ))}
+            </div>
+          )}
+
+          {compareTooFewNotice && selectedComparisonMenus.length < 2 && (
+            <div className="mt-2.5 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-900">
+              Please select at least 2 menus before opening the comparison table.
+            </div>
+          )}
+
+          {comparisonChangeNotice && (
+            <div className="mt-2.5 flex flex-col gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs font-medium text-amber-900 sm:flex-row sm:items-center sm:justify-between">
+              <span>ℹ️ {comparisonChangeNotice}</span>
+              <button
+                type="button"
+                onClick={onDismissComparisonNotice}
+                className="shrink-0 self-start rounded-lg bg-white px-2.5 py-1 text-[11px] font-bold text-amber-900 ring-1 ring-amber-300"
+              >
+                Dismiss
+              </button>
+            </div>
+          )}
+        </section>
+      )}
+
       {/* Top 3 Recommendations */}
       {data.topRecommendations.length === 0 ? (
         <div className="rounded-3xl border border-stone-200 bg-white p-8 text-center shadow-sm">
@@ -442,6 +745,13 @@ export function ResultsView({ data, onEditSurvey, onRerun }: ResultsViewProps) {
                 item={item}
                 rank={idx + 1}
                 highlight
+                isSelectedForComparison={selectedComparisonIds.includes(item.menu.menu_id)}
+                selectedComparisonCount={selectedComparisonMenus.length}
+                onToggleCompare={(id) => {
+                  setCompareTooFewNotice(false);
+                  onToggleCompare(id);
+                }}
+                onOpenComparison={handleOpenComparisonClick}
               />
             ))}
           </div>
@@ -458,11 +768,129 @@ export function ResultsView({ data, onEditSurvey, onRerun }: ResultsViewProps) {
           </div>
           <div className="grid gap-3.5">
             {data.otherMatches.map((item, idx) => (
-              <RecommendationCard key={item.menu.menu_id} item={item} rank={idx + 4} />
+              <RecommendationCard
+                key={item.menu.menu_id}
+                item={item}
+                rank={idx + 4}
+                isSelectedForComparison={selectedComparisonIds.includes(item.menu.menu_id)}
+                selectedComparisonCount={selectedComparisonMenus.length}
+                onToggleCompare={(id) => {
+                  setCompareTooFewNotice(false);
+                  onToggleCompare(id);
+                }}
+                onOpenComparison={handleOpenComparisonClick}
+              />
             ))}
           </div>
         </section>
       )}
+
+      {/* Bottom Additional Request / Refinement Section */}
+      <section
+        ref={refineSectionRef}
+        aria-labelledby="refine-heading"
+        className="rounded-3xl border border-rose-200 bg-gradient-to-br from-rose-50/70 via-white to-amber-50/50 p-5 shadow-sm sm:p-6"
+      >
+        <div className="flex items-start gap-3">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#9E1B32] text-white shadow-xs">
+            <MessageSquarePlus className="h-5 w-5" />
+          </div>
+          <div className="min-w-0 flex-1">
+            <h2 id="refine-heading" className="text-lg font-black text-stone-900">
+              Still looking for something else?
+            </h2>
+            <p className="mt-1 text-xs font-medium text-stone-600">
+              Tell us how to adjust these results. Your saved allergies stay strictly protected.
+            </p>
+          </div>
+        </div>
+
+        <form onSubmit={handleRefineSubmit} className="mt-4 space-y-3">
+          <div>
+            <label htmlFor="refine-request-input" className="sr-only">
+              Describe what you want instead
+            </label>
+            <textarea
+              id="refine-request-input"
+              rows={3}
+              maxLength={500}
+              value={refinementText}
+              disabled={isRefining}
+              onChange={(e) => {
+                onChangeRefinementText(e.target.value);
+                if (localValidationError) setLocalValidationError(null);
+              }}
+              placeholder="Describe what you would prefer instead..."
+              className="w-full rounded-2xl border border-rose-200 bg-white p-3.5 text-sm text-stone-900 placeholder:text-stone-400 focus:border-[#9E1B32] focus:outline-none focus:ring-2 focus:ring-[#9E1B32]/20 disabled:opacity-60"
+            />
+            <p className="mt-1.5 text-xs text-stone-500">
+              Example:{" "}
+              <button
+                type="button"
+                disabled={isRefining}
+                onClick={() => {
+                  onChangeRefinementText("I want something warmer, less spicy, and under ₩6,000.");
+                  setLocalValidationError(null);
+                }}
+                className="font-semibold text-[#9E1B32] underline decoration-rose-300 hover:text-[#7A1224]"
+              >
+                &ldquo;I want something warmer, less spicy, and under ₩6,000.&rdquo;
+              </button>
+            </p>
+          </div>
+
+          {localValidationError && (
+            <div className="rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-xs font-semibold text-amber-900">
+              {localValidationError}
+            </div>
+          )}
+
+          {refineError && (
+            <div className="flex flex-col gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-semibold text-rose-900 sm:flex-row sm:items-center sm:justify-between">
+              <span>{refineError}</span>
+              <button
+                type="button"
+                disabled={isRefining}
+                onClick={() => onRefine(refinementText.trim())}
+                className="shrink-0 rounded-lg bg-[#9E1B32] px-3 py-1.5 text-[11px] font-bold text-white hover:bg-[#7A1224]"
+              >
+                Try Again
+              </button>
+            </div>
+          )}
+
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+            <span className="text-[11px] text-stone-500">
+              Need to change allergies?{" "}
+              <button
+                type="button"
+                onClick={() => onEditSurvey(1)}
+                className="font-bold text-[#9E1B32] underline decoration-rose-300"
+              >
+                Edit Step 1 Allergies
+              </button>
+            </span>
+
+            <button
+              type="submit"
+              disabled={isRefining}
+              className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#9E1B32] to-[#D9385A] px-6 py-3 text-sm font-bold text-white shadow-md shadow-rose-900/15 transition hover:brightness-105 disabled:cursor-wait disabled:opacity-70 sm:w-auto"
+            >
+              {isRefining ? (
+                <>
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                  Updating Recommendations...
+                </>
+              ) : (
+                <>
+                  <Sparkles className="h-4 w-4" />
+                  Update My Recommendations
+                </>
+              )}
+            </button>
+          </div>
+        </form>
+      </section>
 
       {/* Excluded by Allergy Modal */}
       {showExcludedModal && (

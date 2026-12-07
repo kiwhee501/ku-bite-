@@ -7,6 +7,7 @@ import {
   ExcludedMenuSummary,
   MenuItem,
   RecommendedMenu,
+  RefinementInterpretation,
   SafetyWarning,
   ScoreBreakdown,
   SurveyInput,
@@ -239,18 +240,18 @@ function scoreCravingAndQuery(
 
   if (q) {
     const queryMatchers: Array<{ test: RegExp; match: () => boolean; label: string }> = [
-      { test: /\b(not spicy|non-spicy|no spice|mild)\b/, match: () => !SIGNALS.spicy.test(corpus), label: "Non-spicy match" },
+      { test: /\b(not spicy|non-spicy|no spice|less spicy|milder|mild)\b/, match: () => !SIGNALS.spicy.test(corpus), label: "Less spicy / mild match" },
       { test: /\b(no pork|without pork|halal)\b/, match: () => !SIGNALS.pork.test(corpus) && !menu.allergens.includes("돼지고기"), label: "Pork-free match" },
       { test: /\b(no beef|without beef)\b/, match: () => !SIGNALS.beef.test(corpus) && !menu.allergens.includes("쇠고기"), label: "Beef-free match" },
-      { test: /\b(soup|warm|broth|hot|rainy|chilly|cold)\b/, match: () => SIGNALS.soup.test(corpus), label: "Matches warm/soup request" },
-      { test: /\b(spicy|hot spice|chili)\b(?!.*not)/, match: () => SIGNALS.spicy.test(corpus) && !/\bnot spicy|non-spicy|no spice\b/.test(q), label: "Matches spicy request" },
+      { test: /\b(soup|soupy|warm|warmer|broth|stew|hot soup|rainy|chilly|cold)\b/, match: () => SIGNALS.soup.test(corpus), label: "Matches warm/soup request" },
+      { test: /\b(spicy|spicier|hot spice|chili)\b/, match: () => !/\b(not|non|no|less)\s+spicy\b/.test(q) && SIGNALS.spicy.test(corpus), label: "Matches spicy request" },
       { test: /\b(noodle|noodles|ramen|udon|pasta)\b/, match: () => SIGNALS.noodle.test(corpus), label: "Matches noodle request" },
-      { test: /\b(rice|bibimbap|bowl)\b/, match: () => SIGNALS.rice.test(corpus), label: "Matches rice request" },
+      { test: /\b(rice|bibimbap|bowl)\b/, match: () => !/\b(instead of|no)\s+rice\b/.test(q) && SIGNALS.rice.test(corpus), label: "Matches rice request" },
       { test: /\b(chicken)\b/, match: () => SIGNALS.chicken.test(corpus), label: "Chicken dish" },
-      { test: /\b(beef|steak|bulgogi)\b/, match: () => SIGNALS.beef.test(corpus), label: "Beef dish" },
+      { test: /\b(beef|steak|bulgogi)\b/, match: () => !/\b(no|without)\s+beef\b/.test(q) && SIGNALS.beef.test(corpus), label: "Beef dish" },
       { test: /\b(crispy|fried|cutlet|katsu)\b/, match: () => SIGNALS.crispy.test(corpus), label: "Crispy dish" },
-      { test: /\b(light|healthy|diet|salad|low cal)\b/, match: () => menu.calories_kcal <= 580 || SIGNALS.light.test(corpus), label: "Lighter option" },
-      { test: /\b(cheap|budget|affordable|1000)\b/, match: () => menu.price_krw <= 4500, label: "Budget-friendly" },
+      { test: /\b(light|lighter|healthy|diet|salad|low cal|lower calorie)\b/, match: () => menu.calories_kcal <= 580 || SIGNALS.light.test(corpus), label: "Lighter option" },
+      { test: /\b(cheap|cheaper|less expensive|affordable|budget|1000)\b/, match: () => menu.price_krw <= 5000, label: "Budget-friendly" },
       { test: /\b(breakfast|morning)\b/, match: () => menu.meal_period === "BREAKFAST", label: "Breakfast option" },
     ];
 
@@ -318,16 +319,26 @@ function buildSafetyWarnings(
   }
 
   if (menu.meal_period === "UNKNOWN" || (cafeteria?.hours && cafeteria.hours.includes("미확인"))) {
+    const hoursMessage =
+      menu.cafeteria_id === "CAF06"
+        ? "Operating hours: Weekdays 10:00 AM – 7:30 PM (until 6:00 PM during breaks), Sat 10:00 AM – 3:00 PM."
+        : cafeteria?.hours_en
+        ? `Operating hours: ${cafeteria.hours_en}`
+        : "Operating hours: Weekdays 10:00 AM – 7:30 PM (until 6:00 PM during breaks), Sat 10:00 AM – 3:00 PM.";
     warnings.push({
       type: "unconfirmed_hours",
-      message: "Exact serving time or floor for this dish is unconfirmed—verify operating hours before visiting.",
+      message: hoursMessage,
     });
   }
 
   return warnings;
 }
 
-export function runDeterministicRecommender(dataset: DatasetBundle, input: SurveyInput): {
+export function runDeterministicRecommender(
+  dataset: DatasetBundle,
+  input: SurveyInput,
+  refinement?: RefinementInterpretation
+): {
   cafeteriaFilteredCount: number;
   safeCandidates: RecommendedMenu[];
   excludedByAllergy: ExcludedMenuSummary[];
@@ -387,25 +398,81 @@ export function runDeterministicRecommender(dataset: DatasetBundle, input: Surve
     safeMenus.push(menu);
   }
 
-  // 3. Score safe menus
-  const scored: RecommendedMenu[] = safeMenus.map((menu) => {
+  // 3. Apply explicit refinement price cap (if requested) after allergy gate
+  const eligibleMenus =
+    refinement?.maxPriceKrw !== undefined
+      ? safeMenus.filter((menu) => menu.price_krw <= refinement.maxPriceKrw!)
+      : safeMenus;
+
+  // 4. Score eligible menus
+  const scored: RecommendedMenu[] = eligibleMenus.map((menu) => {
     const cafeteria = cafMap.get(menu.cafeteria_id);
+    const corpus = buildSearchCorpus(menu);
     const budgetRes = scoreBudget(menu, input.budgetPreference);
     const calorieRes = scoreCalories(menu, input.caloriePreference);
     const prefRes = scorePreferences(menu, input.profile.basePreferences);
     const cravingRes = scoreCravingAndQuery(menu, input.cravingTags, input.naturalLanguageRequest);
 
+    let budgetPoints = budgetRes.points;
+    let prefPoints = prefRes.points;
+    let cravingPoints = cravingRes.points;
+    const extraReasons: string[] = [];
+
+    if (refinement?.maxPriceKrw !== undefined) {
+      extraReasons.push(`Within ₩${refinement.maxPriceKrw.toLocaleString()} limit`);
+    }
+
+    if (refinement?.preferCheaper) {
+      if (menu.price_krw <= 3000) {
+        budgetPoints = 30;
+        extraReasons.push(`Very affordable (₩${menu.price_krw.toLocaleString()})`);
+      } else if (menu.price_krw <= 5500) {
+        budgetPoints = Math.min(30, budgetPoints + 6);
+      } else if (menu.price_krw >= 7500) {
+        budgetPoints = Math.max(0, budgetPoints - 14);
+      }
+    }
+
+    if (refinement?.switchedFoodStyle === "noodles") {
+      if (SIGNALS.noodle.test(corpus)) {
+        prefPoints = Math.min(25, prefPoints + 12);
+        cravingPoints = Math.min(20, cravingPoints + 6);
+        extraReasons.push("Noodle option");
+      } else if (SIGNALS.rice.test(corpus)) {
+        prefPoints = Math.max(0, prefPoints - 12);
+      }
+    } else if (refinement?.switchedFoodStyle === "rice") {
+      if (SIGNALS.rice.test(corpus)) {
+        prefPoints = Math.min(25, prefPoints + 12);
+        cravingPoints = Math.min(20, cravingPoints + 6);
+        extraReasons.push("Rice option");
+      } else if (SIGNALS.noodle.test(corpus)) {
+        prefPoints = Math.max(0, prefPoints - 12);
+      }
+    }
+
+    if (refinement?.spiceOverride === "less_spicy" && SIGNALS.spicy.test(corpus)) {
+      prefPoints = Math.max(0, prefPoints - 15);
+      cravingPoints = Math.max(0, cravingPoints - 12);
+    } else if (refinement?.spiceOverride === "more_spicy" && SIGNALS.spicy.test(corpus)) {
+      cravingPoints = Math.min(20, cravingPoints + 8);
+    }
+
     const score: ScoreBreakdown = {
-      budget: budgetRes.points,
+      budget: budgetPoints,
       calories: calorieRes.points,
-      preferences: prefRes.points,
-      cravingAndQuery: cravingRes.points,
-      total: budgetRes.points + calorieRes.points + prefRes.points + cravingRes.points,
+      preferences: prefPoints,
+      cravingAndQuery: cravingPoints,
+      total: Math.min(
+        100,
+        Math.max(0, budgetPoints + calorieRes.points + prefPoints + cravingPoints)
+      ),
     };
 
     const matchReasons = Array.from(
       new Set(
         [
+          ...extraReasons,
           budgetRes.reason,
           calorieRes.reason,
           ...prefRes.reasons,

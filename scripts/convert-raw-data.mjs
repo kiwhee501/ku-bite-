@@ -46,7 +46,7 @@ const CAFETERIA_EN_META = {
     short_name_en: "Alumni Hall (교우회관)",
     building_en: "KU Alumni Hall (교우회관, floor unconfirmed)",
     campus_zone: "Main / East Campus",
-    hours_en: "Operating days & hours unconfirmed (please check on-site)",
+    hours_en: "Weekdays 10:00 AM–7:30 PM (until 6:00 PM during breaks) · Sat 10:00 AM–3:00 PM",
   },
 };
 

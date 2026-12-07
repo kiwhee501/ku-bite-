@@ -238,14 +238,20 @@ function normalizeKo(text) {
   return (text || "").replace(/\s+/g, "").replace(/[()[\]*.,]/g, "").trim();
 }
 
-function extractPrice(text, fallback) {
+function extractPriceWithSource(text, fallback) {
   const match = text.match(/([\d,]+)\s*₩|₩\s*([\d,]+)/);
   if (match) {
     const raw = (match[1] || match[2]).replace(/,/g, "");
     const num = Number(raw);
-    if (!Number.isNaN(num) && num > 0) return num;
+    if (!Number.isNaN(num) && num > 0) {
+      return { price: num, isEstimated: false };
+    }
   }
-  return fallback;
+  return { price: fallback, isEstimated: true };
+}
+
+function extractPrice(text, fallback) {
+  return extractPriceWithSource(text, fallback).price;
 }
 
 function mapMealPeriod(mealTypeRaw) {
@@ -501,6 +507,8 @@ function parseCaf04(rows, meta) {
     const items = koreanLine.split(/\s+/).filter(Boolean);
     if (items.length === 0) continue;
 
+    const priceInfo = extractPriceWithSource(cols[3].text, 6500);
+
     records.push({
       cafeteria_id: "CAF04",
       cafeteria_name: meta.cafeteria_name,
@@ -509,7 +517,8 @@ function parseCaf04(rows, meta) {
       day_of_week,
       meal_period,
       corner: title || mealType || "중식",
-      price_krw: extractPrice(cols[3].text, 6500),
+      price_krw: priceInfo.price,
+      price_estimated: priceInfo.isEstimated,
       meal_components: items,
       hint_en: englishLine,
       optional_sides: [],
@@ -532,6 +541,8 @@ function parseCaf05(rows, meta) {
     if (components.length === 0) continue;
 
     const defaultPrice = /천원|아침|조식/.test(mealType) ? 1000 : 6500;
+    const priceInfo = extractPriceWithSource(cols[3].text, defaultPrice);
+    const priceEstimated = priceInfo.isEstimated && !/천원|아침|조식/.test(mealType);
     records.push({
       cafeteria_id: "CAF05",
       cafeteria_name: meta.cafeteria_name,
@@ -540,7 +551,8 @@ function parseCaf05(rows, meta) {
       day_of_week,
       meal_period,
       corner: mealType,
-      price_krw: extractPrice(cols[3].text, defaultPrice),
+      price_krw: priceInfo.price,
+      price_estimated: priceEstimated,
       meal_components: components,
       optional_sides,
       origin_notes,
@@ -825,6 +837,12 @@ async function main() {
       price_options_krw: {},
       optional_sides: draft.optional_sides,
       origin_notes: draft.origin_notes,
+      estimated_fields: [
+        ...(draft.price_estimated ? ["price_krw"] : []),
+        "calories_kcal",
+        "ingredients",
+        "allergens",
+      ],
       estimation_comment:
         "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated.",
     };
