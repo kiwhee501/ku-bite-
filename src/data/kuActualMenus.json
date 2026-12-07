@@ -8307,7 +8307,9 @@
       "corner": "천원의아침(테이크아웃)",
       "price_options_krw": {},
       "optional_sides": [],
-      "origin_notes": [],
+      "origin_notes": [
+        "참치/가다랑어:원양산"
+      ],
       "estimated_fields": [
         "calories_kcal",
         "ingredients",
@@ -8362,7 +8364,10 @@
       "corner": "중식(한식반상)",
       "price_options_krw": {},
       "optional_sides": [],
-      "origin_notes": [],
+      "origin_notes": [
+        "우육:호주산",
+        "오징어:페루산"
+      ],
       "estimated_fields": [
         "price_krw",
         "calories_kcal",
@@ -8373,9 +8378,9 @@
     },
     {
       "menu_id": "CAF05-008",
-      "menu_name_ko": "치킨마크니커리",
-      "menu_name_en": "Chicken",
-      "description_en": "Chicken served as a 6-item campus meal at 중식(일품반상).",
+      "menu_name_ko": "치킨마크니커리&통등심돈까스",
+      "menu_name_en": "Chicken Pork Cutlet",
+      "description_en": "Chicken Pork Cutlet served as a 5-item campus meal at 중식(일품반상).",
       "price_krw": 6500,
       "budget_category": "B3",
       "cafeteria_id": "CAF05",
@@ -8389,21 +8394,20 @@
         "화"
       ],
       "meal_components": [
-        "치킨마크니커리",
-        "&통등심돈까스",
+        "치킨마크니커리&통등심돈까스",
         "흑미밥",
         "팽이장국",
         "세발나물생채",
         "배추김치"
       ],
-      "calories_kcal": 870,
-      "calorie_category": "C4",
+      "calories_kcal": 790,
+      "calorie_category": "C3",
       "ingredients": [
-        "치킨마크니커리",
-        "&통등심돈까스",
+        "치킨마크니커리&통등심돈까스",
         "흑미밥",
         "팽이장국",
-        "세발나물생채"
+        "세발나물생채",
+        "배추김치"
       ],
       "allergens": [
         "밀",
@@ -8423,7 +8427,10 @@
       "corner": "중식(일품반상)",
       "price_options_krw": {},
       "optional_sides": [],
-      "origin_notes": [],
+      "origin_notes": [
+        "계육:브라질산",
+        "돈까스/돈육:국내산"
+      ],
       "estimated_fields": [
         "price_krw",
         "calories_kcal",
