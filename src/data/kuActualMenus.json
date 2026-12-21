@@ -1,9 +1,9 @@
 {
   "dataset_id": "ku_actual",
-  "dataset_label": "KU Actual Cafeteria Data (2026-12-14 ~ 2026-12-18)",
+  "dataset_label": "KU Actual Cafeteria Data (2026-12-21 ~ 2026-12-24)",
   "is_sample": false,
-  "start_date": "2026-12-14",
-  "end_date": "2026-12-18",
+  "start_date": "2026-12-21",
+  "end_date": "2026-12-24",
   "cafeterias": [
     {
       "cafeteria_id": "CAF01",
@@ -23,7 +23,7 @@
       "cafeteria_id": "CAF02",
       "cafeteria_name": "자연계 학생식당",
       "menu_type": "WEEKLY",
-      "count": 24,
+      "count": 8,
       "location": "애기능생활관 2층",
       "hours": "카페: 08:00~15:30 / 학생식당: 조식 08:00~09:30 중식 11:00~13:30 / 교직원식당: 중식 11:00~14:00 , 석식: 17:30 ~ 19:00(방학기간 조식,석식운영없음) / 연락처 : 02-3290-4351",
       "source": "https://www.korea.ac.kr/ko/504/subview.do",
@@ -37,7 +37,7 @@
       "cafeteria_id": "CAF03",
       "cafeteria_name": "안암학사 식당",
       "menu_type": "WEEKLY",
-      "count": 20,
+      "count": 8,
       "location": "안암학사 관리동 2층",
       "hours": "천원의 아침밥 08:00~09:30(품절시 조기마감) / 라면, 테이크아웃 8:00~19:00 / 점심 11:30~14:00 / 저녁 17:00~19:00",
       "source": "https://www.korea.ac.kr/ko/505/subview.do",
@@ -51,7 +51,7 @@
       "cafeteria_id": "CAF04",
       "cafeteria_name": "산학관 식당",
       "menu_type": "WEEKLY",
-      "count": 14,
+      "count": 11,
       "location": "자연계 캠퍼스 산학관 1층",
       "hours": "중식 - 11:20 ~ 13:50 / 석식 - 17:30 ~ 18:50(라스트오더 18:30) / 토요일은 점심만 운영 (11:20~13:30)",
       "source": "https://www.korea.ac.kr/ko/506/subview.do",
@@ -65,7 +65,7 @@
       "cafeteria_id": "CAF05",
       "cafeteria_name": "학생회관 학생식당",
       "menu_type": "WEEKLY",
-      "count": 19,
+      "count": 4,
       "location": "학생회관 2층",
       "hours": "조식 8:00~9:30 / 중식11:00~14:00 / 석식운영없음 -(방학기간 조식 운영 없음)",
       "source": "https://www.korea.ac.kr/ko/508/subview.do",
@@ -4602,49 +4602,58 @@
     },
     {
       "menu_id": "CAF02-001",
-      "menu_name_ko": "햄마요컵밥",
-      "menu_name_en": "Ham Mayo Rice Cup",
-      "description_en": "Ham Mayo Rice Cup served as a 3-item morning meal at 학생식당 A.",
-      "price_krw": 1000,
-      "budget_category": "B1",
+      "menu_name_ko": "함박오므라이스",
+      "menu_name_en": "Omelet Rice",
+      "description_en": "Omelet Rice served as a 6-item campus meal at 학생식당.",
+      "price_krw": 6500,
+      "budget_category": "B3",
       "cafeteria_id": "CAF02",
       "cafeteria_name": "자연계 학생식당",
       "location": "애기능생활관 2층",
       "menu_type": "WEEKLY",
-      "serving_date": "2026-12-14",
+      "serving_date": "2026-12-21",
       "day_of_week": "월",
-      "meal_period": "BREAKFAST",
+      "meal_period": "LUNCH",
       "available_days": [
         "월"
       ],
       "meal_components": [
-        "햄마요컵밥",
-        "두유or생수",
-        "삶은계란"
+        "함박오므라이스",
+        "팽이버섯장국",
+        "스위트피치체리",
+        "단무지",
+        "배추김치",
+        "양배추샐러드"
       ],
-      "calories_kcal": 560,
-      "calorie_category": "C2",
+      "calories_kcal": 870,
+      "calorie_category": "C4",
       "ingredients": [
-        "햄마요컵밥",
-        "두유or생수",
-        "삶은계란"
+        "함박오므라이스",
+        "팽이버섯장국",
+        "스위트피치체리",
+        "단무지",
+        "배추김치"
       ],
       "allergens": [
-        "난류",
-        "대두",
-        "돼지고기"
+        "우유",
+        "밀",
+        "새우",
+        "쇠고기"
       ],
       "confirmed_allergens": [],
       "estimated_allergens": [
-        "난류",
-        "대두",
-        "돼지고기"
+        "우유",
+        "밀",
+        "새우",
+        "쇠고기"
       ],
       "allergen_status": "ESTIMATED",
       "source": "https://www.korea.ac.kr/ko/504/subview.do",
-      "corner": "학생식당 A",
+      "corner": "학생식당",
       "price_options_krw": {},
-      "optional_sides": [],
+      "optional_sides": [
+        "크림새우"
+      ],
       "origin_notes": [],
       "estimated_fields": [
         "calories_kcal",
@@ -4655,43 +4664,66 @@
     },
     {
       "menu_id": "CAF02-002",
-      "menu_name_ko": "쑥갓어묵탕",
-      "menu_name_en": "쑥갓어묵탕 Meal Set",
-      "description_en": "쑥갓어묵탕 Meal Set served as a 4-item morning meal at 학생식당 B.",
-      "price_krw": 1000,
-      "budget_category": "B1",
+      "menu_name_ko": "우삼겹된장찌개",
+      "menu_name_en": "Beef Short Plate Soybean Paste Stew",
+      "description_en": "This dish features beef slices and fermented soybean paste in a rich broth.",
+      "price_krw": 7500,
+      "budget_category": "B4",
       "cafeteria_id": "CAF02",
       "cafeteria_name": "자연계 학생식당",
       "location": "애기능생활관 2층",
       "menu_type": "WEEKLY",
-      "serving_date": "2026-12-14",
+      "serving_date": "2026-12-21",
       "day_of_week": "월",
-      "meal_period": "BREAKFAST",
+      "meal_period": "LUNCH",
       "available_days": [
         "월"
       ],
       "meal_components": [
-        "쑥갓어묵탕",
-        "깻잎전",
-        "쌀밥",
-        "배추김치"
+        "우삼겹된장찌개",
+        "삼색계란찜",
+        "비엔나소시지볶음",
+        "상추겉절이",
+        "흑미밥",
+        "깍두기",
+        "양배추샐러드",
+        "누룽지죽",
+        "매실차"
       ],
-      "calories_kcal": 670,
+      "calories_kcal": 690,
       "calorie_category": "C3",
       "ingredients": [
-        "쑥갓어묵탕",
-        "깻잎전",
-        "쌀밥",
-        "배추김치"
+        "우삼겹",
+        "된장",
+        "두부"
       ],
-      "allergens": [],
-      "confirmed_allergens": [],
-      "estimated_allergens": [],
-      "allergen_status": "UNKNOWN",
+      "allergens": [
+        "대두",
+        "쇠고기",
+        "난류",
+        "우유",
+        "새우",
+        "돼지고기"
+      ],
+      "confirmed_allergens": [
+        "대두",
+        "쇠고기"
+      ],
+      "estimated_allergens": [
+        "난류",
+        "우유",
+        "대두",
+        "새우",
+        "돼지고기",
+        "쇠고기"
+      ],
+      "allergen_status": "MIXED",
       "source": "https://www.korea.ac.kr/ko/504/subview.do",
-      "corner": "학생식당 B",
+      "corner": "교직원식당",
       "price_options_krw": {},
-      "optional_sides": [],
+      "optional_sides": [
+        "크림새우"
+      ],
       "origin_notes": [],
       "estimated_fields": [
         "calories_kcal",
@@ -4702,54 +4734,55 @@
     },
     {
       "menu_id": "CAF02-003",
-      "menu_name_ko": "통등심돈가스",
-      "menu_name_en": "Pork Cutlet",
-      "description_en": "Pork Cutlet served as a 7-item campus meal at 학생식당.",
+      "menu_name_ko": "울면",
+      "menu_name_en": "울면 Meal Set",
+      "description_en": "울면 Meal Set served as a 6-item campus meal at 학생식당.",
       "price_krw": 6500,
       "budget_category": "B3",
       "cafeteria_id": "CAF02",
       "cafeteria_name": "자연계 학생식당",
       "location": "애기능생활관 2층",
       "menu_type": "WEEKLY",
-      "serving_date": "2026-12-14",
-      "day_of_week": "월",
+      "serving_date": "2026-12-22",
+      "day_of_week": "화",
       "meal_period": "LUNCH",
       "available_days": [
-        "월"
+        "화"
       ],
       "meal_components": [
-        "통등심돈가스",
-        "모닝빵&딸기잼",
-        "양송이스프",
+        "울면",
+        "유린기",
         "쌀밥",
         "단무지",
         "배추김치",
         "양배추샐러드"
       ],
-      "calories_kcal": 870,
-      "calorie_category": "C4",
+      "calories_kcal": 690,
+      "calorie_category": "C3",
       "ingredients": [
-        "통등심돈가스",
-        "모닝빵&딸기잼",
-        "양송이스프",
+        "울면",
+        "유린기",
         "쌀밥",
-        "단무지"
+        "단무지",
+        "배추김치"
       ],
       "allergens": [
+        "우유",
         "밀",
-        "돼지고기"
+        "새우"
       ],
       "confirmed_allergens": [],
       "estimated_allergens": [
+        "우유",
         "밀",
-        "돼지고기"
+        "새우"
       ],
       "allergen_status": "ESTIMATED",
       "source": "https://www.korea.ac.kr/ko/504/subview.do",
       "corner": "학생식당",
       "price_options_krw": {},
       "optional_sides": [
-        "소떡소떡"
+        "크림새우"
       ],
       "origin_notes": [],
       "estimated_fields": [
@@ -4761,50 +4794,51 @@
     },
     {
       "menu_id": "CAF02-004",
-      "menu_name_ko": "돼지고기김치찌개",
-      "menu_name_en": "Pork Kimchi Stew",
-      "description_en": "Pork Kimchi Stew served as a 9-item campus meal at 교직원식당.",
+      "menu_name_ko": "제육볶음",
+      "menu_name_en": "Spicy Stir-Fried Pork Set",
+      "description_en": "Spicy Stir-Fried Pork Set served as a 8-item campus meal at 교직원식당.",
       "price_krw": 7500,
       "budget_category": "B4",
       "cafeteria_id": "CAF02",
       "cafeteria_name": "자연계 학생식당",
       "location": "애기능생활관 2층",
       "menu_type": "WEEKLY",
-      "serving_date": "2026-12-14",
-      "day_of_week": "월",
+      "serving_date": "2026-12-22",
+      "day_of_week": "화",
       "meal_period": "LUNCH",
       "available_days": [
-        "월"
+        "화"
       ],
       "meal_components": [
-        "돼지고기김치찌개",
-        "스크램블에그",
-        "사각어묵볶음",
-        "도시락김",
+        "제육볶음",
+        "양배추쌈&쌈장",
+        "감자채볶음",
+        "올방개묵무침",
         "흑미밥",
-        "깍두기",
         "양배추샐러드",
-        "누룽지죽",
-        "매실차"
+        "고구마죽",
+        "석류차"
       ],
-      "calories_kcal": 750,
+      "calories_kcal": 690,
       "calorie_category": "C3",
       "ingredients": [
-        "돼지고기김치찌개",
-        "스크램블에그",
-        "사각어묵볶음",
-        "도시락김",
+        "제육볶음",
+        "양배추쌈&쌈장",
+        "감자채볶음",
+        "올방개묵무침",
         "흑미밥"
       ],
       "allergens": [
-        "난류",
+        "우유",
         "대두",
+        "새우",
         "돼지고기"
       ],
       "confirmed_allergens": [],
       "estimated_allergens": [
-        "난류",
+        "우유",
         "대두",
+        "새우",
         "돼지고기"
       ],
       "allergen_status": "ESTIMATED",
@@ -4812,7 +4846,7 @@
       "corner": "교직원식당",
       "price_options_krw": {},
       "optional_sides": [
-        "소떡소떡"
+        "크림새우"
       ],
       "origin_notes": [],
       "estimated_fields": [
@@ -4824,56 +4858,56 @@
     },
     {
       "menu_id": "CAF02-005",
-      "menu_name_ko": "육개장",
-      "menu_name_en": "Spicy Beef & Vegetable Soup",
-      "description_en": "Spicy Beef & Vegetable Soup served as a 8-item evening meal at 교직원식당.",
-      "price_krw": 7500,
-      "budget_category": "B4",
+      "menu_name_ko": "동파육덮밥",
+      "menu_name_en": "Rice Bowl",
+      "description_en": "Rice Bowl served as a 6-item campus meal at 학생식당.",
+      "price_krw": 6500,
+      "budget_category": "B3",
       "cafeteria_id": "CAF02",
       "cafeteria_name": "자연계 학생식당",
       "location": "애기능생활관 2층",
       "menu_type": "WEEKLY",
-      "serving_date": "2026-12-14",
-      "day_of_week": "월",
-      "meal_period": "DINNER",
+      "serving_date": "2026-12-23",
+      "day_of_week": "수",
+      "meal_period": "LUNCH",
       "available_days": [
-        "월"
+        "수"
       ],
       "meal_components": [
-        "육개장",
-        "치킨너겟",
-        "곤약콩조림",
-        "오이지무침",
-        "흑미밥",
-        "누룽지죽",
-        "깍두기",
+        "동파육덮밥",
+        "뭇국",
+        "춘권",
+        "단무지",
+        "배추김치",
         "양배추샐러드"
       ],
-      "calories_kcal": 690,
+      "calories_kcal": 750,
       "calorie_category": "C3",
       "ingredients": [
-        "육개장",
-        "치킨너겟",
-        "곤약콩조림",
-        "오이지무침",
-        "흑미밥"
+        "동파육덮밥",
+        "뭇국",
+        "춘권",
+        "단무지",
+        "배추김치"
       ],
       "allergens": [
+        "우유",
         "대두",
-        "쇠고기",
-        "닭고기"
+        "새우"
       ],
       "confirmed_allergens": [],
       "estimated_allergens": [
+        "우유",
         "대두",
-        "쇠고기",
-        "닭고기"
+        "새우"
       ],
       "allergen_status": "ESTIMATED",
       "source": "https://www.korea.ac.kr/ko/504/subview.do",
-      "corner": "교직원식당",
+      "corner": "학생식당",
       "price_options_krw": {},
-      "optional_sides": [],
+      "optional_sides": [
+        "크림새우"
+      ],
       "origin_notes": [],
       "estimated_fields": [
         "calories_kcal",
@@ -4884,47 +4918,65 @@
     },
     {
       "menu_id": "CAF02-006",
-      "menu_name_ko": "떡갈비컵밥",
-      "menu_name_en": "Grilled Beef Patty Rice Cup",
-      "description_en": "Grilled Beef Patty Rice Cup served as a 3-item morning meal at 학생식당 A.",
-      "price_krw": 1000,
-      "budget_category": "B1",
+      "menu_name_ko": "나누&태은이의 고추장찌개",
+      "menu_name_en": "Stew",
+      "description_en": "Stew served as a 9-item campus meal at 교직원식당.",
+      "price_krw": 7500,
+      "budget_category": "B4",
       "cafeteria_id": "CAF02",
       "cafeteria_name": "자연계 학생식당",
       "location": "애기능생활관 2층",
       "menu_type": "WEEKLY",
-      "serving_date": "2026-12-15",
-      "day_of_week": "화",
-      "meal_period": "BREAKFAST",
+      "serving_date": "2026-12-23",
+      "day_of_week": "수",
+      "meal_period": "LUNCH",
       "available_days": [
-        "화"
+        "수"
       ],
       "meal_components": [
-        "떡갈비컵밥",
-        "두유or생수",
-        "삶은계란"
+        "나누&태은이의 고추장찌개",
+        "오징어가스&타르타르",
+        "연근조림",
+        "세발나물무침",
+        "흑미밥",
+        "깍두기",
+        "양배추샐러드",
+        "누룽지죽",
+        "매실차"
       ],
-      "calories_kcal": 560,
-      "calorie_category": "C2",
+      "calories_kcal": 750,
+      "calorie_category": "C3",
       "ingredients": [
-        "떡갈비컵밥",
-        "두유or생수",
-        "삶은계란"
+        "나누&태은이의 고추장찌개",
+        "오징어가스&타르타르",
+        "연근조림",
+        "세발나물무침",
+        "흑미밥"
       ],
       "allergens": [
         "난류",
-        "대두"
+        "우유",
+        "밀",
+        "대두",
+        "새우",
+        "오징어"
       ],
       "confirmed_allergens": [],
       "estimated_allergens": [
         "난류",
-        "대두"
+        "우유",
+        "밀",
+        "대두",
+        "새우",
+        "오징어"
       ],
       "allergen_status": "ESTIMATED",
       "source": "https://www.korea.ac.kr/ko/504/subview.do",
-      "corner": "학생식당 A",
+      "corner": "교직원식당",
       "price_options_krw": {},
-      "optional_sides": [],
+      "optional_sides": [
+        "크림새우"
+      ],
       "origin_notes": [],
       "estimated_fields": [
         "calories_kcal",
@@ -4935,53 +4987,60 @@
     },
     {
       "menu_id": "CAF02-007",
-      "menu_name_ko": "돈육하이라이스",
-      "menu_name_en": "Japanese-Style Hayashi Beef Rice",
-      "description_en": "Japanese-Style Hayashi Beef Rice served as a 4-item morning meal at 학생식당 B.",
-      "price_krw": 1000,
-      "budget_category": "B1",
+      "menu_name_ko": "토마토소스스파게티",
+      "menu_name_en": "Spaghetti",
+      "description_en": "Spaghetti served as a 6-item campus meal at 학생식당.",
+      "price_krw": 6500,
+      "budget_category": "B3",
       "cafeteria_id": "CAF02",
       "cafeteria_name": "자연계 학생식당",
       "location": "애기능생활관 2층",
       "menu_type": "WEEKLY",
-      "serving_date": "2026-12-15",
-      "day_of_week": "화",
-      "meal_period": "BREAKFAST",
+      "serving_date": "2026-12-24",
+      "day_of_week": "목",
+      "meal_period": "LUNCH",
       "available_days": [
-        "화"
+        "목"
       ],
       "meal_components": [
-        "돈육하이라이스",
-        "하루견과",
-        "유부장국",
-        "배추김치"
+        "토마토소스스파게티",
+        "치킨가스",
+        "오렌지에이드",
+        "오이피클",
+        "배추김치",
+        "양배추샐러드"
       ],
-      "calories_kcal": 670,
-      "calorie_category": "C3",
+      "calories_kcal": 870,
+      "calorie_category": "C4",
       "ingredients": [
-        "돈육하이라이스",
-        "하루견과",
-        "유부장국",
+        "토마토소스스파게티",
+        "치킨가스",
+        "오렌지에이드",
+        "오이피클",
         "배추김치"
       ],
       "allergens": [
-        "대두",
-        "땅콩",
-        "호두",
-        "돼지고기"
+        "우유",
+        "밀",
+        "새우",
+        "닭고기",
+        "토마토"
       ],
       "confirmed_allergens": [],
       "estimated_allergens": [
-        "대두",
-        "땅콩",
-        "호두",
-        "돼지고기"
+        "우유",
+        "밀",
+        "새우",
+        "닭고기",
+        "토마토"
       ],
       "allergen_status": "ESTIMATED",
       "source": "https://www.korea.ac.kr/ko/504/subview.do",
-      "corner": "학생식당 B",
+      "corner": "학생식당",
       "price_options_krw": {},
-      "optional_sides": [],
+      "optional_sides": [
+        "크림새우"
+      ],
       "origin_notes": [],
       "estimated_fields": [
         "calories_kcal",
@@ -4992,463 +5051,51 @@
     },
     {
       "menu_id": "CAF02-008",
-      "menu_name_ko": "지수의 잔치국수",
-      "menu_name_en": "지수의 잔치국수 Meal Set",
-      "description_en": "지수의 잔치국수 Meal Set served as a 6-item campus meal at 학생식당.",
-      "price_krw": 6500,
-      "budget_category": "B3",
-      "cafeteria_id": "CAF02",
-      "cafeteria_name": "자연계 학생식당",
-      "location": "애기능생활관 2층",
-      "menu_type": "WEEKLY",
-      "serving_date": "2026-12-15",
-      "day_of_week": "화",
-      "meal_period": "LUNCH",
-      "available_days": [
-        "화"
-      ],
-      "meal_components": [
-        "지수의 잔치국수",
-        "메밀전병",
-        "유부초밥",
-        "단무지",
-        "배추김치",
-        "양배추샐러드"
-      ],
-      "calories_kcal": 750,
-      "calorie_category": "C3",
-      "ingredients": [
-        "지수의 잔치국수",
-        "메밀전병",
-        "유부초밥",
-        "단무지",
-        "배추김치"
-      ],
-      "allergens": [
-        "밀",
-        "대두",
-        "메밀"
-      ],
-      "confirmed_allergens": [],
-      "estimated_allergens": [
-        "밀",
-        "대두",
-        "메밀"
-      ],
-      "allergen_status": "ESTIMATED",
-      "source": "https://www.korea.ac.kr/ko/504/subview.do",
-      "corner": "학생식당",
-      "price_options_krw": {},
-      "optional_sides": [
-        "소떡소떡"
-      ],
-      "origin_notes": [],
-      "estimated_fields": [
-        "calories_kcal",
-        "ingredients",
-        "allergens"
-      ],
-      "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
-    },
-    {
-      "menu_id": "CAF02-009",
-      "menu_name_ko": "얼큰수제비",
-      "menu_name_en": "Hand-Torn Noodle Soup",
-      "description_en": "Hand-Torn Noodle Soup served as a 9-item campus meal at 교직원식당.",
+      "menu_name_ko": "돈가스김치나베",
+      "menu_name_en": "Pork Cutlet Kimchi Hot Pot",
+      "description_en": "Pork Cutlet Kimchi Hot Pot served as a 9-item campus meal at 교직원식당.",
       "price_krw": 7500,
       "budget_category": "B4",
       "cafeteria_id": "CAF02",
       "cafeteria_name": "자연계 학생식당",
       "location": "애기능생활관 2층",
       "menu_type": "WEEKLY",
-      "serving_date": "2026-12-15",
-      "day_of_week": "화",
+      "serving_date": "2026-12-24",
+      "day_of_week": "목",
       "meal_period": "LUNCH",
       "available_days": [
-        "화"
+        "목"
       ],
       "meal_components": [
-        "얼큰수제비",
-        "두부조림",
-        "궁채나물",
-        "탕평채",
+        "돈가스김치나베",
+        "찐빵",
+        "마카로니콘샐러드",
+        "산고추절임",
         "흑미밥",
         "배추김치",
         "양배추샐러드",
-        "버섯죽",
-        "석류차"
+        "채소죽",
+        "오미자차"
       ],
-      "calories_kcal": 750,
-      "calorie_category": "C3",
+      "calories_kcal": 870,
+      "calorie_category": "C4",
       "ingredients": [
-        "얼큰수제비",
-        "두부조림",
-        "궁채나물",
-        "탕평채",
+        "돈가스김치나베",
+        "찐빵",
+        "마카로니콘샐러드",
+        "산고추절임",
         "흑미밥"
       ],
       "allergens": [
+        "우유",
         "밀",
-        "대두"
-      ],
-      "confirmed_allergens": [],
-      "estimated_allergens": [
-        "밀",
-        "대두"
-      ],
-      "allergen_status": "ESTIMATED",
-      "source": "https://www.korea.ac.kr/ko/504/subview.do",
-      "corner": "교직원식당",
-      "price_options_krw": {},
-      "optional_sides": [
-        "소떡소떡"
-      ],
-      "origin_notes": [],
-      "estimated_fields": [
-        "calories_kcal",
-        "ingredients",
-        "allergens"
-      ],
-      "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
-    },
-    {
-      "menu_id": "CAF02-010",
-      "menu_name_ko": "간장버섯불고기&당면사리",
-      "menu_name_en": "Bulgogi",
-      "description_en": "Bulgogi served as a 8-item evening meal at 교직원식당.",
-      "price_krw": 7500,
-      "budget_category": "B4",
-      "cafeteria_id": "CAF02",
-      "cafeteria_name": "자연계 학생식당",
-      "location": "애기능생활관 2층",
-      "menu_type": "WEEKLY",
-      "serving_date": "2026-12-15",
-      "day_of_week": "화",
-      "meal_period": "DINNER",
-      "available_days": [
-        "화"
-      ],
-      "meal_components": [
-        "간장버섯불고기&당면사리",
-        "연두부찜",
-        "고추장쥐어채볶음",
-        "치커리겉절이",
-        "흑미밥",
-        "누룽지죽",
-        "배추김치",
-        "양배추샐러드"
-      ],
-      "calories_kcal": 750,
-      "calorie_category": "C3",
-      "ingredients": [
-        "간장버섯불고기&당면사리",
-        "연두부찜",
-        "고추장쥐어채볶음",
-        "치커리겉절이",
-        "흑미밥"
-      ],
-      "allergens": [
-        "밀",
-        "대두"
-      ],
-      "confirmed_allergens": [],
-      "estimated_allergens": [
-        "밀",
-        "대두"
-      ],
-      "allergen_status": "ESTIMATED",
-      "source": "https://www.korea.ac.kr/ko/504/subview.do",
-      "corner": "교직원식당",
-      "price_options_krw": {},
-      "optional_sides": [],
-      "origin_notes": [],
-      "estimated_fields": [
-        "calories_kcal",
-        "ingredients",
-        "allergens"
-      ],
-      "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
-    },
-    {
-      "menu_id": "CAF02-011",
-      "menu_name_ko": "참치마요컵밥",
-      "menu_name_en": "Tuna Mayo Rice Cup",
-      "description_en": "Tuna Mayo Rice Cup served as a 3-item morning meal at 학생식당 A.",
-      "price_krw": 1000,
-      "budget_category": "B1",
-      "cafeteria_id": "CAF02",
-      "cafeteria_name": "자연계 학생식당",
-      "location": "애기능생활관 2층",
-      "menu_type": "WEEKLY",
-      "serving_date": "2026-12-16",
-      "day_of_week": "수",
-      "meal_period": "BREAKFAST",
-      "available_days": [
-        "수"
-      ],
-      "meal_components": [
-        "참치마요컵밥",
-        "두유or생수",
-        "삶은계란"
-      ],
-      "calories_kcal": 560,
-      "calorie_category": "C2",
-      "ingredients": [
-        "참치마요컵밥",
-        "두유or생수",
-        "삶은계란"
-      ],
-      "allergens": [
-        "난류",
-        "대두"
-      ],
-      "confirmed_allergens": [],
-      "estimated_allergens": [
-        "난류",
-        "대두"
-      ],
-      "allergen_status": "ESTIMATED",
-      "source": "https://www.korea.ac.kr/ko/504/subview.do",
-      "corner": "학생식당 A",
-      "price_options_krw": {},
-      "optional_sides": [],
-      "origin_notes": [],
-      "estimated_fields": [
-        "calories_kcal",
-        "ingredients",
-        "allergens"
-      ],
-      "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
-    },
-    {
-      "menu_id": "CAF02-012",
-      "menu_name_ko": "해물된장찌개",
-      "menu_name_en": "Seafood Stew Soybean Paste Stew",
-      "description_en": "Seafood Stew Soybean Paste Stew served as a 4-item morning meal at 학생식당 B.",
-      "price_krw": 1000,
-      "budget_category": "B1",
-      "cafeteria_id": "CAF02",
-      "cafeteria_name": "자연계 학생식당",
-      "location": "애기능생활관 2층",
-      "menu_type": "WEEKLY",
-      "serving_date": "2026-12-16",
-      "day_of_week": "수",
-      "meal_period": "BREAKFAST",
-      "available_days": [
-        "수"
-      ],
-      "meal_components": [
-        "해물된장찌개",
-        "불고기오믈렛",
-        "쌀밥",
-        "배추김치"
-      ],
-      "calories_kcal": 670,
-      "calorie_category": "C3",
-      "ingredients": [
-        "해물된장찌개",
-        "불고기오믈렛",
-        "쌀밥",
-        "배추김치"
-      ],
-      "allergens": [
-        "난류",
-        "대두",
-        "새우",
-        "조개류",
-        "오징어"
-      ],
-      "confirmed_allergens": [],
-      "estimated_allergens": [
-        "난류",
-        "대두",
-        "새우",
-        "조개류",
-        "오징어"
-      ],
-      "allergen_status": "ESTIMATED",
-      "source": "https://www.korea.ac.kr/ko/504/subview.do",
-      "corner": "학생식당 B",
-      "price_options_krw": {},
-      "optional_sides": [],
-      "origin_notes": [],
-      "estimated_fields": [
-        "calories_kcal",
-        "ingredients",
-        "allergens"
-      ],
-      "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
-    },
-    {
-      "menu_id": "CAF02-013",
-      "menu_name_ko": "스팸김치볶음밥&계란후라이",
-      "menu_name_en": "Kimchi Fried Rice",
-      "description_en": "Kimchi Fried Rice served as a 6-item campus meal at 학생식당.",
-      "price_krw": 6500,
-      "budget_category": "B3",
-      "cafeteria_id": "CAF02",
-      "cafeteria_name": "자연계 학생식당",
-      "location": "애기능생활관 2층",
-      "menu_type": "WEEKLY",
-      "serving_date": "2026-12-16",
-      "day_of_week": "수",
-      "meal_period": "LUNCH",
-      "available_days": [
-        "수"
-      ],
-      "meal_components": [
-        "스팸김치볶음밥&계란후라이",
-        "핫도그",
-        "미역국",
-        "단무지",
-        "배추김치",
-        "양배추샐러드"
-      ],
-      "calories_kcal": 750,
-      "calorie_category": "C3",
-      "ingredients": [
-        "스팸김치볶음밥&계란후라이",
-        "핫도그",
-        "미역국",
-        "단무지",
-        "배추김치"
-      ],
-      "allergens": [
-        "난류",
-        "밀",
-        "대두",
-        "돼지고기"
-      ],
-      "confirmed_allergens": [],
-      "estimated_allergens": [
-        "난류",
-        "밀",
-        "대두",
-        "돼지고기"
-      ],
-      "allergen_status": "ESTIMATED",
-      "source": "https://www.korea.ac.kr/ko/504/subview.do",
-      "corner": "학생식당",
-      "price_options_krw": {},
-      "optional_sides": [
-        "소떡소떡"
-      ],
-      "origin_notes": [],
-      "estimated_fields": [
-        "calories_kcal",
-        "ingredients",
-        "allergens"
-      ],
-      "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
-    },
-    {
-      "menu_id": "CAF02-014",
-      "menu_name_ko": "삼원갈비탕",
-      "menu_name_en": "삼원갈비탕 Meal Set",
-      "description_en": "삼원갈비탕 Meal Set served as a 8-item campus meal at 교직원식당.",
-      "price_krw": 7500,
-      "budget_category": "B4",
-      "cafeteria_id": "CAF02",
-      "cafeteria_name": "자연계 학생식당",
-      "location": "애기능생활관 2층",
-      "menu_type": "WEEKLY",
-      "serving_date": "2026-12-16",
-      "day_of_week": "수",
-      "meal_period": "LUNCH",
-      "available_days": [
-        "수"
-      ],
-      "meal_components": [
-        "삼원갈비탕",
-        "김치전",
-        "도토리묵무침",
-        "오이맛고추쌈장무침",
-        "흑미밥",
-        "양배추샐러드",
-        "누룽지죽",
-        "매실차"
-      ],
-      "calories_kcal": 750,
-      "calorie_category": "C3",
-      "ingredients": [
-        "삼원갈비탕",
-        "김치전",
-        "도토리묵무침",
-        "오이맛고추쌈장무침",
-        "흑미밥"
-      ],
-      "allergens": [
-        "대두",
-        "쇠고기"
-      ],
-      "confirmed_allergens": [],
-      "estimated_allergens": [
-        "대두",
-        "쇠고기"
-      ],
-      "allergen_status": "ESTIMATED",
-      "source": "https://www.korea.ac.kr/ko/504/subview.do",
-      "corner": "교직원식당",
-      "price_options_krw": {},
-      "optional_sides": [
-        "소떡소떡"
-      ],
-      "origin_notes": [],
-      "estimated_fields": [
-        "calories_kcal",
-        "ingredients",
-        "allergens"
-      ],
-      "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
-    },
-    {
-      "menu_id": "CAF02-015",
-      "menu_name_ko": "새우볶음밥&자장소스",
-      "menu_name_en": "Shrimp Fried Rice",
-      "description_en": "Shrimp Fried Rice served as a 8-item evening meal at 교직원식당.",
-      "price_krw": 7500,
-      "budget_category": "B4",
-      "cafeteria_id": "CAF02",
-      "cafeteria_name": "자연계 학생식당",
-      "location": "애기능생활관 2층",
-      "menu_type": "WEEKLY",
-      "serving_date": "2026-12-16",
-      "day_of_week": "수",
-      "meal_period": "DINNER",
-      "available_days": [
-        "수"
-      ],
-      "meal_components": [
-        "새우볶음밥&자장소스",
-        "돼지고기강정",
-        "계란팟국",
-        "후르츠콘샐러드",
-        "짜사이무침",
-        "누룽지죽",
-        "깍두기",
-        "양배추샐러드"
-      ],
-      "calories_kcal": 750,
-      "calorie_category": "C3",
-      "ingredients": [
-        "새우볶음밥&자장소스",
-        "돼지고기강정",
-        "계란팟국",
-        "후르츠콘샐러드",
-        "짜사이무침"
-      ],
-      "allergens": [
-        "난류",
-        "밀",
-        "대두",
         "새우",
         "돼지고기"
       ],
       "confirmed_allergens": [],
       "estimated_allergens": [
-        "난류",
+        "우유",
         "밀",
-        "대두",
         "새우",
         "돼지고기"
       ],
@@ -5456,514 +5103,8 @@
       "source": "https://www.korea.ac.kr/ko/504/subview.do",
       "corner": "교직원식당",
       "price_options_krw": {},
-      "optional_sides": [],
-      "origin_notes": [],
-      "estimated_fields": [
-        "calories_kcal",
-        "ingredients",
-        "allergens"
-      ],
-      "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
-    },
-    {
-      "menu_id": "CAF02-016",
-      "menu_name_ko": "돈가스컵밥",
-      "menu_name_en": "Pork Cutlet Rice Cup",
-      "description_en": "Pork Cutlet Rice Cup served as a 3-item morning meal at 학생식당 A.",
-      "price_krw": 1000,
-      "budget_category": "B1",
-      "cafeteria_id": "CAF02",
-      "cafeteria_name": "자연계 학생식당",
-      "location": "애기능생활관 2층",
-      "menu_type": "WEEKLY",
-      "serving_date": "2026-12-17",
-      "day_of_week": "목",
-      "meal_period": "BREAKFAST",
-      "available_days": [
-        "목"
-      ],
-      "meal_components": [
-        "돈가스컵밥",
-        "두유or생수",
-        "삶은계란"
-      ],
-      "calories_kcal": 790,
-      "calorie_category": "C3",
-      "ingredients": [
-        "돈가스컵밥",
-        "두유or생수",
-        "삶은계란"
-      ],
-      "allergens": [
-        "난류",
-        "밀",
-        "대두",
-        "돼지고기"
-      ],
-      "confirmed_allergens": [],
-      "estimated_allergens": [
-        "난류",
-        "밀",
-        "대두",
-        "돼지고기"
-      ],
-      "allergen_status": "ESTIMATED",
-      "source": "https://www.korea.ac.kr/ko/504/subview.do",
-      "corner": "학생식당 A",
-      "price_options_krw": {},
-      "optional_sides": [],
-      "origin_notes": [],
-      "estimated_fields": [
-        "calories_kcal",
-        "ingredients",
-        "allergens"
-      ],
-      "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
-    },
-    {
-      "menu_id": "CAF02-017",
-      "menu_name_ko": "순두부백탕",
-      "menu_name_en": "Mild Soft Tofu Soup",
-      "description_en": "Mild Soft Tofu Soup served as a 4-item morning meal at 학생식당 B.",
-      "price_krw": 1000,
-      "budget_category": "B1",
-      "cafeteria_id": "CAF02",
-      "cafeteria_name": "자연계 학생식당",
-      "location": "애기능생활관 2층",
-      "menu_type": "WEEKLY",
-      "serving_date": "2026-12-17",
-      "day_of_week": "목",
-      "meal_period": "BREAKFAST",
-      "available_days": [
-        "목"
-      ],
-      "meal_components": [
-        "순두부백탕",
-        "바비큐바브로콜리볶음",
-        "쌀밥",
-        "배추김치"
-      ],
-      "calories_kcal": 670,
-      "calorie_category": "C3",
-      "ingredients": [
-        "순두부백탕",
-        "바비큐바브로콜리볶음",
-        "쌀밥",
-        "배추김치"
-      ],
-      "allergens": [
-        "대두"
-      ],
-      "confirmed_allergens": [],
-      "estimated_allergens": [
-        "대두"
-      ],
-      "allergen_status": "ESTIMATED",
-      "source": "https://www.korea.ac.kr/ko/504/subview.do",
-      "corner": "학생식당 B",
-      "price_options_krw": {},
-      "optional_sides": [],
-      "origin_notes": [],
-      "estimated_fields": [
-        "calories_kcal",
-        "ingredients",
-        "allergens"
-      ],
-      "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
-    },
-    {
-      "menu_id": "CAF02-018",
-      "menu_name_ko": "장칼국수",
-      "menu_name_en": "장칼국수 Meal Set",
-      "description_en": "장칼국수 Meal Set served as a 6-item campus meal at 학생식당.",
-      "price_krw": 6500,
-      "budget_category": "B3",
-      "cafeteria_id": "CAF02",
-      "cafeteria_name": "자연계 학생식당",
-      "location": "애기능생활관 2층",
-      "menu_type": "WEEKLY",
-      "serving_date": "2026-12-17",
-      "day_of_week": "목",
-      "meal_period": "LUNCH",
-      "available_days": [
-        "목"
-      ],
-      "meal_components": [
-        "장칼국수",
-        "갈비만두찜",
-        "쌀밥",
-        "단무지",
-        "배추김치",
-        "양배추샐러드"
-      ],
-      "calories_kcal": 750,
-      "calorie_category": "C3",
-      "ingredients": [
-        "장칼국수",
-        "갈비만두찜",
-        "쌀밥",
-        "단무지",
-        "배추김치"
-      ],
-      "allergens": [
-        "밀",
-        "대두"
-      ],
-      "confirmed_allergens": [],
-      "estimated_allergens": [
-        "밀",
-        "대두"
-      ],
-      "allergen_status": "ESTIMATED",
-      "source": "https://www.korea.ac.kr/ko/504/subview.do",
-      "corner": "학생식당",
-      "price_options_krw": {},
       "optional_sides": [
-        "소떡소떡"
-      ],
-      "origin_notes": [],
-      "estimated_fields": [
-        "calories_kcal",
-        "ingredients",
-        "allergens"
-      ],
-      "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
-    },
-    {
-      "menu_id": "CAF02-019",
-      "menu_name_ko": "취나물밥&양념장",
-      "menu_name_en": "취나물밥&양념장 Meal Set",
-      "description_en": "취나물밥&양념장 Meal Set served as a 9-item campus meal at 교직원식당.",
-      "price_krw": 7500,
-      "budget_category": "B4",
-      "cafeteria_id": "CAF02",
-      "cafeteria_name": "자연계 학생식당",
-      "location": "애기능생활관 2층",
-      "menu_type": "WEEKLY",
-      "serving_date": "2026-12-17",
-      "day_of_week": "목",
-      "meal_period": "LUNCH",
-      "available_days": [
-        "목"
-      ],
-      "meal_components": [
-        "취나물밥&양념장",
-        "바싹불고기",
-        "소고기뭇국",
-        "오이도라지무침",
-        "부추겉절이",
-        "깍두기",
-        "양배추샐러드",
-        "팥죽",
-        "매실차"
-      ],
-      "calories_kcal": 690,
-      "calorie_category": "C3",
-      "ingredients": [
-        "취나물밥&양념장",
-        "바싹불고기",
-        "소고기뭇국",
-        "오이도라지무침",
-        "부추겉절이"
-      ],
-      "allergens": [
-        "대두",
-        "쇠고기"
-      ],
-      "confirmed_allergens": [],
-      "estimated_allergens": [
-        "대두",
-        "쇠고기"
-      ],
-      "allergen_status": "ESTIMATED",
-      "source": "https://www.korea.ac.kr/ko/504/subview.do",
-      "corner": "교직원식당",
-      "price_options_krw": {},
-      "optional_sides": [
-        "소떡소떡"
-      ],
-      "origin_notes": [],
-      "estimated_fields": [
-        "calories_kcal",
-        "ingredients",
-        "allergens"
-      ],
-      "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
-    },
-    {
-      "menu_id": "CAF02-020",
-      "menu_name_ko": "돈육비지찌개",
-      "menu_name_en": "Ground Soybean & Pork Stew",
-      "description_en": "Ground Soybean & Pork Stew served as a 8-item evening meal at 교직원식당.",
-      "price_krw": 7500,
-      "budget_category": "B4",
-      "cafeteria_id": "CAF02",
-      "cafeteria_name": "자연계 학생식당",
-      "location": "애기능생활관 2층",
-      "menu_type": "WEEKLY",
-      "serving_date": "2026-12-17",
-      "day_of_week": "목",
-      "meal_period": "DINNER",
-      "available_days": [
-        "목"
-      ],
-      "meal_components": [
-        "돈육비지찌개",
-        "모둠장조림",
-        "시금치나물",
-        "무말랭이무침",
-        "흑미밥",
-        "누룽지죽",
-        "배추김치",
-        "양배추샐러드"
-      ],
-      "calories_kcal": 750,
-      "calorie_category": "C3",
-      "ingredients": [
-        "돈육비지찌개",
-        "모둠장조림",
-        "시금치나물",
-        "무말랭이무침",
-        "흑미밥"
-      ],
-      "allergens": [
-        "대두",
-        "돼지고기"
-      ],
-      "confirmed_allergens": [],
-      "estimated_allergens": [
-        "대두",
-        "돼지고기"
-      ],
-      "allergen_status": "ESTIMATED",
-      "source": "https://www.korea.ac.kr/ko/504/subview.do",
-      "corner": "교직원식당",
-      "price_options_krw": {},
-      "optional_sides": [],
-      "origin_notes": [],
-      "estimated_fields": [
-        "calories_kcal",
-        "ingredients",
-        "allergens"
-      ],
-      "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
-    },
-    {
-      "menu_id": "CAF02-021",
-      "menu_name_ko": "부대컵밥",
-      "menu_name_en": "Rice Cup",
-      "description_en": "Rice Cup served as a 3-item morning meal at 학생식당 A.",
-      "price_krw": 1000,
-      "budget_category": "B1",
-      "cafeteria_id": "CAF02",
-      "cafeteria_name": "자연계 학생식당",
-      "location": "애기능생활관 2층",
-      "menu_type": "WEEKLY",
-      "serving_date": "2026-12-18",
-      "day_of_week": "금",
-      "meal_period": "BREAKFAST",
-      "available_days": [
-        "금"
-      ],
-      "meal_components": [
-        "부대컵밥",
-        "두유or생수",
-        "삶은계란"
-      ],
-      "calories_kcal": 560,
-      "calorie_category": "C2",
-      "ingredients": [
-        "부대컵밥",
-        "두유or생수",
-        "삶은계란"
-      ],
-      "allergens": [
-        "난류",
-        "대두"
-      ],
-      "confirmed_allergens": [],
-      "estimated_allergens": [
-        "난류",
-        "대두"
-      ],
-      "allergen_status": "ESTIMATED",
-      "source": "https://www.korea.ac.kr/ko/504/subview.do",
-      "corner": "학생식당 A",
-      "price_options_krw": {},
-      "optional_sides": [],
-      "origin_notes": [],
-      "estimated_fields": [
-        "calories_kcal",
-        "ingredients",
-        "allergens"
-      ],
-      "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
-    },
-    {
-      "menu_id": "CAF02-022",
-      "menu_name_ko": "장터국밥",
-      "menu_name_en": "Rice Soup",
-      "description_en": "Rice Soup served as a 4-item morning meal at 학생식당 B.",
-      "price_krw": 1000,
-      "budget_category": "B1",
-      "cafeteria_id": "CAF02",
-      "cafeteria_name": "자연계 학생식당",
-      "location": "애기능생활관 2층",
-      "menu_type": "WEEKLY",
-      "serving_date": "2026-12-18",
-      "day_of_week": "금",
-      "meal_period": "BREAKFAST",
-      "available_days": [
-        "금"
-      ],
-      "meal_components": [
-        "장터국밥",
-        "계란말이",
-        "쌀밥",
-        "배추김치"
-      ],
-      "calories_kcal": 560,
-      "calorie_category": "C2",
-      "ingredients": [
-        "장터국밥",
-        "계란말이",
-        "쌀밥",
-        "배추김치"
-      ],
-      "allergens": [
-        "난류"
-      ],
-      "confirmed_allergens": [],
-      "estimated_allergens": [
-        "난류"
-      ],
-      "allergen_status": "ESTIMATED",
-      "source": "https://www.korea.ac.kr/ko/504/subview.do",
-      "corner": "학생식당 B",
-      "price_options_krw": {},
-      "optional_sides": [],
-      "origin_notes": [],
-      "estimated_fields": [
-        "calories_kcal",
-        "ingredients",
-        "allergens"
-      ],
-      "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
-    },
-    {
-      "menu_id": "CAF02-023",
-      "menu_name_ko": "새우돈부리",
-      "menu_name_en": "Shrimp",
-      "description_en": "Shrimp served as a 6-item campus meal at 학생식당.",
-      "price_krw": 6500,
-      "budget_category": "B3",
-      "cafeteria_id": "CAF02",
-      "cafeteria_name": "자연계 학생식당",
-      "location": "애기능생활관 2층",
-      "menu_type": "WEEKLY",
-      "serving_date": "2026-12-18",
-      "day_of_week": "금",
-      "meal_period": "LUNCH",
-      "available_days": [
-        "금"
-      ],
-      "meal_components": [
-        "새우돈부리",
-        "타코야끼",
-        "유부장국",
-        "단무지",
-        "배추김치",
-        "양배추샐러드"
-      ],
-      "calories_kcal": 690,
-      "calorie_category": "C3",
-      "ingredients": [
-        "새우돈부리",
-        "타코야끼",
-        "유부장국",
-        "단무지",
-        "배추김치"
-      ],
-      "allergens": [
-        "대두",
-        "새우"
-      ],
-      "confirmed_allergens": [],
-      "estimated_allergens": [
-        "대두",
-        "새우"
-      ],
-      "allergen_status": "ESTIMATED",
-      "source": "https://www.korea.ac.kr/ko/504/subview.do",
-      "corner": "학생식당",
-      "price_options_krw": {},
-      "optional_sides": [
-        "소떡소떡"
-      ],
-      "origin_notes": [],
-      "estimated_fields": [
-        "calories_kcal",
-        "ingredients",
-        "allergens"
-      ],
-      "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
-    },
-    {
-      "menu_id": "CAF02-024",
-      "menu_name_ko": "닭갈비",
-      "menu_name_en": "Chicken",
-      "description_en": "Chicken served as a 9-item campus meal at 교직원식당.",
-      "price_krw": 7500,
-      "budget_category": "B4",
-      "cafeteria_id": "CAF02",
-      "cafeteria_name": "자연계 학생식당",
-      "location": "애기능생활관 2층",
-      "menu_type": "WEEKLY",
-      "serving_date": "2026-12-18",
-      "day_of_week": "금",
-      "meal_period": "LUNCH",
-      "available_days": [
-        "금"
-      ],
-      "meal_components": [
-        "닭갈비",
-        "비빔막국수",
-        "톳두부무침",
-        "콩나물무침",
-        "흑미밥",
-        "깍두기",
-        "양배추샐러드",
-        "누룽지죽",
-        "매실차"
-      ],
-      "calories_kcal": 690,
-      "calorie_category": "C3",
-      "ingredients": [
-        "닭갈비",
-        "비빔막국수",
-        "톳두부무침",
-        "콩나물무침",
-        "흑미밥"
-      ],
-      "allergens": [
-        "밀",
-        "대두",
-        "메밀",
-        "닭고기"
-      ],
-      "confirmed_allergens": [],
-      "estimated_allergens": [
-        "밀",
-        "대두",
-        "메밀",
-        "닭고기"
-      ],
-      "allergen_status": "ESTIMATED",
-      "source": "https://www.korea.ac.kr/ko/504/subview.do",
-      "corner": "교직원식당",
-      "price_options_krw": {},
-      "optional_sides": [
-        "소떡소떡"
+        "크림새우"
       ],
       "origin_notes": [],
       "estimated_fields": [
@@ -5975,39 +5116,54 @@
     },
     {
       "menu_id": "CAF03-001",
-      "menu_name_ko": "떡갈비 컵밥 세트",
-      "menu_name_en": "Grilled Beef Patty Rice Cup Set",
-      "description_en": "Grilled Beef Patty Rice Cup Set served as a morning meal at 조식.",
-      "price_krw": 1000,
-      "budget_category": "B1",
+      "menu_name_ko": "우삼겹된장찌개",
+      "menu_name_en": "Beef Short Plate Soybean Paste Stew",
+      "description_en": "This dish features beef slices and fermented soybean paste in a rich broth.",
+      "price_krw": 6000,
+      "budget_category": "B3",
       "cafeteria_id": "CAF03",
       "cafeteria_name": "안암학사 식당",
       "location": "안암학사 관리동 2층",
       "menu_type": "WEEKLY",
-      "serving_date": "2026-12-14",
+      "serving_date": "2026-12-21",
       "day_of_week": "월",
-      "meal_period": "BREAKFAST",
+      "meal_period": "LUNCH",
       "available_days": [
         "월"
       ],
       "meal_components": [
-        "떡갈비 컵밥 세트"
+        "우삼겹된장찌개",
+        "쌀밥",
+        "비엔나채소볶음",
+        "멸치볶음",
+        "맛김치",
+        "그린샐러드*딸기드레싱",
+        "매실차"
       ],
-      "calories_kcal": 560,
-      "calorie_category": "C2",
+      "calories_kcal": 690,
+      "calorie_category": "C3",
       "ingredients": [
-        "떡갈비 컵밥 세트"
+        "우삼겹",
+        "된장",
+        "두부"
       ],
       "allergens": [
-        "대두"
+        "대두",
+        "쇠고기",
+        "돼지고기"
       ],
-      "confirmed_allergens": [],
+      "confirmed_allergens": [
+        "대두",
+        "쇠고기"
+      ],
       "estimated_allergens": [
-        "대두"
+        "대두",
+        "돼지고기",
+        "쇠고기"
       ],
-      "allergen_status": "ESTIMATED",
+      "allergen_status": "MIXED",
       "source": "https://www.korea.ac.kr/ko/505/subview.do",
-      "corner": "조식",
+      "corner": "중식",
       "price_options_krw": {},
       "optional_sides": [],
       "origin_notes": [],
@@ -6020,39 +5176,48 @@
     },
     {
       "menu_id": "CAF03-002",
-      "menu_name_ko": "김치치즈 주먹밥 세트",
-      "menu_name_en": "Kimchi & Cheese Rice Ball Set",
-      "description_en": "Kimchi & Cheese Rice Ball Set served as a morning meal at 조식.",
-      "price_krw": 1000,
-      "budget_category": "B1",
+      "menu_name_ko": "나시고랭 볶음밥",
+      "menu_name_en": "Fried Rice",
+      "description_en": "Fried Rice served as a 6-item evening meal at 석식.",
+      "price_krw": 6000,
+      "budget_category": "B3",
       "cafeteria_id": "CAF03",
       "cafeteria_name": "안암학사 식당",
       "location": "안암학사 관리동 2층",
       "menu_type": "WEEKLY",
-      "serving_date": "2026-12-14",
+      "serving_date": "2026-12-21",
       "day_of_week": "월",
-      "meal_period": "BREAKFAST",
+      "meal_period": "DINNER",
       "available_days": [
         "월"
       ],
       "meal_components": [
-        "김치치즈 주먹밥 세트"
+        "나시고랭 볶음밥",
+        "베트남식장국",
+        "춘권&사모사",
+        "단무지",
+        "맛김치",
+        "그린샐러드*딸기드레싱"
       ],
-      "calories_kcal": 490,
-      "calorie_category": "C2",
+      "calories_kcal": 750,
+      "calorie_category": "C3",
       "ingredients": [
-        "김치치즈 주먹밥 세트"
+        "나시고랭 볶음밥",
+        "베트남식장국",
+        "춘권&사모사",
+        "단무지",
+        "맛김치"
       ],
       "allergens": [
-        "우유"
+        "대두"
       ],
       "confirmed_allergens": [],
       "estimated_allergens": [
-        "우유"
+        "대두"
       ],
       "allergen_status": "ESTIMATED",
       "source": "https://www.korea.ac.kr/ko/505/subview.do",
-      "corner": "조식",
+      "corner": "석식",
       "price_options_krw": {},
       "optional_sides": [],
       "origin_notes": [],
@@ -6065,51 +5230,47 @@
     },
     {
       "menu_id": "CAF03-003",
-      "menu_name_ko": "소고기국밥",
-      "menu_name_en": "Beef Rice Soup",
-      "description_en": "Beef Rice Soup served as a 7-item campus meal at 중식.",
+      "menu_name_ko": "뚝배기불고기",
+      "menu_name_en": "Bulgogi",
+      "description_en": "Bulgogi served as a 7-item campus meal at 중식.",
       "price_krw": 6000,
       "budget_category": "B3",
       "cafeteria_id": "CAF03",
       "cafeteria_name": "안암학사 식당",
       "location": "안암학사 관리동 2층",
       "menu_type": "WEEKLY",
-      "serving_date": "2026-12-14",
-      "day_of_week": "월",
+      "serving_date": "2026-12-22",
+      "day_of_week": "화",
       "meal_period": "LUNCH",
       "available_days": [
-        "월"
+        "화"
       ],
       "meal_components": [
-        "소고기국밥",
+        "뚝배기불고기",
         "쌀밥",
-        "미니돈가스*케찹",
-        "고춧잎무침",
-        "깍두기",
-        "그린샐러드*딸기드레싱",
-        "매실차"
+        "계란찜",
+        "무말랭이무침",
+        "맛김치",
+        "그린샐러드*오리엔탈드레싱",
+        "오미자차"
       ],
-      "calories_kcal": 870,
-      "calorie_category": "C4",
+      "calories_kcal": 750,
+      "calorie_category": "C3",
       "ingredients": [
-        "소고기국밥",
+        "뚝배기불고기",
         "쌀밥",
-        "미니돈가스*케찹",
-        "고춧잎무침",
-        "깍두기"
+        "계란찜",
+        "무말랭이무침",
+        "맛김치"
       ],
       "allergens": [
-        "밀",
-        "돼지고기",
-        "쇠고기",
-        "토마토"
+        "난류",
+        "대두"
       ],
       "confirmed_allergens": [],
       "estimated_allergens": [
-        "밀",
-        "돼지고기",
-        "쇠고기",
-        "토마토"
+        "난류",
+        "대두"
       ],
       "allergen_status": "ESTIMATED",
       "source": "https://www.korea.ac.kr/ko/505/subview.do",
@@ -6126,46 +5287,48 @@
     },
     {
       "menu_id": "CAF03-004",
-      "menu_name_ko": "치킨가라아게카레",
-      "menu_name_en": "Chicken Curry",
-      "description_en": "Chicken Curry served as a 6-item evening meal at 석식.",
+      "menu_name_ko": "마파두부덮밥",
+      "menu_name_en": "Mapo Tofu Rice Bowl",
+      "description_en": "Mapo Tofu Rice Bowl served as a 6-item evening meal at 석식.",
       "price_krw": 6000,
       "budget_category": "B3",
       "cafeteria_id": "CAF03",
       "cafeteria_name": "안암학사 식당",
       "location": "안암학사 관리동 2층",
       "menu_type": "WEEKLY",
-      "serving_date": "2026-12-14",
-      "day_of_week": "월",
+      "serving_date": "2026-12-22",
+      "day_of_week": "화",
       "meal_period": "DINNER",
       "available_days": [
-        "월"
+        "화"
       ],
       "meal_components": [
-        "치킨가라아게카레",
-        "우동국",
-        "타코야끼",
-        "꼬들단무지",
-        "맛김치",
-        "그린샐러드*딸기드레싱"
+        "마파두부덮밥",
+        "다시마뭇국",
+        "탕수육",
+        "무짠지채무침",
+        "깍두기",
+        "그린샐러드*오리엔탈드레싱"
       ],
-      "calories_kcal": 750,
-      "calorie_category": "C3",
+      "calories_kcal": 870,
+      "calorie_category": "C4",
       "ingredients": [
-        "치킨가라아게카레",
-        "우동국",
-        "타코야끼",
-        "꼬들단무지",
-        "맛김치"
+        "마파두부덮밥",
+        "다시마뭇국",
+        "탕수육",
+        "무짠지채무침",
+        "깍두기"
       ],
       "allergens": [
         "밀",
-        "닭고기"
+        "대두",
+        "돼지고기"
       ],
       "confirmed_allergens": [],
       "estimated_allergens": [
         "밀",
-        "닭고기"
+        "대두",
+        "돼지고기"
       ],
       "allergen_status": "ESTIMATED",
       "source": "https://www.korea.ac.kr/ko/505/subview.do",
@@ -6182,39 +5345,56 @@
     },
     {
       "menu_id": "CAF03-005",
-      "menu_name_ko": "제육 컵밥 세트",
-      "menu_name_en": "Spicy Pork Rice Cup Set",
-      "description_en": "Spicy Pork Rice Cup Set served as a morning meal at 조식.",
-      "price_krw": 1000,
-      "budget_category": "B1",
+      "menu_name_ko": "\"치즈함박스테이크",
+      "menu_name_en": "Cheese",
+      "description_en": "Cheese served as a 8-item campus meal at 중식.",
+      "price_krw": 8000,
+      "budget_category": "B4",
       "cafeteria_id": "CAF03",
       "cafeteria_name": "안암학사 식당",
       "location": "안암학사 관리동 2층",
       "menu_type": "WEEKLY",
-      "serving_date": "2026-12-15",
-      "day_of_week": "화",
-      "meal_period": "BREAKFAST",
+      "serving_date": "2026-12-23",
+      "day_of_week": "수",
+      "meal_period": "LUNCH",
       "available_days": [
-        "화"
+        "수"
       ],
       "meal_components": [
-        "제육 컵밥 세트"
+        "\"치즈함박스테이크",
+        "&토마토파스타\"",
+        "양송이스프, 추가밥",
+        "허니버터감자튀김",
+        "오이피클",
+        "맛김치",
+        "파인애플샐러드*오렌지드레싱",
+        "아이스티"
       ],
-      "calories_kcal": 560,
-      "calorie_category": "C2",
+      "calories_kcal": 870,
+      "calorie_category": "C4",
       "ingredients": [
-        "제육 컵밥 세트"
+        "\"치즈함박스테이크",
+        "&토마토파스타\"",
+        "양송이스프, 추가밥",
+        "허니버터감자튀김",
+        "오이피클"
       ],
       "allergens": [
-        "돼지고기"
+        "우유",
+        "밀",
+        "쇠고기",
+        "토마토"
       ],
       "confirmed_allergens": [],
       "estimated_allergens": [
-        "돼지고기"
+        "우유",
+        "밀",
+        "쇠고기",
+        "토마토"
       ],
       "allergen_status": "ESTIMATED",
       "source": "https://www.korea.ac.kr/ko/505/subview.do",
-      "corner": "조식",
+      "corner": "중식",
       "price_options_krw": {},
       "optional_sides": [],
       "origin_notes": [],
@@ -6227,39 +5407,52 @@
     },
     {
       "menu_id": "CAF03-006",
-      "menu_name_ko": "참치마요 주먹밥 세트",
-      "menu_name_en": "Tuna Mayo Rice Ball Set",
-      "description_en": "Tuna Mayo Rice Ball Set served as a morning meal at 조식.",
-      "price_krw": 1000,
-      "budget_category": "B1",
+      "menu_name_ko": "참치김치찌개",
+      "menu_name_en": "Tuna & Kimchi Stew",
+      "description_en": "Tuna & Kimchi Stew served as a 6-item evening meal at 석식.",
+      "price_krw": 6000,
+      "budget_category": "B3",
       "cafeteria_id": "CAF03",
       "cafeteria_name": "안암학사 식당",
       "location": "안암학사 관리동 2층",
       "menu_type": "WEEKLY",
-      "serving_date": "2026-12-15",
-      "day_of_week": "화",
-      "meal_period": "BREAKFAST",
+      "serving_date": "2026-12-23",
+      "day_of_week": "수",
+      "meal_period": "DINNER",
       "available_days": [
-        "화"
+        "수"
       ],
       "meal_components": [
-        "참치마요 주먹밥 세트"
+        "참치김치찌개",
+        "쌀밥",
+        "새우동그랑땡",
+        "우엉조림",
+        "깍두기",
+        "그린샐러드*오렌지드레싱"
       ],
-      "calories_kcal": 490,
-      "calorie_category": "C2",
+      "calories_kcal": 750,
+      "calorie_category": "C3",
       "ingredients": [
-        "참치마요 주먹밥 세트"
+        "참치김치찌개",
+        "쌀밥",
+        "새우동그랑땡",
+        "우엉조림",
+        "깍두기"
       ],
       "allergens": [
-        "난류"
+        "밀",
+        "대두",
+        "새우"
       ],
       "confirmed_allergens": [],
       "estimated_allergens": [
-        "난류"
+        "밀",
+        "대두",
+        "새우"
       ],
       "allergen_status": "ESTIMATED",
       "source": "https://www.korea.ac.kr/ko/505/subview.do",
-      "corner": "조식",
+      "corner": "석식",
       "price_options_krw": {},
       "optional_sides": [],
       "origin_notes": [],
@@ -6272,53 +5465,47 @@
     },
     {
       "menu_id": "CAF03-007",
-      "menu_name_ko": "김밥볶음밥&계란후라이",
-      "menu_name_en": "Fried Rice",
-      "description_en": "Fried Rice served as a 7-item campus meal at 중식.",
+      "menu_name_ko": "왕돈가스",
+      "menu_name_en": "Pork Cutlet",
+      "description_en": "Pork Cutlet served as a 7-item campus meal at 중식.",
       "price_krw": 6000,
       "budget_category": "B3",
       "cafeteria_id": "CAF03",
       "cafeteria_name": "안암학사 식당",
       "location": "안암학사 관리동 2층",
       "menu_type": "WEEKLY",
-      "serving_date": "2026-12-15",
-      "day_of_week": "화",
+      "serving_date": "2026-12-24",
+      "day_of_week": "목",
       "meal_period": "LUNCH",
       "available_days": [
-        "화"
+        "목"
       ],
       "meal_components": [
-        "김밥볶음밥&계란후라이",
-        "유부장국",
-        "로제비엔나떡볶이",
-        "어묵볶음",
-        "맛김치",
+        "왕돈가스",
+        "팽이버섯장국",
+        "쌀밥",
+        "쫄면",
+        "단무지, 맛김치",
         "그린샐러드*오리엔탈드레싱",
-        "오미자차"
+        "보리차"
       ],
       "calories_kcal": 870,
       "calorie_category": "C4",
       "ingredients": [
-        "김밥볶음밥&계란후라이",
-        "유부장국",
-        "로제비엔나떡볶이",
-        "어묵볶음",
-        "맛김치"
+        "왕돈가스",
+        "팽이버섯장국",
+        "쌀밥",
+        "쫄면",
+        "단무지, 맛김치"
       ],
       "allergens": [
-        "난류",
-        "우유",
-        "대두",
-        "돼지고기",
-        "토마토"
+        "밀",
+        "돼지고기"
       ],
       "confirmed_allergens": [],
       "estimated_allergens": [
-        "난류",
-        "우유",
-        "대두",
-        "돼지고기",
-        "토마토"
+        "밀",
+        "돼지고기"
       ],
       "allergen_status": "ESTIMATED",
       "source": "https://www.korea.ac.kr/ko/505/subview.do",
@@ -6335,640 +5522,7 @@
     },
     {
       "menu_id": "CAF03-008",
-      "menu_name_ko": "순살감자탕",
-      "menu_name_en": "순살감자탕 Meal Set",
-      "description_en": "순살감자탕 Meal Set served as a 6-item evening meal at 석식.",
-      "price_krw": 6000,
-      "budget_category": "B3",
-      "cafeteria_id": "CAF03",
-      "cafeteria_name": "안암학사 식당",
-      "location": "안암학사 관리동 2층",
-      "menu_type": "WEEKLY",
-      "serving_date": "2026-12-15",
-      "day_of_week": "화",
-      "meal_period": "DINNER",
-      "available_days": [
-        "화"
-      ],
-      "meal_components": [
-        "순살감자탕",
-        "쌀밥",
-        "부추전",
-        "맛살채소볶음",
-        "깍두기",
-        "그린샐러드*오리엔탈드레싱"
-      ],
-      "calories_kcal": 750,
-      "calorie_category": "C3",
-      "ingredients": [
-        "순살감자탕",
-        "쌀밥",
-        "부추전",
-        "맛살채소볶음",
-        "깍두기"
-      ],
-      "allergens": [
-        "대두",
-        "게",
-        "돼지고기"
-      ],
-      "confirmed_allergens": [],
-      "estimated_allergens": [
-        "대두",
-        "게",
-        "돼지고기"
-      ],
-      "allergen_status": "ESTIMATED",
-      "source": "https://www.korea.ac.kr/ko/505/subview.do",
-      "corner": "석식",
-      "price_options_krw": {},
-      "optional_sides": [],
-      "origin_notes": [],
-      "estimated_fields": [
-        "calories_kcal",
-        "ingredients",
-        "allergens"
-      ],
-      "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
-    },
-    {
-      "menu_id": "CAF03-009",
-      "menu_name_ko": "간장치킨 컵밥 세트",
-      "menu_name_en": "Chicken Rice Cup Set",
-      "description_en": "Chicken Rice Cup Set served as a morning meal at 조식.",
-      "price_krw": 1000,
-      "budget_category": "B1",
-      "cafeteria_id": "CAF03",
-      "cafeteria_name": "안암학사 식당",
-      "location": "안암학사 관리동 2층",
-      "menu_type": "WEEKLY",
-      "serving_date": "2026-12-16",
-      "day_of_week": "수",
-      "meal_period": "BREAKFAST",
-      "available_days": [
-        "수"
-      ],
-      "meal_components": [
-        "간장치킨 컵밥 세트"
-      ],
-      "calories_kcal": 560,
-      "calorie_category": "C2",
-      "ingredients": [
-        "간장치킨 컵밥 세트"
-      ],
-      "allergens": [
-        "대두",
-        "닭고기"
-      ],
-      "confirmed_allergens": [],
-      "estimated_allergens": [
-        "대두",
-        "닭고기"
-      ],
-      "allergen_status": "ESTIMATED",
-      "source": "https://www.korea.ac.kr/ko/505/subview.do",
-      "corner": "조식",
-      "price_options_krw": {},
-      "optional_sides": [],
-      "origin_notes": [],
-      "estimated_fields": [
-        "calories_kcal",
-        "ingredients",
-        "allergens"
-      ],
-      "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
-    },
-    {
-      "menu_id": "CAF03-010",
-      "menu_name_ko": "소불고기 주먹밥 세트",
-      "menu_name_en": "Beef Bulgogi Rice Ball Set",
-      "description_en": "Beef Bulgogi Rice Ball Set served as a morning meal at 조식.",
-      "price_krw": 1000,
-      "budget_category": "B1",
-      "cafeteria_id": "CAF03",
-      "cafeteria_name": "안암학사 식당",
-      "location": "안암학사 관리동 2층",
-      "menu_type": "WEEKLY",
-      "serving_date": "2026-12-16",
-      "day_of_week": "수",
-      "meal_period": "BREAKFAST",
-      "available_days": [
-        "수"
-      ],
-      "meal_components": [
-        "소불고기 주먹밥 세트"
-      ],
-      "calories_kcal": 490,
-      "calorie_category": "C2",
-      "ingredients": [
-        "소불고기 주먹밥 세트"
-      ],
-      "allergens": [
-        "대두",
-        "쇠고기"
-      ],
-      "confirmed_allergens": [],
-      "estimated_allergens": [
-        "대두",
-        "쇠고기"
-      ],
-      "allergen_status": "ESTIMATED",
-      "source": "https://www.korea.ac.kr/ko/505/subview.do",
-      "corner": "조식",
-      "price_options_krw": {},
-      "optional_sides": [],
-      "origin_notes": [],
-      "estimated_fields": [
-        "calories_kcal",
-        "ingredients",
-        "allergens"
-      ],
-      "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
-    },
-    {
-      "menu_id": "CAF03-011",
-      "menu_name_ko": "사천 짜장면",
-      "menu_name_en": "사천 짜장면 Meal Set",
-      "description_en": "사천 짜장면 Meal Set served as a 7-item campus meal at 중식.",
-      "price_krw": 8000,
-      "budget_category": "B4",
-      "cafeteria_id": "CAF03",
-      "cafeteria_name": "안암학사 식당",
-      "location": "안암학사 관리동 2층",
-      "menu_type": "WEEKLY",
-      "serving_date": "2026-12-16",
-      "day_of_week": "수",
-      "meal_period": "LUNCH",
-      "available_days": [
-        "수"
-      ],
-      "meal_components": [
-        "사천 짜장면",
-        "짬뽕국, 쌀밥",
-        "돼지고기강정&군만두",
-        "단무지",
-        "맛김치",
-        "망고샐러드*오렌지드레싱",
-        "아이스티"
-      ],
-      "calories_kcal": 690,
-      "calorie_category": "C3",
-      "ingredients": [
-        "사천 짜장면",
-        "짬뽕국, 쌀밥",
-        "돼지고기강정&군만두",
-        "단무지",
-        "맛김치"
-      ],
-      "allergens": [
-        "밀",
-        "대두",
-        "조개류",
-        "오징어",
-        "돼지고기"
-      ],
-      "confirmed_allergens": [],
-      "estimated_allergens": [
-        "밀",
-        "대두",
-        "조개류",
-        "오징어",
-        "돼지고기"
-      ],
-      "allergen_status": "ESTIMATED",
-      "source": "https://www.korea.ac.kr/ko/505/subview.do",
-      "corner": "중식",
-      "price_options_krw": {},
-      "optional_sides": [],
-      "origin_notes": [],
-      "estimated_fields": [
-        "calories_kcal",
-        "ingredients",
-        "allergens"
-      ],
-      "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
-    },
-    {
-      "menu_id": "CAF03-012",
-      "menu_name_ko": "눈꽃치즈베이컨김치볶음밥",
-      "menu_name_en": "Kimchi Cheese Fried Rice",
-      "description_en": "Kimchi Cheese Fried Rice served as a 6-item evening meal at 석식.",
-      "price_krw": 6000,
-      "budget_category": "B3",
-      "cafeteria_id": "CAF03",
-      "cafeteria_name": "안암학사 식당",
-      "location": "안암학사 관리동 2층",
-      "menu_type": "WEEKLY",
-      "serving_date": "2026-12-16",
-      "day_of_week": "수",
-      "meal_period": "DINNER",
-      "available_days": [
-        "수"
-      ],
-      "meal_components": [
-        "눈꽃치즈베이컨김치볶음밥",
-        "미소장국",
-        "새우가스*타르소스",
-        "간장무말랭이",
-        "깍두기",
-        "그린샐러드*오렌지드레싱"
-      ],
-      "calories_kcal": 870,
-      "calorie_category": "C4",
-      "ingredients": [
-        "눈꽃치즈베이컨김치볶음밥",
-        "미소장국",
-        "새우가스*타르소스",
-        "간장무말랭이",
-        "깍두기"
-      ],
-      "allergens": [
-        "우유",
-        "대두",
-        "새우",
-        "돼지고기"
-      ],
-      "confirmed_allergens": [],
-      "estimated_allergens": [
-        "우유",
-        "대두",
-        "새우",
-        "돼지고기"
-      ],
-      "allergen_status": "ESTIMATED",
-      "source": "https://www.korea.ac.kr/ko/505/subview.do",
-      "corner": "석식",
-      "price_options_krw": {},
-      "optional_sides": [],
-      "origin_notes": [],
-      "estimated_fields": [
-        "calories_kcal",
-        "ingredients",
-        "allergens"
-      ],
-      "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
-    },
-    {
-      "menu_id": "CAF03-013",
-      "menu_name_ko": "돈가스 컵밥 세트",
-      "menu_name_en": "Pork Cutlet Rice Cup Set",
-      "description_en": "Pork Cutlet Rice Cup Set served as a morning meal at 조식.",
-      "price_krw": 1000,
-      "budget_category": "B1",
-      "cafeteria_id": "CAF03",
-      "cafeteria_name": "안암학사 식당",
-      "location": "안암학사 관리동 2층",
-      "menu_type": "WEEKLY",
-      "serving_date": "2026-12-17",
-      "day_of_week": "목",
-      "meal_period": "BREAKFAST",
-      "available_days": [
-        "목"
-      ],
-      "meal_components": [
-        "돈가스 컵밥 세트"
-      ],
-      "calories_kcal": 790,
-      "calorie_category": "C3",
-      "ingredients": [
-        "돈가스 컵밥 세트"
-      ],
-      "allergens": [
-        "밀",
-        "돼지고기"
-      ],
-      "confirmed_allergens": [],
-      "estimated_allergens": [
-        "밀",
-        "돼지고기"
-      ],
-      "allergen_status": "ESTIMATED",
-      "source": "https://www.korea.ac.kr/ko/505/subview.do",
-      "corner": "조식",
-      "price_options_krw": {},
-      "optional_sides": [],
-      "origin_notes": [],
-      "estimated_fields": [
-        "calories_kcal",
-        "ingredients",
-        "allergens"
-      ],
-      "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
-    },
-    {
-      "menu_id": "CAF03-014",
-      "menu_name_ko": "간장버터 주먹밥 세트",
-      "menu_name_en": "Soy Butter Rice Ball Set",
-      "description_en": "Soy Butter Rice Ball Set served as a morning meal at 조식.",
-      "price_krw": 1000,
-      "budget_category": "B1",
-      "cafeteria_id": "CAF03",
-      "cafeteria_name": "안암학사 식당",
-      "location": "안암학사 관리동 2층",
-      "menu_type": "WEEKLY",
-      "serving_date": "2026-12-17",
-      "day_of_week": "목",
-      "meal_period": "BREAKFAST",
-      "available_days": [
-        "목"
-      ],
-      "meal_components": [
-        "간장버터 주먹밥 세트"
-      ],
-      "calories_kcal": 490,
-      "calorie_category": "C2",
-      "ingredients": [
-        "간장버터 주먹밥 세트"
-      ],
-      "allergens": [
-        "우유",
-        "대두"
-      ],
-      "confirmed_allergens": [],
-      "estimated_allergens": [
-        "우유",
-        "대두"
-      ],
-      "allergen_status": "ESTIMATED",
-      "source": "https://www.korea.ac.kr/ko/505/subview.do",
-      "corner": "조식",
-      "price_options_krw": {},
-      "optional_sides": [],
-      "origin_notes": [],
-      "estimated_fields": [
-        "calories_kcal",
-        "ingredients",
-        "allergens"
-      ],
-      "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
-    },
-    {
-      "menu_id": "CAF03-015",
-      "menu_name_ko": "부대찌개",
-      "menu_name_en": "Budae Jjigae (Spicy Sausage & Kimchi Stew)",
-      "description_en": "Budae Jjigae (Spicy Sausage & Kimchi Stew) served as a 7-item campus meal at 중식.",
-      "price_krw": 6000,
-      "budget_category": "B3",
-      "cafeteria_id": "CAF03",
-      "cafeteria_name": "안암학사 식당",
-      "location": "안암학사 관리동 2층",
-      "menu_type": "WEEKLY",
-      "serving_date": "2026-12-17",
-      "day_of_week": "목",
-      "meal_period": "LUNCH",
-      "available_days": [
-        "목"
-      ],
-      "meal_components": [
-        "부대찌개",
-        "쌀밥",
-        "동그랑땡*케찹",
-        "콩나물무침",
-        "깍두기",
-        "그린샐러드*오리엔탈드레싱",
-        "보리차"
-      ],
-      "calories_kcal": 750,
-      "calorie_category": "C3",
-      "ingredients": [
-        "부대찌개",
-        "쌀밥",
-        "동그랑땡*케찹",
-        "콩나물무침",
-        "깍두기"
-      ],
-      "allergens": [
-        "대두",
-        "돼지고기",
-        "토마토"
-      ],
-      "confirmed_allergens": [],
-      "estimated_allergens": [
-        "대두",
-        "돼지고기",
-        "토마토"
-      ],
-      "allergen_status": "ESTIMATED",
-      "source": "https://www.korea.ac.kr/ko/505/subview.do",
-      "corner": "중식",
-      "price_options_krw": {},
-      "optional_sides": [],
-      "origin_notes": [],
-      "estimated_fields": [
-        "calories_kcal",
-        "ingredients",
-        "allergens"
-      ],
-      "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
-    },
-    {
-      "menu_id": "CAF03-016",
-      "menu_name_ko": "사골떡만둣국",
-      "menu_name_en": "사골떡만둣국 Meal Set",
-      "description_en": "사골떡만둣국 Meal Set served as a 6-item evening meal at 석식.",
-      "price_krw": 6000,
-      "budget_category": "B3",
-      "cafeteria_id": "CAF03",
-      "cafeteria_name": "안암학사 식당",
-      "location": "안암학사 관리동 2층",
-      "menu_type": "WEEKLY",
-      "serving_date": "2026-12-17",
-      "day_of_week": "목",
-      "meal_period": "DINNER",
-      "available_days": [
-        "목"
-      ],
-      "meal_components": [
-        "사골떡만둣국",
-        "쌀밥",
-        "고기경단조림",
-        "버섯볶음",
-        "맛김치",
-        "그린샐러드*오리엔탈드레싱"
-      ],
-      "calories_kcal": 750,
-      "calorie_category": "C3",
-      "ingredients": [
-        "사골떡만둣국",
-        "쌀밥",
-        "고기경단조림",
-        "버섯볶음",
-        "맛김치"
-      ],
-      "allergens": [
-        "대두",
-        "돼지고기",
-        "쇠고기"
-      ],
-      "confirmed_allergens": [],
-      "estimated_allergens": [
-        "대두",
-        "돼지고기",
-        "쇠고기"
-      ],
-      "allergen_status": "ESTIMATED",
-      "source": "https://www.korea.ac.kr/ko/505/subview.do",
-      "corner": "석식",
-      "price_options_krw": {},
-      "optional_sides": [],
-      "origin_notes": [],
-      "estimated_fields": [
-        "calories_kcal",
-        "ingredients",
-        "allergens"
-      ],
-      "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
-    },
-    {
-      "menu_id": "CAF03-017",
-      "menu_name_ko": "참치마요 컵밥 세트",
-      "menu_name_en": "Tuna Mayo Rice Cup Set",
-      "description_en": "Tuna Mayo Rice Cup Set served as a morning meal at 조식.",
-      "price_krw": 1000,
-      "budget_category": "B1",
-      "cafeteria_id": "CAF03",
-      "cafeteria_name": "안암학사 식당",
-      "location": "안암학사 관리동 2층",
-      "menu_type": "WEEKLY",
-      "serving_date": "2026-12-18",
-      "day_of_week": "금",
-      "meal_period": "BREAKFAST",
-      "available_days": [
-        "금"
-      ],
-      "meal_components": [
-        "참치마요 컵밥 세트"
-      ],
-      "calories_kcal": 560,
-      "calorie_category": "C2",
-      "ingredients": [
-        "참치마요 컵밥 세트"
-      ],
-      "allergens": [
-        "난류"
-      ],
-      "confirmed_allergens": [],
-      "estimated_allergens": [
-        "난류"
-      ],
-      "allergen_status": "ESTIMATED",
-      "source": "https://www.korea.ac.kr/ko/505/subview.do",
-      "corner": "조식",
-      "price_options_krw": {},
-      "optional_sides": [],
-      "origin_notes": [],
-      "estimated_fields": [
-        "calories_kcal",
-        "ingredients",
-        "allergens"
-      ],
-      "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
-    },
-    {
-      "menu_id": "CAF03-018",
-      "menu_name_ko": "묵은지 삼겹 주먹밥 세트",
-      "menu_name_en": "Aged Kimchi & Pork Belly Rice Ball Set",
-      "description_en": "Aged Kimchi & Pork Belly Rice Ball Set served as a morning meal at 조식.",
-      "price_krw": 1000,
-      "budget_category": "B1",
-      "cafeteria_id": "CAF03",
-      "cafeteria_name": "안암학사 식당",
-      "location": "안암학사 관리동 2층",
-      "menu_type": "WEEKLY",
-      "serving_date": "2026-12-18",
-      "day_of_week": "금",
-      "meal_period": "BREAKFAST",
-      "available_days": [
-        "금"
-      ],
-      "meal_components": [
-        "묵은지 삼겹 주먹밥 세트"
-      ],
-      "calories_kcal": 490,
-      "calorie_category": "C2",
-      "ingredients": [
-        "묵은지 삼겹 주먹밥 세트"
-      ],
-      "allergens": [
-        "돼지고기"
-      ],
-      "confirmed_allergens": [],
-      "estimated_allergens": [
-        "돼지고기"
-      ],
-      "allergen_status": "ESTIMATED",
-      "source": "https://www.korea.ac.kr/ko/505/subview.do",
-      "corner": "조식",
-      "price_options_krw": {},
-      "optional_sides": [],
-      "origin_notes": [],
-      "estimated_fields": [
-        "calories_kcal",
-        "ingredients",
-        "allergens"
-      ],
-      "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
-    },
-    {
-      "menu_id": "CAF03-019",
-      "menu_name_ko": "함박스테이크*데미소스",
-      "menu_name_en": "Hamburg Steak with Demi-Glace",
-      "description_en": "Hamburg Steak with Demi-Glace served as a 7-item campus meal at 중식.",
-      "price_krw": 6000,
-      "budget_category": "B3",
-      "cafeteria_id": "CAF03",
-      "cafeteria_name": "안암학사 식당",
-      "location": "안암학사 관리동 2층",
-      "menu_type": "WEEKLY",
-      "serving_date": "2026-12-18",
-      "day_of_week": "금",
-      "meal_period": "LUNCH",
-      "available_days": [
-        "금"
-      ],
-      "meal_components": [
-        "함박스테이크*데미소스",
-        "후리가케양념밥",
-        "스프",
-        "단호박튀김",
-        "피클/맛김치",
-        "그린샐러드*오렌지드레싱",
-        "오미자차"
-      ],
-      "calories_kcal": 870,
-      "calorie_category": "C4",
-      "ingredients": [
-        "함박스테이크*데미소스",
-        "후리가케양념밥",
-        "스프",
-        "단호박튀김",
-        "피클/맛김치"
-      ],
-      "allergens": [
-        "밀",
-        "쇠고기"
-      ],
-      "confirmed_allergens": [],
-      "estimated_allergens": [
-        "밀",
-        "쇠고기"
-      ],
-      "allergen_status": "ESTIMATED",
-      "source": "https://www.korea.ac.kr/ko/505/subview.do",
-      "corner": "중식",
-      "price_options_krw": {},
-      "optional_sides": [],
-      "origin_notes": [],
-      "estimated_fields": [
-        "calories_kcal",
-        "ingredients",
-        "allergens"
-      ],
-      "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
-    },
-    {
-      "menu_id": "CAF03-020",
-      "menu_name_ko": "대패삼겹숙주덮밥",
+      "menu_name_ko": "소보로덮밥",
       "menu_name_en": "Rice Bowl",
       "description_en": "Rice Bowl served as a 6-item evening meal at 석식.",
       "price_krw": 6000,
@@ -6977,41 +5531,41 @@
       "cafeteria_name": "안암학사 식당",
       "location": "안암학사 관리동 2층",
       "menu_type": "WEEKLY",
-      "serving_date": "2026-12-18",
-      "day_of_week": "금",
+      "serving_date": "2026-12-24",
+      "day_of_week": "목",
       "meal_period": "DINNER",
       "available_days": [
-        "금"
+        "목"
       ],
       "meal_components": [
-        "대패삼겹숙주덮밥",
+        "소보로덮밥",
         "우동국",
-        "치킨너겟*머스타드",
-        "오그락지무침",
-        "깍두기",
-        "그린샐러드*오렌지드레싱"
+        "핫도그*케찹",
+        "오복지무침",
+        "맛김치",
+        "그린샐러드*오리엔탈드레싱"
       ],
       "calories_kcal": 750,
       "calorie_category": "C3",
       "ingredients": [
-        "대패삼겹숙주덮밥",
+        "소보로덮밥",
         "우동국",
-        "치킨너겟*머스타드",
-        "오그락지무침",
-        "깍두기"
+        "핫도그*케찹",
+        "오복지무침",
+        "맛김치"
       ],
       "allergens": [
         "밀",
         "대두",
         "돼지고기",
-        "닭고기"
+        "토마토"
       ],
       "confirmed_allergens": [],
       "estimated_allergens": [
         "밀",
         "대두",
         "돼지고기",
-        "닭고기"
+        "토마토"
       ],
       "allergen_status": "ESTIMATED",
       "source": "https://www.korea.ac.kr/ko/505/subview.do",
@@ -7028,54 +5582,52 @@
     },
     {
       "menu_id": "CAF04-001",
-      "menu_name_ko": "미트토마토스파게티",
-      "menu_name_en": "Spaghetti",
-      "description_en": "Spaghetti served as a 10-item campus meal at 중식A.",
+      "menu_name_ko": "갈비양념볶음밥",
+      "menu_name_en": "Fried Rice",
+      "description_en": "Fried Rice served as a 10-item campus meal at 중식A.",
       "price_krw": 6500,
       "budget_category": "B3",
       "cafeteria_id": "CAF04",
       "cafeteria_name": "산학관 식당",
       "location": "자연계 캠퍼스 산학관 1층",
       "menu_type": "WEEKLY",
-      "serving_date": "2026-12-14",
+      "serving_date": "2026-12-21",
       "day_of_week": "월",
       "meal_period": "LUNCH",
       "available_days": [
         "월"
       ],
       "meal_components": [
-        "미트토마토스파게티",
-        "치킨까스*데미",
-        "옥수수스프",
-        "모닝빵*딸기잼",
-        "쌀밥",
+        "갈비양념볶음밥",
+        "불닭떡볶이",
+        "어묵국",
+        "김말이튀김",
+        "단무지",
         "배추김치",
         "깍두기",
-        "새우칩",
+        "건빵튀김",
         "그린샐러드",
         "아이스티"
       ],
-      "calories_kcal": 690,
+      "calories_kcal": 750,
       "calorie_category": "C3",
       "ingredients": [
-        "미트토마토스파게티",
-        "치킨까스*데미",
-        "옥수수스프",
-        "모닝빵*딸기잼",
-        "쌀밥"
+        "갈비양념볶음밥",
+        "불닭떡볶이",
+        "어묵국",
+        "김말이튀김",
+        "단무지"
       ],
       "allergens": [
         "밀",
-        "새우",
-        "닭고기",
-        "토마토"
+        "대두",
+        "닭고기"
       ],
       "confirmed_allergens": [],
       "estimated_allergens": [
         "밀",
-        "새우",
-        "닭고기",
-        "토마토"
+        "대두",
+        "닭고기"
       ],
       "allergen_status": "ESTIMATED",
       "source": "https://www.korea.ac.kr/ko/506/subview.do",
@@ -7093,54 +5645,52 @@
     },
     {
       "menu_id": "CAF04-002",
-      "menu_name_ko": "차돌된장찌개",
-      "menu_name_en": "Beef Brisket Stew Soybean Paste Stew",
-      "description_en": "Beef Brisket Stew Soybean Paste Stew served as a 10-item campus meal at 중식B.",
+      "menu_name_ko": "묵은지찜닭",
+      "menu_name_en": "Braised Chicken Chicken",
+      "description_en": "Braised Chicken Chicken served as a 10-item campus meal at 중식B.",
       "price_krw": 6500,
       "budget_category": "B3",
       "cafeteria_id": "CAF04",
       "cafeteria_name": "산학관 식당",
       "location": "자연계 캠퍼스 산학관 1층",
       "menu_type": "WEEKLY",
-      "serving_date": "2026-12-14",
+      "serving_date": "2026-12-21",
       "day_of_week": "월",
       "meal_period": "LUNCH",
       "available_days": [
         "월"
       ],
       "meal_components": [
-        "차돌된장찌개",
-        "계란장조림",
-        "미역줄기볶음",
-        "청경채겉절이",
+        "묵은지찜닭",
+        "들기름막국수",
+        "어묵국",
+        "연근흑임자무침",
         "흑미밥",
         "배추김치",
         "깍두기",
-        "새우칩",
+        "건빵튀김",
         "그린샐러드",
         "아이스티"
       ],
-      "calories_kcal": 750,
+      "calories_kcal": 690,
       "calorie_category": "C3",
       "ingredients": [
-        "차돌된장찌개",
-        "계란장조림",
-        "미역줄기볶음",
-        "청경채겉절이",
+        "묵은지찜닭",
+        "들기름막국수",
+        "어묵국",
+        "연근흑임자무침",
         "흑미밥"
       ],
       "allergens": [
-        "난류",
-        "대두",
-        "새우",
-        "쇠고기"
+        "밀",
+        "메밀",
+        "닭고기"
       ],
       "confirmed_allergens": [],
       "estimated_allergens": [
-        "난류",
-        "대두",
-        "새우",
-        "쇠고기"
+        "밀",
+        "메밀",
+        "닭고기"
       ],
       "allergen_status": "ESTIMATED",
       "source": "https://www.korea.ac.kr/ko/506/subview.do",
@@ -7158,46 +5708,48 @@
     },
     {
       "menu_id": "CAF04-003",
-      "menu_name_ko": "백순대볶음",
-      "menu_name_en": "백순대볶음 Meal Set",
-      "description_en": "백순대볶음 Meal Set served as a 8-item evening meal at 석식.",
+      "menu_name_ko": "고추장불고기",
+      "menu_name_en": "Bulgogi",
+      "description_en": "Bulgogi served as a 8-item evening meal at 석식.",
       "price_krw": 6500,
       "budget_category": "B3",
       "cafeteria_id": "CAF04",
       "cafeteria_name": "산학관 식당",
       "location": "자연계 캠퍼스 산학관 1층",
       "menu_type": "WEEKLY",
-      "serving_date": "2026-12-14",
+      "serving_date": "2026-12-21",
       "day_of_week": "월",
       "meal_period": "DINNER",
       "available_days": [
         "월"
       ],
       "meal_components": [
-        "백순대볶음",
-        "죽봉어묵볶음",
-        "봄동맑은국",
-        "실곤약야채무침",
+        "고추장불고기",
+        "고구마맛탕",
+        "얼갈이된장국",
+        "도토리묵야채무침",
         "쌀밥",
         "포기김치",
         "깍두기",
         "그린샐러드"
       ],
-      "calories_kcal": 690,
+      "calories_kcal": 750,
       "calorie_category": "C3",
       "ingredients": [
-        "백순대볶음",
-        "죽봉어묵볶음",
-        "봄동맑은국",
-        "실곤약야채무침",
+        "고추장불고기",
+        "고구마맛탕",
+        "얼갈이된장국",
+        "도토리묵야채무침",
         "쌀밥"
       ],
       "allergens": [
-        "대두"
+        "대두",
+        "돼지고기"
       ],
       "confirmed_allergens": [],
       "estimated_allergens": [
-        "대두"
+        "대두",
+        "돼지고기"
       ],
       "allergen_status": "ESTIMATED",
       "source": "https://www.korea.ac.kr/ko/506/subview.do",
@@ -7215,54 +5767,54 @@
     },
     {
       "menu_id": "CAF04-004",
-      "menu_name_ko": "바몬드카레라이스",
-      "menu_name_en": "Curry",
-      "description_en": "Curry served as a 10-item campus meal at 중식A.",
+      "menu_name_ko": "등심돈까스*데미s",
+      "menu_name_en": "Pork Cutlet",
+      "description_en": "Pork Cutlet served as a 10-item campus meal at 중식A.",
       "price_krw": 6500,
       "budget_category": "B3",
       "cafeteria_id": "CAF04",
       "cafeteria_name": "산학관 식당",
       "location": "자연계 캠퍼스 산학관 1층",
       "menu_type": "WEEKLY",
-      "serving_date": "2026-12-15",
+      "serving_date": "2026-12-22",
       "day_of_week": "화",
       "meal_period": "LUNCH",
       "available_days": [
         "화"
       ],
       "meal_components": [
-        "바몬드카레라이스",
-        "생선까스*타르타르",
-        "미역국",
-        "그린빈스맛살볶음",
-        "오복지무침",
+        "등심돈까스*데미s",
+        "로제스파게티",
+        "양송이스프",
+        "수제야채피클",
+        "쌀밥",
         "배추김치",
         "깍두기",
-        "건빵튀김",
+        "동지팥죽",
         "그린샐러드",
         "오미자차"
       ],
-      "calories_kcal": 750,
-      "calorie_category": "C3",
+      "calories_kcal": 870,
+      "calorie_category": "C4",
       "ingredients": [
-        "바몬드카레라이스",
-        "생선까스*타르타르",
-        "미역국",
-        "그린빈스맛살볶음",
-        "오복지무침"
+        "등심돈까스*데미s",
+        "로제스파게티",
+        "양송이스프",
+        "수제야채피클",
+        "쌀밥"
       ],
       "allergens": [
-        "난류",
+        "우유",
         "밀",
-        "대두",
-        "게"
+        "돼지고기",
+        "토마토"
       ],
       "confirmed_allergens": [],
       "estimated_allergens": [
-        "난류",
+        "우유",
         "밀",
-        "대두",
-        "게"
+        "돼지고기",
+        "토마토"
       ],
       "allergen_status": "ESTIMATED",
       "source": "https://www.korea.ac.kr/ko/506/subview.do",
@@ -7280,52 +5832,48 @@
     },
     {
       "menu_id": "CAF04-005",
-      "menu_name_ko": "직화제육볶음",
-      "menu_name_en": "Spicy Stir-Fried Pork Set",
-      "description_en": "Spicy Stir-Fried Pork Set served as a 10-item campus meal at 중식B.",
+      "menu_name_ko": "돈민찌콩나물밥*양념장",
+      "menu_name_en": "돈민찌콩나물밥*양념장 Meal Set",
+      "description_en": "돈민찌콩나물밥*양념장 Meal Set served as a 10-item campus meal at 중식B.",
       "price_krw": 6500,
       "budget_category": "B3",
       "cafeteria_id": "CAF04",
       "cafeteria_name": "산학관 식당",
       "location": "자연계 캠퍼스 산학관 1층",
       "menu_type": "WEEKLY",
-      "serving_date": "2026-12-15",
+      "serving_date": "2026-12-22",
       "day_of_week": "화",
       "meal_period": "LUNCH",
       "available_days": [
         "화"
       ],
       "meal_components": [
-        "직화제육볶음",
-        "두부간장조림",
-        "미역국",
-        "새콤상추무침",
-        "흑미밥",
+        "돈민찌콩나물밥*양념장",
+        "데리야끼미트볼조림",
+        "칼칼무채국",
+        "청양감자채볶음",
+        "파래김",
         "배추김치",
         "깍두기",
-        "건빵튀김",
+        "동지팥죽",
         "그린샐러드",
         "오미자차"
       ],
       "calories_kcal": 690,
       "calorie_category": "C3",
       "ingredients": [
-        "직화제육볶음",
-        "두부간장조림",
-        "미역국",
-        "새콤상추무침",
-        "흑미밥"
+        "돈민찌콩나물밥*양념장",
+        "데리야끼미트볼조림",
+        "칼칼무채국",
+        "청양감자채볶음",
+        "파래김"
       ],
       "allergens": [
-        "밀",
-        "대두",
-        "돼지고기"
+        "대두"
       ],
       "confirmed_allergens": [],
       "estimated_allergens": [
-        "밀",
-        "대두",
-        "돼지고기"
+        "대두"
       ],
       "allergen_status": "ESTIMATED",
       "source": "https://www.korea.ac.kr/ko/506/subview.do",
@@ -7343,52 +5891,50 @@
     },
     {
       "menu_id": "CAF04-006",
-      "menu_name_ko": "바지락칼국수",
-      "menu_name_en": "바지락칼국수 Meal Set",
-      "description_en": "바지락칼국수 Meal Set served as a 8-item evening meal at 석식.",
+      "menu_name_ko": "순대국밥",
+      "menu_name_en": "Rice Soup",
+      "description_en": "Rice Soup served as a 8-item evening meal at 석식.",
       "price_krw": 6500,
       "budget_category": "B3",
       "cafeteria_id": "CAF04",
       "cafeteria_name": "산학관 식당",
       "location": "자연계 캠퍼스 산학관 1층",
       "menu_type": "WEEKLY",
-      "serving_date": "2026-12-15",
+      "serving_date": "2026-12-22",
       "day_of_week": "화",
       "meal_period": "DINNER",
       "available_days": [
         "화"
       ],
       "meal_components": [
-        "바지락칼국수",
-        "잡채전병튀김",
-        "돈채양배추볶음",
-        "알마늘무침",
+        "순대국밥",
+        "교자만두찜*초간장",
+        "부추적채무침",
+        "요구르트",
         "쌀밥",
         "포기김치",
         "깍두기",
         "그린샐러드"
       ],
-      "calories_kcal": 750,
+      "calories_kcal": 680,
       "calorie_category": "C3",
       "ingredients": [
-        "바지락칼국수",
-        "잡채전병튀김",
-        "돈채양배추볶음",
-        "알마늘무침",
+        "순대국밥",
+        "교자만두찜*초간장",
+        "부추적채무침",
+        "요구르트",
         "쌀밥"
       ],
       "allergens": [
+        "우유",
         "밀",
-        "대두",
-        "조개류",
-        "돼지고기"
+        "대두"
       ],
       "confirmed_allergens": [],
       "estimated_allergens": [
+        "우유",
         "밀",
-        "대두",
-        "조개류",
-        "돼지고기"
+        "대두"
       ],
       "allergen_status": "ESTIMATED",
       "source": "https://www.korea.ac.kr/ko/506/subview.do",
@@ -7406,52 +5952,52 @@
     },
     {
       "menu_id": "CAF04-007",
-      "menu_name_ko": "훈제오리볶음밥",
-      "menu_name_en": "Smoked Duck Fried Rice",
-      "description_en": "Smoked Duck Fried Rice served as a 10-item campus meal at 중식A.",
+      "menu_name_ko": "마파두부덮밥",
+      "menu_name_en": "Mapo Tofu Rice Bowl",
+      "description_en": "Mapo Tofu Rice Bowl served as a 10-item campus meal at 중식A.",
       "price_krw": 6500,
       "budget_category": "B3",
       "cafeteria_id": "CAF04",
       "cafeteria_name": "산학관 식당",
       "location": "자연계 캠퍼스 산학관 1층",
       "menu_type": "WEEKLY",
-      "serving_date": "2026-12-16",
+      "serving_date": "2026-12-23",
       "day_of_week": "수",
       "meal_period": "LUNCH",
       "available_days": [
         "수"
       ],
       "meal_components": [
-        "훈제오리볶음밥",
-        "아몬드깐풍기강정",
-        "호박새우젓국",
-        "매콤볼어묵볶음",
-        "반달단무지",
+        "마파두부덮밥",
+        "레몬크림깐풍기",
+        "유부장국",
+        "단호박꿀찜",
+        "오이지무침",
         "배추김치",
         "깍두기",
-        "나박김치",
+        "마카로니과자",
         "그린샐러드",
-        "수정과"
+        "오렌지주스"
       ],
-      "calories_kcal": 750,
-      "calorie_category": "C3",
+      "calories_kcal": 870,
+      "calorie_category": "C4",
       "ingredients": [
-        "훈제오리볶음밥",
-        "아몬드깐풍기강정",
-        "호박새우젓국",
-        "매콤볼어묵볶음",
-        "반달단무지"
+        "마파두부덮밥",
+        "레몬크림깐풍기",
+        "유부장국",
+        "단호박꿀찜",
+        "오이지무침"
       ],
       "allergens": [
+        "우유",
         "밀",
-        "대두",
-        "새우"
+        "대두"
       ],
       "confirmed_allergens": [],
       "estimated_allergens": [
+        "우유",
         "밀",
-        "대두",
-        "새우"
+        "대두"
       ],
       "allergen_status": "ESTIMATED",
       "source": "https://www.korea.ac.kr/ko/506/subview.do",
@@ -7469,48 +6015,52 @@
     },
     {
       "menu_id": "CAF04-008",
-      "menu_name_ko": "돈우거지해장국",
-      "menu_name_en": "Hangover Soup",
-      "description_en": "Hangover Soup served as a 10-item campus meal at 중식B.",
+      "menu_name_ko": "직화버섯돈육불고기",
+      "menu_name_en": "Pork Bulgogi",
+      "description_en": "Pork Bulgogi served as a 10-item campus meal at 중식B.",
       "price_krw": 6500,
       "budget_category": "B3",
       "cafeteria_id": "CAF04",
       "cafeteria_name": "산학관 식당",
       "location": "자연계 캠퍼스 산학관 1층",
       "menu_type": "WEEKLY",
-      "serving_date": "2026-12-16",
+      "serving_date": "2026-12-23",
       "day_of_week": "수",
       "meal_period": "LUNCH",
       "available_days": [
         "수"
       ],
       "meal_components": [
-        "돈우거지해장국",
-        "편육야채무침",
-        "매콤볼어묵볶음",
-        "부추양파겉절이",
+        "직화버섯돈육불고기",
+        "후랑크소세지볶음",
+        "유부장국",
+        "상추쌈*쌈장",
         "흑미밥",
         "배추김치",
         "깍두기",
-        "나박김치",
+        "마카로니과자",
         "그린샐러드",
-        "수정과"
+        "오렌지주스"
       ],
       "calories_kcal": 750,
       "calorie_category": "C3",
       "ingredients": [
-        "돈우거지해장국",
-        "편육야채무침",
-        "매콤볼어묵볶음",
-        "부추양파겉절이",
+        "직화버섯돈육불고기",
+        "후랑크소세지볶음",
+        "유부장국",
+        "상추쌈*쌈장",
         "흑미밥"
       ],
       "allergens": [
-        "대두"
+        "밀",
+        "대두",
+        "돼지고기"
       ],
       "confirmed_allergens": [],
       "estimated_allergens": [
-        "대두"
+        "밀",
+        "대두",
+        "돼지고기"
       ],
       "allergen_status": "ESTIMATED",
       "source": "https://www.korea.ac.kr/ko/506/subview.do",
@@ -7528,50 +6078,52 @@
     },
     {
       "menu_id": "CAF04-009",
-      "menu_name_ko": "돈사태김치찜",
-      "menu_name_en": "Kimchi",
-      "description_en": "Kimchi served as a 8-item evening meal at 석식.",
+      "menu_name_ko": "닭갈비덮밥",
+      "menu_name_en": "Chicken Rice Bowl",
+      "description_en": "Chicken Rice Bowl served as a 8-item evening meal at 석식.",
       "price_krw": 6500,
       "budget_category": "B3",
       "cafeteria_id": "CAF04",
       "cafeteria_name": "산학관 식당",
       "location": "자연계 캠퍼스 산학관 1층",
       "menu_type": "WEEKLY",
-      "serving_date": "2026-12-16",
+      "serving_date": "2026-12-23",
       "day_of_week": "수",
       "meal_period": "DINNER",
       "available_days": [
         "수"
       ],
       "meal_components": [
-        "돈사태김치찜",
-        "한입카츠*소스",
-        "무국",
-        "가지양념볶음",
-        "쌀밥",
+        "닭갈비덮밥",
+        "동그랑땡전*케찹",
+        "호박새우젓국",
+        "미역줄기팽이볶음",
+        "무말랭이무침",
         "포기김치",
         "깍두기",
         "그린샐러드"
       ],
-      "calories_kcal": 870,
-      "calorie_category": "C4",
+      "calories_kcal": 750,
+      "calorie_category": "C3",
       "ingredients": [
-        "돈사태김치찜",
-        "한입카츠*소스",
-        "무국",
-        "가지양념볶음",
-        "쌀밥"
+        "닭갈비덮밥",
+        "동그랑땡전*케찹",
+        "호박새우젓국",
+        "미역줄기팽이볶음",
+        "무말랭이무침"
       ],
       "allergens": [
-        "밀",
         "대두",
-        "돼지고기"
+        "새우",
+        "닭고기",
+        "토마토"
       ],
       "confirmed_allergens": [],
       "estimated_allergens": [
-        "밀",
         "대두",
-        "돼지고기"
+        "새우",
+        "닭고기",
+        "토마토"
       ],
       "allergen_status": "ESTIMATED",
       "source": "https://www.korea.ac.kr/ko/506/subview.do",
@@ -7589,60 +6141,60 @@
     },
     {
       "menu_id": "CAF04-010",
-      "menu_name_ko": "짜장덮밥",
-      "menu_name_en": "Rice Bowl",
-      "description_en": "Rice Bowl served as a 10-item campus meal at 중식A.",
+      "menu_name_ko": "설렁탕*소면",
+      "menu_name_en": "설렁탕*소면 Meal Set",
+      "description_en": "설렁탕*소면 Meal Set served as a 10-item campus meal at 중식B.",
       "price_krw": 6500,
       "budget_category": "B3",
       "cafeteria_id": "CAF04",
       "cafeteria_name": "산학관 식당",
       "location": "자연계 캠퍼스 산학관 1층",
       "menu_type": "WEEKLY",
-      "serving_date": "2026-12-17",
+      "serving_date": "2026-12-24",
       "day_of_week": "목",
       "meal_period": "LUNCH",
       "available_days": [
         "목"
       ],
       "meal_components": [
-        "짜장덮밥",
-        "짬뽕만두튀김",
-        "계란파국",
-        "새송이버섯볶음",
-        "산고추지양파절임",
+        "설렁탕*소면",
+        "미니메밀전병",
+        "충무식오징어어묵볶음",
+        "봄동겉절이",
+        "쌀밥",
         "배추김치",
         "깍두기",
-        "마카로니과자",
+        "나박김치",
         "그린샐러드",
-        "보리차"
+        "식혜"
       ],
       "calories_kcal": 750,
       "calorie_category": "C3",
       "ingredients": [
-        "짜장덮밥",
-        "짬뽕만두튀김",
-        "계란파국",
-        "새송이버섯볶음",
-        "산고추지양파절임"
+        "설렁탕*소면",
+        "미니메밀전병",
+        "충무식오징어어묵볶음",
+        "봄동겉절이",
+        "쌀밥"
       ],
       "allergens": [
-        "난류",
         "밀",
         "대두",
-        "조개류",
-        "오징어"
+        "메밀",
+        "오징어",
+        "쇠고기"
       ],
       "confirmed_allergens": [],
       "estimated_allergens": [
-        "난류",
         "밀",
         "대두",
-        "조개류",
-        "오징어"
+        "메밀",
+        "오징어",
+        "쇠고기"
       ],
       "allergen_status": "ESTIMATED",
       "source": "https://www.korea.ac.kr/ko/506/subview.do",
-      "corner": "중식A",
+      "corner": "중식B",
       "price_options_krw": {},
       "optional_sides": [],
       "origin_notes": [],
@@ -7656,239 +6208,50 @@
     },
     {
       "menu_id": "CAF04-011",
-      "menu_name_ko": "순살닭갈비",
-      "menu_name_en": "Chicken",
-      "description_en": "Chicken served as a 10-item campus meal at 중식B.",
+      "menu_name_ko": "하이라이스",
+      "menu_name_en": "Japanese-Style Hayashi Beef Rice",
+      "description_en": "Japanese-Style Hayashi Beef Rice served as a 8-item evening meal at 석식.",
       "price_krw": 6500,
       "budget_category": "B3",
       "cafeteria_id": "CAF04",
       "cafeteria_name": "산학관 식당",
       "location": "자연계 캠퍼스 산학관 1층",
       "menu_type": "WEEKLY",
-      "serving_date": "2026-12-17",
-      "day_of_week": "목",
-      "meal_period": "LUNCH",
-      "available_days": [
-        "목"
-      ],
-      "meal_components": [
-        "순살닭갈비",
-        "김가루비빔면",
-        "계란파국",
-        "와사비쌈무",
-        "흑미밥",
-        "배추김치",
-        "깍두기",
-        "마카로니과자",
-        "그린샐러드",
-        "보리차"
-      ],
-      "calories_kcal": 690,
-      "calorie_category": "C3",
-      "ingredients": [
-        "순살닭갈비",
-        "김가루비빔면",
-        "계란파국",
-        "와사비쌈무",
-        "흑미밥"
-      ],
-      "allergens": [
-        "난류",
-        "밀",
-        "대두",
-        "닭고기"
-      ],
-      "confirmed_allergens": [],
-      "estimated_allergens": [
-        "난류",
-        "밀",
-        "대두",
-        "닭고기"
-      ],
-      "allergen_status": "ESTIMATED",
-      "source": "https://www.korea.ac.kr/ko/506/subview.do",
-      "corner": "중식B",
-      "price_options_krw": {},
-      "optional_sides": [],
-      "origin_notes": [],
-      "estimated_fields": [
-        "price_krw",
-        "calories_kcal",
-        "ingredients",
-        "allergens"
-      ],
-      "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
-    },
-    {
-      "menu_id": "CAF04-012",
-      "menu_name_ko": "돈민찌보리비빔밥",
-      "menu_name_en": "Bibimbap",
-      "description_en": "Bibimbap served as a 8-item evening meal at 석식.",
-      "price_krw": 6500,
-      "budget_category": "B3",
-      "cafeteria_id": "CAF04",
-      "cafeteria_name": "산학관 식당",
-      "location": "자연계 캠퍼스 산학관 1층",
-      "menu_type": "WEEKLY",
-      "serving_date": "2026-12-17",
+      "serving_date": "2026-12-24",
       "day_of_week": "목",
       "meal_period": "DINNER",
       "available_days": [
         "목"
       ],
       "meal_components": [
-        "돈민찌보리비빔밥",
-        "단호박고로케*소스",
-        "배추콩가루국",
-        "새콤오이생채",
-        "견과류명엽채볶음",
+        "하이라이스",
+        "생선까스*타르타르",
+        "근대된장국",
+        "맛살야채볶음",
+        "오복지무침",
         "포기김치",
         "깍두기",
         "그린샐러드"
       ],
-      "calories_kcal": 680,
-      "calorie_category": "C3",
-      "ingredients": [
-        "돈민찌보리비빔밥",
-        "단호박고로케*소스",
-        "배추콩가루국",
-        "새콤오이생채",
-        "견과류명엽채볶음"
-      ],
-      "allergens": [
-        "밀",
-        "대두"
-      ],
-      "confirmed_allergens": [],
-      "estimated_allergens": [
-        "밀",
-        "대두"
-      ],
-      "allergen_status": "ESTIMATED",
-      "source": "https://www.korea.ac.kr/ko/506/subview.do",
-      "corner": "석식",
-      "price_options_krw": {},
-      "optional_sides": [],
-      "origin_notes": [],
-      "estimated_fields": [
-        "price_krw",
-        "calories_kcal",
-        "ingredients",
-        "allergens"
-      ],
-      "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
-    },
-    {
-      "menu_id": "CAF04-013",
-      "menu_name_ko": "고기순두부찌개",
-      "menu_name_en": "Spicy Soft Tofu Stew",
-      "description_en": "Spicy Soft Tofu Stew served as a 10-item campus meal at 중식B.",
-      "price_krw": 6500,
-      "budget_category": "B3",
-      "cafeteria_id": "CAF04",
-      "cafeteria_name": "산학관 식당",
-      "location": "자연계 캠퍼스 산학관 1층",
-      "menu_type": "WEEKLY",
-      "serving_date": "2026-12-18",
-      "day_of_week": "금",
-      "meal_period": "LUNCH",
-      "available_days": [
-        "금"
-      ],
-      "meal_components": [
-        "고기순두부찌개",
-        "비엔나야채조림",
-        "청포묵무침",
-        "브로컬리*초장",
-        "흑미밥",
-        "배추김치",
-        "깍두기",
-        "누룽지튀김",
-        "그린샐러드",
-        "매실차"
-      ],
       "calories_kcal": 750,
       "calorie_category": "C3",
       "ingredients": [
-        "고기순두부찌개",
-        "비엔나야채조림",
-        "청포묵무침",
-        "브로컬리*초장",
-        "흑미밥"
-      ],
-      "allergens": [
-        "밀",
-        "대두",
-        "돼지고기"
-      ],
-      "confirmed_allergens": [],
-      "estimated_allergens": [
-        "밀",
-        "대두",
-        "돼지고기"
-      ],
-      "allergen_status": "ESTIMATED",
-      "source": "https://www.korea.ac.kr/ko/506/subview.do",
-      "corner": "중식B",
-      "price_options_krw": {},
-      "optional_sides": [],
-      "origin_notes": [],
-      "estimated_fields": [
-        "price_krw",
-        "calories_kcal",
-        "ingredients",
-        "allergens"
-      ],
-      "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
-    },
-    {
-      "menu_id": "CAF04-014",
-      "menu_name_ko": "참치마요볶음밥",
-      "menu_name_en": "Tuna Mayo Fried Rice",
-      "description_en": "Tuna Mayo Fried Rice served as a 8-item evening meal at 석식.",
-      "price_krw": 6500,
-      "budget_category": "B3",
-      "cafeteria_id": "CAF04",
-      "cafeteria_name": "산학관 식당",
-      "location": "자연계 캠퍼스 산학관 1층",
-      "menu_type": "WEEKLY",
-      "serving_date": "2026-12-18",
-      "day_of_week": "금",
-      "meal_period": "DINNER",
-      "available_days": [
-        "금"
-      ],
-      "meal_components": [
-        "참치마요볶음밥",
-        "바베큐미트볼조림",
-        "콩나물국",
-        "햄치즈샌드위치",
-        "꼬들단무지",
-        "배추김치",
-        "깍두기",
-        "그린샐러드"
-      ],
-      "calories_kcal": 870,
-      "calorie_category": "C4",
-      "ingredients": [
-        "참치마요볶음밥",
-        "바베큐미트볼조림",
-        "콩나물국",
-        "햄치즈샌드위치",
-        "꼬들단무지"
+        "하이라이스",
+        "생선까스*타르타르",
+        "근대된장국",
+        "맛살야채볶음",
+        "오복지무침"
       ],
       "allergens": [
         "난류",
-        "우유",
         "대두",
-        "돼지고기"
+        "게"
       ],
       "confirmed_allergens": [],
       "estimated_allergens": [
         "난류",
-        "우유",
         "대두",
-        "돼지고기"
+        "게"
       ],
       "allergen_status": "ESTIMATED",
       "source": "https://www.korea.ac.kr/ko/506/subview.do",
@@ -7906,59 +6269,58 @@
     },
     {
       "menu_id": "CAF05-001",
-      "menu_name_ko": "소고기카레라이스",
-      "menu_name_en": "Beef Curry",
-      "description_en": "Beef Curry served as a 5-item morning meal at 천원의아침.",
-      "price_krw": 1000,
-      "budget_category": "B1",
+      "menu_name_ko": "순살전주물갈비&당면",
+      "menu_name_en": "순살전주물갈비&당면 Meal Set",
+      "description_en": "순살전주물갈비&당면 Meal Set served as a 5-item campus meal at 중식(한식반상).",
+      "price_krw": 6500,
+      "budget_category": "B3",
       "cafeteria_id": "CAF05",
       "cafeteria_name": "학생회관 학생식당",
       "location": "학생회관 2층",
       "menu_type": "WEEKLY",
-      "serving_date": "2026-12-14",
+      "serving_date": "2026-12-21",
       "day_of_week": "월",
-      "meal_period": "BREAKFAST",
+      "meal_period": "LUNCH",
       "available_days": [
         "월"
       ],
       "meal_components": [
-        "소고기카레라이스",
+        "순살전주물갈비&당면",
         "흑미밥",
-        "파계란국",
-        "배추김치",
-        "하루견과"
+        "두부계란전",
+        "봄동된장국",
+        "배추김치"
       ],
-      "calories_kcal": 670,
+      "calories_kcal": 690,
       "calorie_category": "C3",
       "ingredients": [
-        "소고기카레라이스",
+        "순살전주물갈비&당면",
         "흑미밥",
-        "파계란국",
-        "배추김치",
-        "하루견과"
+        "두부계란전",
+        "봄동된장국",
+        "배추김치"
       ],
       "allergens": [
         "난류",
-        "땅콩",
-        "호두",
-        "쇠고기"
+        "밀",
+        "대두"
       ],
       "confirmed_allergens": [],
       "estimated_allergens": [
         "난류",
-        "땅콩",
-        "호두",
-        "쇠고기"
+        "밀",
+        "대두"
       ],
       "allergen_status": "ESTIMATED",
       "source": "https://www.korea.ac.kr/ko/508/subview.do",
-      "corner": "천원의아침",
+      "corner": "중식(한식반상)",
       "price_options_krw": {},
       "optional_sides": [],
       "origin_notes": [
-        "우육:호주산"
+        "돈육:미국산"
       ],
       "estimated_fields": [
+        "price_krw",
         "calories_kcal",
         "ingredients",
         "allergens"
@@ -7967,51 +6329,57 @@
     },
     {
       "menu_id": "CAF05-002",
-      "menu_name_ko": "크래미날치알삼각김밥",
-      "menu_name_en": "크래미날치알삼각김밥 Meal Set",
-      "description_en": "크래미날치알삼각김밥 Meal Set served as a 4-item morning meal at 천원의아침(테이크아웃).",
-      "price_krw": 1000,
-      "budget_category": "B1",
+      "menu_name_ko": "치폴레치킨덮밥",
+      "menu_name_en": "Chicken Rice Bowl",
+      "description_en": "Chicken Rice Bowl served as a 6-item campus meal at 중식(한식반상).",
+      "price_krw": 6500,
+      "budget_category": "B3",
       "cafeteria_id": "CAF05",
       "cafeteria_name": "학생회관 학생식당",
       "location": "학생회관 2층",
       "menu_type": "WEEKLY",
-      "serving_date": "2026-12-14",
-      "day_of_week": "월",
-      "meal_period": "BREAKFAST",
+      "serving_date": "2026-12-22",
+      "day_of_week": "화",
+      "meal_period": "LUNCH",
       "available_days": [
-        "월"
+        "화"
       ],
       "meal_components": [
-        "크래미날치알삼각김밥",
-        "오렌지주스",
-        "콘요구르트바",
-        "구운계란"
+        "치폴레치킨덮밥",
+        "흑미밥",
+        "마카로니콘샐러드",
+        "유부장국",
+        "수제양배추오이피클",
+        "파앤애플팥찹쌀떡"
       ],
-      "calories_kcal": 490,
-      "calorie_category": "C2",
+      "calories_kcal": 750,
+      "calorie_category": "C3",
       "ingredients": [
-        "크래미날치알삼각김밥",
-        "오렌지주스",
-        "콘요구르트바",
-        "구운계란"
+        "치폴레치킨덮밥",
+        "흑미밥",
+        "마카로니콘샐러드",
+        "유부장국",
+        "수제양배추오이피클"
       ],
       "allergens": [
-        "난류",
-        "우유"
+        "밀",
+        "대두",
+        "닭고기"
       ],
       "confirmed_allergens": [],
       "estimated_allergens": [
-        "난류",
-        "우유"
+        "밀",
+        "대두",
+        "닭고기"
       ],
       "allergen_status": "ESTIMATED",
       "source": "https://www.korea.ac.kr/ko/508/subview.do",
-      "corner": "천원의아침(테이크아웃)",
+      "corner": "중식(한식반상)",
       "price_options_krw": {},
       "optional_sides": [],
       "origin_notes": [],
       "estimated_fields": [
+        "price_krw",
         "calories_kcal",
         "ingredients",
         "allergens"
@@ -8020,61 +6388,56 @@
     },
     {
       "menu_id": "CAF05-003",
-      "menu_name_ko": "얼큰돼지국밥&소면",
-      "menu_name_en": "Korean Pork Bone Rice Soup",
-      "description_en": "Korean Pork Bone Rice Soup served as a 5-item campus meal at 중식(한식반상).",
+      "menu_name_ko": "도가니탕&소면",
+      "menu_name_en": "도가니탕&소면 Meal Set",
+      "description_en": "도가니탕&소면 Meal Set served as a 5-item campus meal at 중식(한식반상).",
       "price_krw": 6500,
       "budget_category": "B3",
       "cafeteria_id": "CAF05",
       "cafeteria_name": "학생회관 학생식당",
       "location": "학생회관 2층",
       "menu_type": "WEEKLY",
-      "serving_date": "2026-12-14",
-      "day_of_week": "월",
+      "serving_date": "2026-12-23",
+      "day_of_week": "수",
       "meal_period": "LUNCH",
       "available_days": [
-        "월"
+        "수"
       ],
       "meal_components": [
-        "얼큰돼지국밥&소면",
+        "도가니탕&소면",
         "흑미밥",
-        "해물완자전",
-        "숙주미나리무침",
+        "해물파전",
+        "오이도라지무침",
         "깍두기"
       ],
-      "calories_kcal": 680,
+      "calories_kcal": 670,
       "calorie_category": "C3",
       "ingredients": [
-        "얼큰돼지국밥&소면",
+        "도가니탕&소면",
         "흑미밥",
-        "해물완자전",
-        "숙주미나리무침",
+        "해물파전",
+        "오이도라지무침",
         "깍두기"
       ],
       "allergens": [
         "밀",
         "새우",
         "조개류",
-        "오징어",
-        "돼지고기"
+        "오징어"
       ],
       "confirmed_allergens": [],
       "estimated_allergens": [
         "밀",
         "새우",
         "조개류",
-        "오징어",
-        "돼지고기"
+        "오징어"
       ],
       "allergen_status": "ESTIMATED",
       "source": "https://www.korea.ac.kr/ko/508/subview.do",
       "corner": "중식(한식반상)",
       "price_options_krw": {},
       "optional_sides": [],
-      "origin_notes": [
-        "돈육:미국산",
-        "해물완자전/오징어:중국산"
-      ],
+      "origin_notes": [],
       "estimated_fields": [
         "price_krw",
         "calories_kcal",
@@ -8085,393 +6448,41 @@
     },
     {
       "menu_id": "CAF05-004",
-      "menu_name_ko": "청양크림치킨까스",
-      "menu_name_en": "Chicken",
-      "description_en": "Chicken served as a 5-item campus meal at 중식(일품반상).",
+      "menu_name_ko": "봉골레파스타",
+      "menu_name_en": "Pasta",
+      "description_en": "Pasta served as a 5-item campus meal at 중식(한식반상).",
       "price_krw": 6500,
       "budget_category": "B3",
       "cafeteria_id": "CAF05",
       "cafeteria_name": "학생회관 학생식당",
       "location": "학생회관 2층",
       "menu_type": "WEEKLY",
-      "serving_date": "2026-12-14",
-      "day_of_week": "월",
+      "serving_date": "2026-12-24",
+      "day_of_week": "목",
       "meal_period": "LUNCH",
       "available_days": [
-        "월"
+        "목"
       ],
       "meal_components": [
-        "청양크림치킨까스",
-        "야채볶음밥",
-        "쫄면야채무침",
+        "봉골레파스타",
+        "&함박스테이크",
+        "오지치즈후라이",
         "우동장국",
-        "단무지"
+        "피클&할라피뇨"
       ],
       "calories_kcal": 790,
       "calorie_category": "C3",
       "ingredients": [
-        "청양크림치킨까스",
-        "야채볶음밥",
-        "쫄면야채무침",
+        "봉골레파스타",
+        "&함박스테이크",
+        "오지치즈후라이",
         "우동장국",
-        "단무지"
-      ],
-      "allergens": [
-        "우유",
-        "밀",
-        "대두",
-        "닭고기"
-      ],
-      "confirmed_allergens": [],
-      "estimated_allergens": [
-        "우유",
-        "밀",
-        "대두",
-        "닭고기"
-      ],
-      "allergen_status": "ESTIMATED",
-      "source": "https://www.korea.ac.kr/ko/508/subview.do",
-      "corner": "중식(일품반상)",
-      "price_options_krw": {},
-      "optional_sides": [],
-      "origin_notes": [
-        "치킨까스/계육:국내산"
-      ],
-      "estimated_fields": [
-        "price_krw",
-        "calories_kcal",
-        "ingredients",
-        "allergens"
-      ],
-      "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
-    },
-    {
-      "menu_id": "CAF05-005",
-      "menu_name_ko": "장조림버터비빔밥",
-      "menu_name_en": "Bibimbap",
-      "description_en": "Bibimbap served as a 5-item morning meal at 천원의아침.",
-      "price_krw": 1000,
-      "budget_category": "B1",
-      "cafeteria_id": "CAF05",
-      "cafeteria_name": "학생회관 학생식당",
-      "location": "학생회관 2층",
-      "menu_type": "WEEKLY",
-      "serving_date": "2026-12-15",
-      "day_of_week": "화",
-      "meal_period": "BREAKFAST",
-      "available_days": [
-        "화"
-      ],
-      "meal_components": [
-        "장조림버터비빔밥",
-        "흑미밥",
-        "근대된장국",
-        "배추김치",
-        "후식과일(사과)"
-      ],
-      "calories_kcal": 560,
-      "calorie_category": "C2",
-      "ingredients": [
-        "장조림버터비빔밥",
-        "흑미밥",
-        "근대된장국",
-        "배추김치",
-        "후식과일(사과)"
-      ],
-      "allergens": [
-        "우유",
-        "대두"
-      ],
-      "confirmed_allergens": [],
-      "estimated_allergens": [
-        "우유",
-        "대두"
-      ],
-      "allergen_status": "ESTIMATED",
-      "source": "https://www.korea.ac.kr/ko/508/subview.do",
-      "corner": "천원의아침",
-      "price_options_krw": {},
-      "optional_sides": [],
-      "origin_notes": [
-        "돈육:국내산"
-      ],
-      "estimated_fields": [
-        "calories_kcal",
-        "ingredients",
-        "allergens"
-      ],
-      "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
-    },
-    {
-      "menu_id": "CAF05-006",
-      "menu_name_ko": "김치참치밥버거",
-      "menu_name_en": "Kimchi & Tuna Rice Burger",
-      "description_en": "Kimchi & Tuna Rice Burger served as a 4-item morning meal at 천원의아침(테이크아웃).",
-      "price_krw": 1000,
-      "budget_category": "B1",
-      "cafeteria_id": "CAF05",
-      "cafeteria_name": "학생회관 학생식당",
-      "location": "학생회관 2층",
-      "menu_type": "WEEKLY",
-      "serving_date": "2026-12-15",
-      "day_of_week": "화",
-      "meal_period": "BREAKFAST",
-      "available_days": [
-        "화"
-      ],
-      "meal_components": [
-        "김치참치밥버거",
-        "복숭아요플레",
-        "바나나",
-        "구운계란"
-      ],
-      "calories_kcal": 560,
-      "calorie_category": "C2",
-      "ingredients": [
-        "김치참치밥버거",
-        "복숭아요플레",
-        "바나나",
-        "구운계란"
+        "피클&할라피뇨"
       ],
       "allergens": [
         "난류",
         "우유",
         "밀",
-        "복숭아"
-      ],
-      "confirmed_allergens": [],
-      "estimated_allergens": [
-        "난류",
-        "우유",
-        "밀",
-        "복숭아"
-      ],
-      "allergen_status": "ESTIMATED",
-      "source": "https://www.korea.ac.kr/ko/508/subview.do",
-      "corner": "천원의아침(테이크아웃)",
-      "price_options_krw": {},
-      "optional_sides": [],
-      "origin_notes": [
-        "참치/가다랑어:원양산"
-      ],
-      "estimated_fields": [
-        "calories_kcal",
-        "ingredients",
-        "allergens"
-      ],
-      "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
-    },
-    {
-      "menu_id": "CAF05-007",
-      "menu_name_ko": "통마늘돼지불고기",
-      "menu_name_en": "Bulgogi",
-      "description_en": "Bulgogi served as a 5-item campus meal at 중식(한식반상).",
-      "price_krw": 6500,
-      "budget_category": "B3",
-      "cafeteria_id": "CAF05",
-      "cafeteria_name": "학생회관 학생식당",
-      "location": "학생회관 2층",
-      "menu_type": "WEEKLY",
-      "serving_date": "2026-12-15",
-      "day_of_week": "화",
-      "meal_period": "LUNCH",
-      "available_days": [
-        "화"
-      ],
-      "meal_components": [
-        "통마늘돼지불고기",
-        "흑미밥",
-        "날치알계란찜",
-        "팽이두부장국",
-        "배추김치"
-      ],
-      "calories_kcal": 670,
-      "calorie_category": "C3",
-      "ingredients": [
-        "통마늘돼지불고기",
-        "흑미밥",
-        "날치알계란찜",
-        "팽이두부장국",
-        "배추김치"
-      ],
-      "allergens": [
-        "난류",
-        "대두",
-        "돼지고기"
-      ],
-      "confirmed_allergens": [],
-      "estimated_allergens": [
-        "난류",
-        "대두",
-        "돼지고기"
-      ],
-      "allergen_status": "ESTIMATED",
-      "source": "https://www.korea.ac.kr/ko/508/subview.do",
-      "corner": "중식(한식반상)",
-      "price_options_krw": {},
-      "optional_sides": [],
-      "origin_notes": [
-        "돈육;미국산"
-      ],
-      "estimated_fields": [
-        "price_krw",
-        "calories_kcal",
-        "ingredients",
-        "allergens"
-      ],
-      "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
-    },
-    {
-      "menu_id": "CAF05-008",
-      "menu_name_ko": "유부마라떡볶이",
-      "menu_name_en": "유부마라떡볶이 Meal Set",
-      "description_en": "유부마라떡볶이 Meal Set served as a 5-item campus meal at 중식(일품반상).",
-      "price_krw": 6500,
-      "budget_category": "B3",
-      "cafeteria_id": "CAF05",
-      "cafeteria_name": "학생회관 학생식당",
-      "location": "학생회관 2층",
-      "menu_type": "WEEKLY",
-      "serving_date": "2026-12-15",
-      "day_of_week": "화",
-      "meal_period": "LUNCH",
-      "available_days": [
-        "화"
-      ],
-      "meal_components": [
-        "유부마라떡볶이",
-        "김가루후리카케밥",
-        "고구마춘권",
-        "팽이두부장국",
-        "단무지"
-      ],
-      "calories_kcal": 690,
-      "calorie_category": "C3",
-      "ingredients": [
-        "유부마라떡볶이",
-        "김가루후리카케밥",
-        "고구마춘권",
-        "팽이두부장국",
-        "단무지"
-      ],
-      "allergens": [
-        "대두"
-      ],
-      "confirmed_allergens": [],
-      "estimated_allergens": [
-        "대두"
-      ],
-      "allergen_status": "ESTIMATED",
-      "source": "https://www.korea.ac.kr/ko/508/subview.do",
-      "corner": "중식(일품반상)",
-      "price_options_krw": {},
-      "optional_sides": [],
-      "origin_notes": [
-        "우육:호주산"
-      ],
-      "estimated_fields": [
-        "price_krw",
-        "calories_kcal",
-        "ingredients",
-        "allergens"
-      ],
-      "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
-    },
-    {
-      "menu_id": "CAF05-009",
-      "menu_name_ko": "치킨마요덮밥",
-      "menu_name_en": "Chicken Mayo Rice Bowl",
-      "description_en": "Chicken Mayo Rice Bowl served as a 5-item morning meal at 천원의아침.",
-      "price_krw": 1000,
-      "budget_category": "B1",
-      "cafeteria_id": "CAF05",
-      "cafeteria_name": "학생회관 학생식당",
-      "location": "학생회관 2층",
-      "menu_type": "WEEKLY",
-      "serving_date": "2026-12-16",
-      "day_of_week": "수",
-      "meal_period": "BREAKFAST",
-      "available_days": [
-        "수"
-      ],
-      "meal_components": [
-        "치킨마요덮밥",
-        "흑미밥",
-        "어묵무국",
-        "배추김치",
-        "요구르트"
-      ],
-      "calories_kcal": 670,
-      "calorie_category": "C3",
-      "ingredients": [
-        "치킨마요덮밥",
-        "흑미밥",
-        "어묵무국",
-        "배추김치",
-        "요구르트"
-      ],
-      "allergens": [
-        "난류",
-        "우유",
-        "대두",
-        "닭고기"
-      ],
-      "confirmed_allergens": [],
-      "estimated_allergens": [
-        "난류",
-        "우유",
-        "대두",
-        "닭고기"
-      ],
-      "allergen_status": "ESTIMATED",
-      "source": "https://www.korea.ac.kr/ko/508/subview.do",
-      "corner": "천원의아침",
-      "price_options_krw": {},
-      "optional_sides": [],
-      "origin_notes": [],
-      "estimated_fields": [
-        "calories_kcal",
-        "ingredients",
-        "allergens"
-      ],
-      "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
-    },
-    {
-      "menu_id": "CAF05-010",
-      "menu_name_ko": "새송이소불고기밥버거",
-      "menu_name_en": "King Oyster Mushroom & Beef Bulgogi Rice Burger",
-      "description_en": "King Oyster Mushroom & Beef Bulgogi Rice Burger served as a 4-item morning meal at 천원의아침(테이크아웃).",
-      "price_krw": 1000,
-      "budget_category": "B1",
-      "cafeteria_id": "CAF05",
-      "cafeteria_name": "학생회관 학생식당",
-      "location": "학생회관 2층",
-      "menu_type": "WEEKLY",
-      "serving_date": "2026-12-16",
-      "day_of_week": "수",
-      "meal_period": "BREAKFAST",
-      "available_days": [
-        "수"
-      ],
-      "meal_components": [
-        "새송이소불고기밥버거",
-        "오트우유",
-        "찹쌀떡",
-        "구운계란"
-      ],
-      "calories_kcal": 560,
-      "calorie_category": "C2",
-      "ingredients": [
-        "새송이소불고기밥버거",
-        "오트우유",
-        "찹쌀떡",
-        "구운계란"
-      ],
-      "allergens": [
-        "난류",
-        "우유",
-        "밀",
-        "대두",
         "쇠고기"
       ],
       "confirmed_allergens": [],
@@ -8479,520 +6490,7 @@
         "난류",
         "우유",
         "밀",
-        "대두",
         "쇠고기"
-      ],
-      "allergen_status": "ESTIMATED",
-      "source": "https://www.korea.ac.kr/ko/508/subview.do",
-      "corner": "천원의아침(테이크아웃)",
-      "price_options_krw": {},
-      "optional_sides": [],
-      "origin_notes": [],
-      "estimated_fields": [
-        "calories_kcal",
-        "ingredients",
-        "allergens"
-      ],
-      "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
-    },
-    {
-      "menu_id": "CAF05-011",
-      "menu_name_ko": "설렁탕&당면",
-      "menu_name_en": "설렁탕&당면 Meal Set",
-      "description_en": "설렁탕&당면 Meal Set served as a 5-item campus meal at 중식(한식반상).",
-      "price_krw": 6500,
-      "budget_category": "B3",
-      "cafeteria_id": "CAF05",
-      "cafeteria_name": "학생회관 학생식당",
-      "location": "학생회관 2층",
-      "menu_type": "WEEKLY",
-      "serving_date": "2026-12-16",
-      "day_of_week": "수",
-      "meal_period": "LUNCH",
-      "available_days": [
-        "수"
-      ],
-      "meal_components": [
-        "설렁탕&당면",
-        "흑미밥",
-        "매콤두부조림",
-        "참나물오이생채",
-        "깍두기"
-      ],
-      "calories_kcal": 670,
-      "calorie_category": "C3",
-      "ingredients": [
-        "설렁탕&당면",
-        "흑미밥",
-        "매콤두부조림",
-        "참나물오이생채",
-        "깍두기"
-      ],
-      "allergens": [
-        "밀",
-        "대두",
-        "쇠고기"
-      ],
-      "confirmed_allergens": [],
-      "estimated_allergens": [
-        "밀",
-        "대두",
-        "쇠고기"
-      ],
-      "allergen_status": "ESTIMATED",
-      "source": "https://www.korea.ac.kr/ko/508/subview.do",
-      "corner": "중식(한식반상)",
-      "price_options_krw": {},
-      "optional_sides": [],
-      "origin_notes": [],
-      "estimated_fields": [
-        "price_krw",
-        "calories_kcal",
-        "ingredients",
-        "allergens"
-      ],
-      "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
-    },
-    {
-      "menu_id": "CAF05-012",
-      "menu_name_ko": "창잉터우덮밥(돈육마늘쫑덮밥)",
-      "menu_name_en": "Pork Rice Bowl",
-      "description_en": "Pork Rice Bowl served as a 6-item campus meal at 중식(일품반상).",
-      "price_krw": 6500,
-      "budget_category": "B3",
-      "cafeteria_id": "CAF05",
-      "cafeteria_name": "학생회관 학생식당",
-      "location": "학생회관 2층",
-      "menu_type": "WEEKLY",
-      "serving_date": "2026-12-16",
-      "day_of_week": "수",
-      "meal_period": "LUNCH",
-      "available_days": [
-        "수"
-      ],
-      "meal_components": [
-        "창잉터우덮밥(돈육마늘쫑덮밥)",
-        "흑미밥",
-        "계란후라이",
-        "매운어묵콩나물찜",
-        "미소장국",
-        "배추김치"
-      ],
-      "calories_kcal": 750,
-      "calorie_category": "C3",
-      "ingredients": [
-        "창잉터우덮밥(돈육마늘쫑덮밥)",
-        "흑미밥",
-        "계란후라이",
-        "매운어묵콩나물찜",
-        "미소장국"
-      ],
-      "allergens": [
-        "난류",
-        "대두",
-        "돼지고기"
-      ],
-      "confirmed_allergens": [],
-      "estimated_allergens": [
-        "난류",
-        "대두",
-        "돼지고기"
-      ],
-      "allergen_status": "ESTIMATED",
-      "source": "https://www.korea.ac.kr/ko/508/subview.do",
-      "corner": "중식(일품반상)",
-      "price_options_krw": {},
-      "optional_sides": [],
-      "origin_notes": [],
-      "estimated_fields": [
-        "price_krw",
-        "calories_kcal",
-        "ingredients",
-        "allergens"
-      ],
-      "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
-    },
-    {
-      "menu_id": "CAF05-013",
-      "menu_name_ko": "잔치국수&양념간장",
-      "menu_name_en": "잔치국수&양념간장 Meal Set",
-      "description_en": "잔치국수&양념간장 Meal Set served as a 4-item morning meal at 천원의아침.",
-      "price_krw": 1000,
-      "budget_category": "B1",
-      "cafeteria_id": "CAF05",
-      "cafeteria_name": "학생회관 학생식당",
-      "location": "학생회관 2층",
-      "menu_type": "WEEKLY",
-      "serving_date": "2026-12-17",
-      "day_of_week": "목",
-      "meal_period": "BREAKFAST",
-      "available_days": [
-        "목"
-      ],
-      "meal_components": [
-        "잔치국수&양념간장",
-        "흑미밥",
-        "김치만두찜",
-        "배추김치"
-      ],
-      "calories_kcal": 670,
-      "calorie_category": "C3",
-      "ingredients": [
-        "잔치국수&양념간장",
-        "흑미밥",
-        "김치만두찜",
-        "배추김치"
-      ],
-      "allergens": [
-        "밀",
-        "대두"
-      ],
-      "confirmed_allergens": [],
-      "estimated_allergens": [
-        "밀",
-        "대두"
-      ],
-      "allergen_status": "ESTIMATED",
-      "source": "https://www.korea.ac.kr/ko/508/subview.do",
-      "corner": "천원의아침",
-      "price_options_krw": {},
-      "optional_sides": [],
-      "origin_notes": [],
-      "estimated_fields": [
-        "calories_kcal",
-        "ingredients",
-        "allergens"
-      ],
-      "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
-    },
-    {
-      "menu_id": "CAF05-014",
-      "menu_name_ko": "매콤제육밥버거",
-      "menu_name_en": "Spicy Stir-Fried Pork Rice Burger",
-      "description_en": "Spicy Stir-Fried Pork Rice Burger served as a 4-item morning meal at 천원의아침(테이크아웃).",
-      "price_krw": 1000,
-      "budget_category": "B1",
-      "cafeteria_id": "CAF05",
-      "cafeteria_name": "학생회관 학생식당",
-      "location": "학생회관 2층",
-      "menu_type": "WEEKLY",
-      "serving_date": "2026-12-17",
-      "day_of_week": "목",
-      "meal_period": "BREAKFAST",
-      "available_days": [
-        "목"
-      ],
-      "meal_components": [
-        "매콤제육밥버거",
-        "맛있는두유",
-        "바나나",
-        "구운계란"
-      ],
-      "calories_kcal": 560,
-      "calorie_category": "C2",
-      "ingredients": [
-        "매콤제육밥버거",
-        "맛있는두유",
-        "바나나",
-        "구운계란"
-      ],
-      "allergens": [
-        "난류",
-        "밀",
-        "대두",
-        "돼지고기"
-      ],
-      "confirmed_allergens": [],
-      "estimated_allergens": [
-        "난류",
-        "밀",
-        "대두",
-        "돼지고기"
-      ],
-      "allergen_status": "ESTIMATED",
-      "source": "https://www.korea.ac.kr/ko/508/subview.do",
-      "corner": "천원의아침(테이크아웃)",
-      "price_options_krw": {},
-      "optional_sides": [],
-      "origin_notes": [],
-      "estimated_fields": [
-        "calories_kcal",
-        "ingredients",
-        "allergens"
-      ],
-      "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
-    },
-    {
-      "menu_id": "CAF05-015",
-      "menu_name_ko": "포항닭보쌈&쌈무",
-      "menu_name_en": "Chicken",
-      "description_en": "Chicken served as a 5-item campus meal at 중식(한식반상).",
-      "price_krw": 6500,
-      "budget_category": "B3",
-      "cafeteria_id": "CAF05",
-      "cafeteria_name": "학생회관 학생식당",
-      "location": "학생회관 2층",
-      "menu_type": "WEEKLY",
-      "serving_date": "2026-12-17",
-      "day_of_week": "목",
-      "meal_period": "LUNCH",
-      "available_days": [
-        "목"
-      ],
-      "meal_components": [
-        "포항닭보쌈&쌈무",
-        "흑미밥",
-        "메밀들기름막국수",
-        "미역국",
-        "배추김치"
-      ],
-      "calories_kcal": 790,
-      "calorie_category": "C3",
-      "ingredients": [
-        "포항닭보쌈&쌈무",
-        "흑미밥",
-        "메밀들기름막국수",
-        "미역국",
-        "배추김치"
-      ],
-      "allergens": [
-        "밀",
-        "메밀",
-        "돼지고기",
-        "닭고기"
-      ],
-      "confirmed_allergens": [],
-      "estimated_allergens": [
-        "밀",
-        "메밀",
-        "돼지고기",
-        "닭고기"
-      ],
-      "allergen_status": "ESTIMATED",
-      "source": "https://www.korea.ac.kr/ko/508/subview.do",
-      "corner": "중식(한식반상)",
-      "price_options_krw": {},
-      "optional_sides": [],
-      "origin_notes": [],
-      "estimated_fields": [
-        "price_krw",
-        "calories_kcal",
-        "ingredients",
-        "allergens"
-      ],
-      "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
-    },
-    {
-      "menu_id": "CAF05-016",
-      "menu_name_ko": "에비동(새우튀김덮밥)",
-      "menu_name_en": "Shrimp Rice Bowl",
-      "description_en": "Shrimp Rice Bowl served as a 5-item campus meal at 중식(일품반상).",
-      "price_krw": 6500,
-      "budget_category": "B3",
-      "cafeteria_id": "CAF05",
-      "cafeteria_name": "학생회관 학생식당",
-      "location": "학생회관 2층",
-      "menu_type": "WEEKLY",
-      "serving_date": "2026-12-17",
-      "day_of_week": "목",
-      "meal_period": "LUNCH",
-      "available_days": [
-        "목"
-      ],
-      "meal_components": [
-        "에비동(새우튀김덮밥)",
-        "흑미밥",
-        "타코야끼",
-        "미역국",
-        "단무지&산고추지"
-      ],
-      "calories_kcal": 670,
-      "calorie_category": "C3",
-      "ingredients": [
-        "에비동(새우튀김덮밥)",
-        "흑미밥",
-        "타코야끼",
-        "미역국",
-        "단무지&산고추지"
-      ],
-      "allergens": [
-        "밀",
-        "대두",
-        "새우"
-      ],
-      "confirmed_allergens": [],
-      "estimated_allergens": [
-        "밀",
-        "대두",
-        "새우"
-      ],
-      "allergen_status": "ESTIMATED",
-      "source": "https://www.korea.ac.kr/ko/508/subview.do",
-      "corner": "중식(일품반상)",
-      "price_options_krw": {},
-      "optional_sides": [],
-      "origin_notes": [],
-      "estimated_fields": [
-        "price_krw",
-        "calories_kcal",
-        "ingredients",
-        "allergens"
-      ],
-      "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
-    },
-    {
-      "menu_id": "CAF05-017",
-      "menu_name_ko": "스팸김치볶음밥",
-      "menu_name_en": "Kimchi Fried Rice",
-      "description_en": "Kimchi Fried Rice served as a 5-item morning meal at 천원의아침.",
-      "price_krw": 1000,
-      "budget_category": "B1",
-      "cafeteria_id": "CAF05",
-      "cafeteria_name": "학생회관 학생식당",
-      "location": "학생회관 2층",
-      "menu_type": "WEEKLY",
-      "serving_date": "2026-12-18",
-      "day_of_week": "금",
-      "meal_period": "BREAKFAST",
-      "available_days": [
-        "금"
-      ],
-      "meal_components": [
-        "스팸김치볶음밥",
-        "유부장국",
-        "계란후라이",
-        "쑥갓사과무침",
-        "단무지"
-      ],
-      "calories_kcal": 670,
-      "calorie_category": "C3",
-      "ingredients": [
-        "스팸김치볶음밥",
-        "유부장국",
-        "계란후라이",
-        "쑥갓사과무침",
-        "단무지"
-      ],
-      "allergens": [
-        "난류",
-        "대두"
-      ],
-      "confirmed_allergens": [],
-      "estimated_allergens": [
-        "난류",
-        "대두"
-      ],
-      "allergen_status": "ESTIMATED",
-      "source": "https://www.korea.ac.kr/ko/508/subview.do",
-      "corner": "천원의아침",
-      "price_options_krw": {},
-      "optional_sides": [],
-      "origin_notes": [],
-      "estimated_fields": [
-        "calories_kcal",
-        "ingredients",
-        "allergens"
-      ],
-      "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
-    },
-    {
-      "menu_id": "CAF05-018",
-      "menu_name_ko": "날치알닭갈비밥버거",
-      "menu_name_en": "Chicken Rice Burger",
-      "description_en": "Chicken Rice Burger served as a 4-item morning meal at 천원의아침(테이크아웃).",
-      "price_krw": 1000,
-      "budget_category": "B1",
-      "cafeteria_id": "CAF05",
-      "cafeteria_name": "학생회관 학생식당",
-      "location": "학생회관 2층",
-      "menu_type": "WEEKLY",
-      "serving_date": "2026-12-18",
-      "day_of_week": "금",
-      "meal_period": "BREAKFAST",
-      "available_days": [
-        "금"
-      ],
-      "meal_components": [
-        "날치알닭갈비밥버거",
-        "에너지바",
-        "애사비소다",
-        "구운계란"
-      ],
-      "calories_kcal": 560,
-      "calorie_category": "C2",
-      "ingredients": [
-        "날치알닭갈비밥버거",
-        "에너지바",
-        "애사비소다",
-        "구운계란"
-      ],
-      "allergens": [
-        "난류",
-        "밀",
-        "대두",
-        "닭고기"
-      ],
-      "confirmed_allergens": [],
-      "estimated_allergens": [
-        "난류",
-        "밀",
-        "대두",
-        "닭고기"
-      ],
-      "allergen_status": "ESTIMATED",
-      "source": "https://www.korea.ac.kr/ko/508/subview.do",
-      "corner": "천원의아침(테이크아웃)",
-      "price_options_krw": {},
-      "optional_sides": [],
-      "origin_notes": [],
-      "estimated_fields": [
-        "calories_kcal",
-        "ingredients",
-        "allergens"
-      ],
-      "estimation_comment": "Auto-synced from Korea University weekly cafeteria schedule; calories and recipe-inferred allergens are estimated."
-    },
-    {
-      "menu_id": "CAF05-019",
-      "menu_name_ko": "매콤돼지갈비찜",
-      "menu_name_en": "매콤돼지갈비찜 Meal Set",
-      "description_en": "매콤돼지갈비찜 Meal Set served as a 5-item campus meal at 중식(한식반상).",
-      "price_krw": 6500,
-      "budget_category": "B3",
-      "cafeteria_id": "CAF05",
-      "cafeteria_name": "학생회관 학생식당",
-      "location": "학생회관 2층",
-      "menu_type": "WEEKLY",
-      "serving_date": "2026-12-18",
-      "day_of_week": "금",
-      "meal_period": "LUNCH",
-      "available_days": [
-        "금"
-      ],
-      "meal_components": [
-        "매콤돼지갈비찜",
-        "흑미밥",
-        "콩나물국",
-        "청포묵흑임자무침",
-        "배추김치"
-      ],
-      "calories_kcal": 690,
-      "calorie_category": "C3",
-      "ingredients": [
-        "매콤돼지갈비찜",
-        "흑미밥",
-        "콩나물국",
-        "청포묵흑임자무침",
-        "배추김치"
-      ],
-      "allergens": [
-        "대두",
-        "돼지고기"
-      ],
-      "confirmed_allergens": [],
-      "estimated_allergens": [
-        "대두",
-        "돼지고기"
       ],
       "allergen_status": "ESTIMATED",
       "source": "https://www.korea.ac.kr/ko/508/subview.do",
